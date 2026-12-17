@@ -158,10 +158,14 @@ def fig_personas():
 
 
 # ---------------------------------------------------------------- Fig. ojo cerrado
-def recorte(img, cx, cy, w=340, h=220):
-    pad = np.pad(img, ((h, h), (w, w)), mode="constant", constant_values=0)
-    x0, y0 = int(round(cx - w / 2)), int(round(cy - h / 2))
-    return pad[y0 + h:y0 + 2 * h, x0 + w:x0 + 2 * w], x0, y0
+def recorte(img, o, marca, ojo, h=310, margen=45):
+    """Mitad del ojo (480 px de ancho) y una franja de h px de alto que contiene la marca y el centro del ojo
+    (mediana de la pupila con el ojo abierto), para que se vea el ojo cerrado y donde cayo la marca."""
+    x0 = 0 if o == "od" else 480
+    arriba, abajo = min(marca[1], ojo[1]) - margen, max(marca[1], ojo[1]) + margen
+    y0 = int(np.clip(round((arriba + abajo) / 2 - h / 2), 0, img.shape[0] - h))
+    y0 = int(np.clip(y0, max(0, abajo - h), max(0, arriba)))
+    return img[y0:y0 + h, x0:x0 + 480], x0, y0
 
 
 def fig_cerrado():
@@ -194,7 +198,7 @@ def fig_cerrado():
     estilo(ax, grid="x")
     for k, (s, o, i, cx, cy, pq, ps) in enumerate(sel):
         img = cuadro_mjpeg(os.path.join(VID, s), i)
-        rec, x0, y0 = recorte(img, pq[0], pq[1])
+        rec, x0, y0 = recorte(img, o, pq, (cx, cy))
         a2 = fig.add_axes([0.375 + (k % 4) * 0.155, 0.52 - (k // 4) * 0.47, 0.15, 0.42])
         a2.imshow(rec, cmap="gray", vmin=0, vmax=255); a2.set_xticks([]); a2.set_yticks([])
         a2.scatter([pq[0] - x0], [pq[1] - y0], marker="+", s=70, color=COL["purest"], lw=1.6)
@@ -203,7 +207,7 @@ def fig_cerrado():
         a2.set_xlim(0, rec.shape[1]); a2.set_ylim(rec.shape[0], 0)
         for sp in a2.spines.values():
             sp.set_color("#c8c8c8")
-    fig.text(0.375, 0.985, "Random closed-eye frames with a PuReST mark (+, crop centred on it); × = SIEV mark",
+    fig.text(0.375, 0.985, "Random closed-eye frames with a PuReST mark (+); × = SIEV mark",
              fontsize=7, color=TINTA, va="top")
     guardar(fig, "fig_cerrado")
     return {m: tot[m] for m in MET}, ncer
