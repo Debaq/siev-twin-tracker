@@ -8,6 +8,7 @@ Figuras que necesitan imagenes (se saltan si faltan):
   SIEV_SINTETICO=<dir>   render de la tanda 2 (sint_sueltos_s*/, Zenodo)               -> fig_marcos
   SIEV_SINTETICO_DS=<dir> npz de la tanda 2 (sintetico_ds_t2/, Zenodo)                 -> fig_gemelo
 Regla de ojo abierto: la relativa por ojo de MEDIDAS.md (0,6 x mediana de apertura).
+Ojo cerrado: con la revision a mano de la clase cerrada (17-12-2026): los ojos-cuadro con pupila visible no cuentan.
 """
 import csv, glob, json, os, subprocess
 import numpy as np
@@ -56,8 +57,12 @@ def verdad(s):
     return [json.loads(l) for l in open(os.path.join(FIX, s, "truth_sam2.jsonl"))]
 
 
-def estados(ver, o):
-    """abierto, cerrado y centro de la verdad por cuadro (regla relativa)."""
+REV = os.path.join(FIX, "closed_review.json")
+VISIBLE = json.load(open(REV))["pupil_visible"]
+
+
+def estados(ver, o, s):
+    """abierto, cerrado y centro de la verdad por cuadro (regla relativa, cerrados revisados)."""
     n = len(ver)
     apo = [q[o].get("apertura") or 0 for q in ver if q[o].get("abierto", True) and (q[o].get("conf") or 1) >= 0.5 and q[o].get("pupila")]
     corte = 0.6 * float(np.median(apo))
@@ -68,6 +73,9 @@ def estados(ver, o):
             ce[i] = apx < 0.1
         elif (e.get("conf") or 1) >= 0.5 and e.get("pupila"):
             ab[i] = apx >= corte; V[i] = (e["pupila"]["cx"], e["pupila"]["cy"])
+    for s2, o2, f1, f2 in VISIBLE:
+        if s2 == s[:3] and o2 == o:
+            ce[f1 - 1:f2] = False          # pupila visible: no es cerrado (cuadros 1-based)
     return ab, ce, V
 
 
@@ -94,7 +102,7 @@ def fig_curva():
     for s in SEQS:
         ver = verdad(s)
         for o in ("od", "oi"):
-            ab, ce, V = estados(ver, o); nab += int(ab.sum())
+            ab, ce, V = estados(ver, o, s); nab += int(ab.sum())
             for m in MET:
                 P = marcas(m, s, o, len(ver)); ok = ab & ~np.isnan(P[:, 0])
                 err[m] += list(np.hypot(*(P[ok] - V[ok]).T) * GR[o])
@@ -122,7 +130,7 @@ def fig_curva():
 
 # ---------------------------------------------------------------- Fig. por persona
 def fig_personas():
-    R = json.load(open(os.path.join(MED, "relativa.json")))
+    R = json.load(open(os.path.join(MED, "closed_reviewed", "relativa.json")))
     S = [s for s in R if s != "TOTAL"]
     pan = [("err95", "95th-percentile error (px)", "p = 0.016", False),
            ("a5px", "Frames within 5 px (%)", "p = 0.016", True),
@@ -163,7 +171,7 @@ def fig_cerrado():
     for s in SEQS:
         ver = verdad(s); n = len(ver)
         for o in ("od", "oi"):
-            ab, ce, V = estados(ver, o); ncer += int(ce.sum())
+            ab, ce, V = estados(ver, o, s); ncer += int(ce.sum())
             P = {m: marcas(m, s, o, n) for m in MET}
             for m in MET:
                 tot[m] += int((ce & ~np.isnan(P[m][:, 0])).sum())
@@ -202,11 +210,20 @@ def fig_cerrado():
 
 
 def cuadro_mjpeg(d, idx):
+    """Cuadro idx (desde 0) en la numeracion de la verdad y de los seguidores: decodificacion por defecto de
+    ffmpeg, que descarta los ~24 cuadros con instante repetido de crudo.mkv (4 922 cuadros). No usar
+    select=eq(n,...): cuenta antes de ese descarte y da un cuadro hasta ~24 posiciones corrido."""
     v = [f for f in os.listdir(d) if f.endswith((".mjpeg", ".mkv", ".avi"))][0]
-    out = subprocess.run(["ffmpeg", "-v", "error", "-i", os.path.join(d, v), "-vf", f"select=eq(n\\,{idx})",
-                          "-fps_mode", "passthrough", "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "gray", "-"],
-                         capture_output=True, check=True).stdout
-    return np.frombuffer(out, np.uint8).reshape(540, 960)
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-i", os.path.join(d, v), "-f", "rawvideo", "-pix_fmt", "gray", "-"],
+                         stdout=subprocess.PIPE)
+    try:
+        for k in range(idx + 1):
+            b = p.stdout.read(540 * 960)
+            if len(b) < 540 * 960:
+                raise IndexError(f"{d}: no hay cuadro {idx}")
+    finally:
+        p.kill(); p.wait()
+    return np.frombuffer(b, np.uint8).reshape(540, 960)
 
 
 # ---------------------------------------------------------------- Fig. cuadro real y gemelo

@@ -1,0 +1,14 @@
+== Medida congelada, cerrados revisados: siev - purest por persona (n=8); media de la diferencia e IC 95 % bootstrap; Wilcoxon exacto dos colas; Holm sobre las 3 primarias
+  cerrado    primaria  dif  -17.62 IC95 [  -25.76,    -9.99] | siev mejor en 8/8 | p=0.008 Holm=0.023 | d_z=-1.42
+  err95      primaria  dif   -7.66 IC95 [  -13.01,    -2.82] | siev mejor en 7/8 | p=0.016 Holm=0.031 | d_z=-0.97
+  a5px       primaria  dif   +7.26 IC95 [   +2.74,   +12.26] | siev mejor en 7/8 | p=0.016 Holm=0.031 | d_z=+0.98
+  err50      explorat. dif   -0.27 IC95 [   -0.52,    -0.04] | siev mejor en 7/8 | p=0.078            | d_z=-0.72
+  vel_falsa  explorat. dif   -0.54 IC95 [   -5.15,    +3.79] | siev mejor en 3/8 | p=0.945            | d_z=-0.08
+  cobertura  explorat. dif   -0.43 IC95 [   -1.48,    +0.45] | siev mejor en 2/8 | p=0.461            | d_z=-0.28
+== PuReST con la compuerta de ojo cerrado de SIEV, cerrados revisados: siev - purest por persona (n=8); media de la diferencia e IC 95 % bootstrap; Wilcoxon exacto dos colas; Holm sobre las 3 primarias
+  cerrado    primaria  dif   +1.97 IC95 [   +1.08,    +2.97] | siev mejor en 0/8 | p=0.008 Holm=0.023 | d_z=+1.35
+  err95      primaria  dif   -6.91 IC95 [  -11.98,    -2.47] | siev mejor en 7/8 | p=0.016 Holm=0.023 | d_z=-0.95
+  a5px       primaria  dif   +7.74 IC95 [   +3.19,   +12.86] | siev mejor en 8/8 | p=0.008 Holm=0.023 | d_z=+1.03
+  err50      explorat. dif   -0.25 IC95 [   -0.48,    -0.03] | siev mejor en 7/8 | p=0.078            | d_z=-0.72
+  vel_falsa  explorat. dif   -0.52 IC95 [   -5.10,    +3.82] | siev mejor en 3/8 | p=0.945            | d_z=-0.07
+  cobertura  explorat. dif   +0.68 IC95 [   -0.16,    +1.68] | siev mejor en 4/8 | p=0.461            | d_z=+0.47

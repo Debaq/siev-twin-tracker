@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>SIEV — revisar ojos "cerrados"</title>
+<style>
+body{margin:0;font:14px system-ui,sans-serif;background:#1b1b1b;color:#ddd}
+header{position:sticky;top:0;z-index:5;background:#262626;padding:8px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #444}
+header b{color:#fff} button,select{font:inherit;background:#3a3a3a;color:#eee;border:1px solid #555;border-radius:4px;padding:4px 10px;cursor:pointer}
+button:hover{background:#4a4a4a} .ayuda{color:#999;font-size:12.5px}
+h2{font-size:15px;margin:14px 12px 6px;color:#fff;font-weight:600}
+.grilla{display:flex;flex-wrap:wrap;gap:4px;padding:0 12px}
+.c{position:relative;width:200px;cursor:pointer;border:3px solid transparent;border-radius:3px;background:#000}
+.c img{display:block;width:200px;height:150px}
+.c span{position:absolute;left:3px;top:2px;font-size:11px;background:rgba(0,0,0,.6);padding:0 3px;border-radius:2px}
+.c.hl{outline:3px solid #4da3ff;outline-offset:1px} .vacio{padding:20px 12px;color:#f88}
+.c.m{border-color:#00c27a} .c.m::after{content:"pupila";position:absolute;right:3px;bottom:3px;background:#00c27a;color:#000;font-size:11px;font-weight:700;padding:0 4px;border-radius:2px}
+.c.a{border-color:#ff9f1c} .c.a::after{content:"a la cresta";position:absolute;right:3px;bottom:3px;background:#ff9f1c;color:#000;font-size:11px;font-weight:700;padding:0 4px;border-radius:2px}
+#zoom{position:fixed;right:12px;bottom:12px;z-index:9;border:2px solid #888;display:none;background:#000}
+#zoom img{display:block;width:720px;height:540px} #zoom div{padding:3px 6px;font-size:13px}
+textarea{width:100%;height:120px;background:#111;color:#cfc;border:1px solid #555;font:12px monospace}
+#salida{display:none;position:fixed;z-index:20;left:50%;top:80px;transform:translateX(-50%);width:720px;background:#262626;border:2px solid #00c27a;padding:12px;border-radius:6px;box-shadow:0 8px 30px #000}
+#salida p{margin:0 0 8px}
+</style></head><body>
+<header>
+ <b>Ojos "cerrados" de la verdad (E09–E16)</b>
+ <span>Pupila visible: <b id="n">0</b> · A la cresta: <b id="n2">0</b> · de <span id="t"></span></span>
+ <input id="buscar" placeholder="Buscar: E09 oi 4607 · E09 oi 4600-4620 · E11" style="font:inherit;width:290px;background:#111;color:#fff;border:1px solid #666;border-radius:4px;padding:4px 8px">
+ <button id="limpiar">×</button>
+ <select id="filtro"></select>
+ <label><input type="checkbox" id="solo"> solo marcados</label>
+ <label><input type="checkbox" id="zoomon" checked> lupa</label>
+ <button id="exportar">Exportar lista</button>
+ <button id="reiniciar">Volver a la lista inicial</button>
+ <span class="ayuda">Clic rota: nada → pupila visible (verde) → abierto sin pupila / a la cresta (naranjo) → nada · Shift+clic = pone en todo el tramo desde el último clic lo mismo que tiene ese último · se guarda solo en este navegador</span>
+</header>
+<div id="salida"><p>Se descargó <b>closed_review.json</b> (mira Descargas). Si no aparece, usa <b>Copiar</b> y pégamelo.</p><textarea id="txt" readonly></textarea>
+<button id="descargar">Descargar otra vez</button> <button id="copiar">Copiar</button> <button id="cerrar">Cerrar</button></div>
+<div id="todo"></div>
+<div id="zoom"><img><div></div></div>
+<script>
+const ITEMS = /*DATOS*/[];
+const CLAVE = "siev_revisar_cerrados_" + ITEMS.length + "_" + (ITEMS[0] ? ITEMS[0].s : "");
+const k = it => `${it.s}_${it.o}_${it.f}`;
+let marcas = JSON.parse(localStorage.getItem(CLAVE) || "null");
+const inicial = () => { const r = {}; ITEMS.forEach(it => { if (it.m) r[k(it)] = it.m; }); return r; };
+if (!marcas) marcas = inicial();
+const guardar = () => { localStorage.setItem(CLAVE, JSON.stringify(marcas));
+  const v = Object.values(marcas); document.getElementById("n").textContent = v.filter(x => x === 1).length;
+  document.getElementById("n2").textContent = v.filter(x => x === 2).length; };
+const clase = (el, v) => { el.classList.toggle("m", v === 1); el.classList.toggle("a", v === 2); };
+document.getElementById("t").textContent = ITEMS.length;
+const grupos = {}; ITEMS.forEach((it, i) => { (grupos[`${it.s} ${it.o}`] ||= []).push(i); });
+const filtro = document.getElementById("filtro");
+filtro.innerHTML = `<option value="">todas las grabaciones</option>` + Object.keys(grupos).map(g => `<option>${g}</option>`).join("");
+let ultimo = null;
+function consulta() {
+  const q = document.getElementById("buscar").value.trim().toLowerCase();
+  if (!q) return null;
+  const m = q.match(/^(e\d{1,2})?\s*(od|oi)?\s*(\d+)?\s*(?:-\s*(\d+))?$/);
+  if (!m) return {mal: true};
+  const s = m[1] ? "E" + m[1].slice(1).padStart(2, "0") : null, o = m[2] || null;
+  let a = m[3] ? +m[3] : null, b = m[4] ? +m[4] : a, exacto = null;
+  if (a !== null && !m[4]) { exacto = a; a -= 10; b += 10; }
+  return {s, o, a, b, exacto};
+}
+function dibujar() {
+  const todo = document.getElementById("todo"); todo.innerHTML = "";
+  const solo = document.getElementById("solo").checked, q = consulta();
+  if (q && q.mal) { todo.innerHTML = `<div class="vacio">No entiendo la búsqueda. Ejemplos: E09 oi 4607 · E09 oi 4600-4620 · E11 od</div>`; return; }
+  let hay = 0;
+  for (const [g, idx] of Object.entries(grupos)) {
+    if (filtro.value && filtro.value !== g) continue;
+    const vis = idx.filter(i => { const it = ITEMS[i];
+      if (solo && !marcas[k(it)]) return false;
+      if (q && ((q.s && it.s !== q.s) || (q.o && it.o !== q.o) || (q.a !== null && (it.f < q.a || it.f > q.b)))) return false;
+      return true; });
+    hay += vis.length;
+    if (!vis.length) continue;
+    const h = document.createElement("h2"); h.textContent = `${g.toUpperCase()} — ${idx.length} cuadros`; todo.appendChild(h);
+    const gr = document.createElement("div"); gr.className = "grilla";
+    for (const i of vis) {
+      const it = ITEMS[i], c = document.createElement("div");
+      c.className = "c" + (q && q.exacto === it.f ? " hl" : ""); clase(c, marcas[k(it)]); c.dataset.i = i;
+      c.innerHTML = `<img loading="lazy" src="img/${k(it)}.jpg"><span>${it.s} ${it.o} ${it.f}</span>`;
+      gr.appendChild(c);
+    }
+    todo.appendChild(gr);
+  }
+  if (!hay) todo.innerHTML = `<div class="vacio">Ningún ojo-cuadro "cerrado" calza con la búsqueda (si es un cuadro que la verdad no marca como cerrado, no está en esta página).</div>`;
+  const h = todo.querySelector(".hl"); if (h) h.scrollIntoView({block: "center"});
+}
+document.getElementById("todo").addEventListener("click", e => {
+  const c = e.target.closest(".c"); if (!c) return;
+  const i = +c.dataset.i, it = ITEMS[i];
+  if (e.shiftKey && ultimo !== null && ITEMS[ultimo].s === it.s && ITEMS[ultimo].o === it.o) {
+    const v = marcas[k(ITEMS[ultimo])];
+    for (let j = Math.min(ultimo, i); j <= Math.max(ultimo, i); j++) { if (v) marcas[k(ITEMS[j])] = v; else delete marcas[k(ITEMS[j])]; }
+    document.querySelectorAll(".c").forEach(x => clase(x, marcas[k(ITEMS[+x.dataset.i])]));
+  } else {
+    const v = ((marcas[k(it)] || 0) + 1) % 3;
+    if (v) marcas[k(it)] = v; else delete marcas[k(it)];
+    clase(c, marcas[k(it)]);
+  }
+  ultimo = i; guardar();
+});
+const zoom = document.getElementById("zoom");
+document.getElementById("todo").addEventListener("mouseover", e => {
+  const c = e.target.closest(".c"); if (!c || !document.getElementById("zoomon").checked) { zoom.style.display = "none"; return; }
+  const it = ITEMS[+c.dataset.i];
+  zoom.querySelector("img").src = `img/${k(it)}.jpg`; zoom.querySelector("div").textContent = `${it.s} ${it.o} cuadro ${it.f}`;
+  zoom.style.display = "block";
+});
+document.getElementById("todo").addEventListener("mouseleave", () => zoom.style.display = "none");
+function tramos(valor) {
+  const r = [];
+  for (const idx of Object.values(grupos)) {
+    let ini = null, prev = null;
+    for (const i of idx) {
+      const it = ITEMS[i];
+      if (marcas[k(it)] === valor) { if (ini !== null && it.f === prev.f + 1) prev = it; else { if (ini) r.push([ini.s, ini.o, ini.f, prev.f]); ini = prev = it; } }
+    }
+    if (ini) r.push([ini.s, ini.o, ini.f, prev.f]);
+  }
+  return r;
+}
+function rangos() {
+  return {note: "Hand review (tools/validacion_manual/revisar_cerrados.py) of every frame-eye that the SAM 2 truth labels as closed, on the images only, without tracker marks. pupil_visible: some of the pupil is visible (leaves the closed class, does not count); open_no_pupil: eye open but the pupil hidden or out of the frame (stays closed). Frames are 1-based in the SAM 2 numbering; ranges are inclusive: [recording, eye, first, last].",
+          pupil_visible: tramos(1), open_no_pupil: tramos(2)};
+}
+function descargar() {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(rangos(), null, 1)], {type: "application/json"}));
+  a.download = "closed_review.json"; document.body.appendChild(a); a.click(); a.remove();
+}
+document.getElementById("exportar").onclick = () => {
+  document.getElementById("salida").style.display = "block";
+  document.getElementById("txt").value = JSON.stringify(rangos(), null, 1);
+  descargar();
+};
+document.getElementById("copiar").onclick = () => { const x = document.getElementById("txt"); x.select(); navigator.clipboard ? navigator.clipboard.writeText(x.value) : document.execCommand("copy"); };
+document.getElementById("cerrar").onclick = () => document.getElementById("salida").style.display = "none";
+document.getElementById("descargar").onclick = descargar;
+document.getElementById("reiniciar").onclick = () => {
+  if (!window.confirm("¿Borrar tus cambios y volver a la lista inicial?")) return;
+  marcas = inicial(); guardar(); dibujar();
+};
+filtro.onchange = dibujar;
+let tb; document.getElementById("buscar").addEventListener("input", () => { clearTimeout(tb); tb = setTimeout(dibujar, 250); });
+document.getElementById("limpiar").onclick = () => { document.getElementById("buscar").value = ""; dibujar(); }; document.getElementById("solo").onchange = dibujar;
+guardar(); dibujar();
+</script></body></html>

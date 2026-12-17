@@ -65,13 +65,16 @@ tools/modelo_ojo/       conversion of renders to training arrays, training scrip
 tools/sam2/             SAM 2.1 ground truth: clicks without the tracker, repair after blinks, review
 tools/comparacion/      running and evaluating the four methods; PuRe/PuReST drivers (C++)
 tools/dataset/          LPW and Świrski converted to the Mark1 layout
-tools/validacion_manual/ blinded manual-annotation sample (Annotix) and its comparison with SAM 2
+tools/validacion_manual/ blinded manual-annotation sample (Annotix) and its comparison with SAM 2;
+                        revisar_cerrados.py: local page for the hand review of the closed-eye class
 docs/paper1/MEDIDAS.md  measurement protocol, written and frozen before each sealed measurement
-data/truth_sam2/        SAM 2 ground truth per recording (pupil and iris ellipses, opening), E01–E16
+data/truth_sam2/        SAM 2 ground truth per recording (pupil and iris ellipses, opening), E01–E16;
+                        closed_review.json: hand review of the closed-eye class of E09–E16 (Section VI-A)
 data/manual_validation/ pupil polygons of two independent annotators on 320 random frames (no images), the
                         frame key and the comparison with SAM 2
 data/measure1_E01-E08/  first sealed measurement (earlier tracker version), outputs of the four methods
-data/measure2_E09-E16/  frozen solution measured once: outputs of the four methods, tables, revision analyses
+data/measure2_E09-E16/  frozen solution measured once: outputs of the four methods, tables, revision analyses;
+                        closed_reviewed/ = the same tables with the reviewed closed-eye class (the paper's results)
 data/lpw/, data/swirski/ outputs on the public datasets
 ```
 
@@ -100,6 +103,19 @@ repository, a test that needs an unreleased clip removed, `evaluar_pure.py` also
 `tools/comparacion/estadistica_mark1.py` with a fixed seed (the bootstrap intervals of the first run,
 seed not recorded, are kept in `data/measure2_E09-E16/revision/estadistica_original_semilla_desconocida.txt`
 and differ by at most 0.2 points).
+
+### Closed-eye class reviewed after the measurement
+
+Checking the frames of Fig. 4 showed that SAM 2 sometimes keeps an eye without a pupil for several frames
+after it reopens. All 4 109 frame-eyes of E09–E16 labelled closed were then reviewed by hand on the images
+only, without tracker marks, with `tools/validacion_manual/revisar_cerrados.py` (a local page that shows
+every such frame-eye; `--previa` reloads a review), giving `data/truth_sam2/closed_review.json`: the 296 with part of the pupil visible
+leave the closed class and do not count; the 52 with the eye open but the pupil hidden or out of the frame
+stay. The truth files and the tracker outputs are unchanged. `evaluar_mark1.py --revision-cerrados` applies
+the review; `./reproduce.sh evaluate` checks both the original tables (`data/measure2_E09-E16/`) and the
+reviewed ones (`data/measure2_E09-E16/closed_reviewed/`, used in the paper). Only the closed-eye counts
+change: marks with the eye closed go from 5.3 / 14.7 / 9.0 / 22.0 % to 2.8 / 13.1 / 6.5 / 19.6 % (ours, no
+network, PuRe, PuReST), with the same ranking and the same paired test result.
 
 ## Building
 

@@ -15,6 +15,9 @@ Analisis pedidos en la revision (16-12-2026; por defecto reproducen la medida co
   --conf C     umbral de confianza de PuRe / PuReST (por defecto 0,66)
   --compuerta  a PuRe / PuReST se les quita la marca donde SIEV declaro el ojo cerrado (status blink):
                la compuerta de ojo cerrado de SIEV aplicada a los otros detectores
+Revision a mano de la clase cerrada (17-12-2026):
+  --revision-cerrados F   JSON (data/truth_sam2/closed_review.json): los ojos-cuadro de "pupil_visible"
+               (cerrados en la verdad pero con algo de pupila visible) salen de la clase cerrada y no cuentan
 Red sola (16-12-2026): --metodos siev,red,red_sigue,purest  lee {red,red_sigue}/<seq>_{od,oi}.csv de
   examples/red_sola.rs (centro = maximo del mapa de la red; marca = confianza >= --conf-red, 0,5 como el pipeline)
 """
@@ -26,11 +29,12 @@ NOM = {"sinred": "Sin red", "siev": "SIEV", "pure": "PuRe", "purest": "PuReST", 
 ap = argparse.ArgumentParser()
 ap.add_argument("fixtures"); ap.add_argument("verdad"); ap.add_argument("res"); ap.add_argument("seqs", nargs="+")
 ap.add_argument("--factor", type=float, default=0.6); ap.add_argument("--conf", type=float, default=0.66)
-ap.add_argument("--compuerta", action="store_true")
+ap.add_argument("--compuerta", action="store_true"); ap.add_argument("--revision-cerrados")
 ap.add_argument("--metodos", default="sinred,siev,pure,purest"); ap.add_argument("--conf-red", type=float, default=0.5)
 ap.add_argument("--regla", default="nueva"); ap.add_argument("--fps", type=float, default=120); ap.add_argument("--json")
 a = ap.parse_args()
 MET = tuple(a.metodos.split(","))
+VISIBLE = json.load(open(a.revision_cerrados))["pupil_visible"] if a.revision_cerrados else []
 
 
 def marcas(m, s, o, n):
@@ -92,6 +96,9 @@ def medir(s):
                 V[i] = (e["pupila"]["cx"], e["pupila"]["cy"])
                 if apx > corte:
                     Vv[i] = V[i]
+        for s2, o2, f1, f2 in VISIBLE:
+            if s2 == s[:3] and o2 == o:
+                ce[f1 - 1:f2] = False          # cuadros 1-based -> indice desde 0
         R["dudosos"] += int((~ab & ~ce).sum())
         vv = vel(Vv, GR[o]); quieto = np.hypot(vv[:, 0], vv[:, 1]) < 5
         for m in MET:
@@ -128,7 +135,7 @@ def fila(nom, m, x):
           f"err vel {x['vel_err50']:.1f} / {x['vel_err95']:6.1f} | {t}")
 
 
-print(f"regla de ojo abierto: {a.regla}; verdad: {a.verdad}")
+print(f"regla de ojo abierto: {a.regla}; verdad: {a.verdad}" + (f"; revision de cerrados: {os.path.basename(a.revision_cerrados)}" if a.revision_cerrados else ""))
 tot = {m: None for m in MET}; sal = {}; dud = 0
 for s in a.seqs:
     R = medir(s); sal[s] = {}; dud += R["dudosos"]

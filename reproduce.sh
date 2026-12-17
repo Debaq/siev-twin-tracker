@@ -58,6 +58,24 @@ evaluate() {
     $PY -I tools/comparacion/estadistica_mark1.py "$R/compuerta.json" --titulo "PuReST con la compuerta de ojo cerrado de SIEV: "
   } > "$R/estadistica.txt"
   igual "$R/estadistica.txt" "$M/revision/estadistica.txt"
+  echo "Main results: the same with the closed-eye class reviewed by hand (data/truth_sam2/closed_review.json)"
+  local C="$OUT/measure2/closed_reviewed" MC="$M/closed_reviewed" RV="--revision-cerrados $T/closed_review.json"
+  mkdir -p "$C/revision"
+  for r in relativa nueva; do
+    $E $M --regla $r $RV --json "$C/$r.json" $S2 > "$C/$r.txt"; igual "$C/$r.json" "$MC/$r.json"
+  done
+  $E $M --regla relativa --compuerta $RV --json "$C/revision/compuerta.json" $S2 > "$C/revision/compuerta.txt"; igual "$C/revision/compuerta.json" "$MC/revision/compuerta.json"
+  $E $M --regla vieja --compuerta $RV --json "$C/revision/compuerta_vieja.json" $S2 > "$C/revision/compuerta_vieja.txt"; igual "$C/revision/compuerta_vieja.json" "$MC/revision/compuerta_vieja.json"
+  for c in 0.3 0.5 0.8 0.9; do
+    $E $M --regla relativa --conf $c $RV --json "$C/revision/conf_$c.json" $S2 > "$C/revision/conf_$c.txt"; igual "$C/revision/conf_$c.json" "$MC/revision/conf_$c.json"
+  done
+  for f in 0.4 0.5 0.7; do
+    $E $M --regla relativa --factor $f $RV --json "$C/revision/factor_$f.json" $S2 > "$C/revision/factor_$f.txt"; igual "$C/revision/factor_$f.json" "$MC/revision/factor_$f.json"
+  done
+  { $PY -I tools/comparacion/estadistica_mark1.py "$C/relativa.json" --titulo "Medida congelada, cerrados revisados: "
+    $PY -I tools/comparacion/estadistica_mark1.py "$C/revision/compuerta.json" --titulo "PuReST con la compuerta de ojo cerrado de SIEV, cerrados revisados: "
+  } > "$C/revision/estadistica.txt"
+  igual "$C/revision/estadistica.txt" "$MC/revision/estadistica.txt"
   echo "Figures 5, 6, 7 (Figs. 1-4 need the recordings or the synthetic set: see README)"
   $PY -I docs/paper1/manuscrito/figuras.py > "$OUT/figuras.log" 2>&1 && echo "  OK    docs/paper1/manuscrito/fig/" || { echo "  figuras.py failed, see $OUT/figuras.log"; exit 1; }
   echo "Manual validation of the SAM 2 truth (Section VI-A): two annotators vs SAM 2 and vs each other"
