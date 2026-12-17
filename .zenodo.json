@@ -1,0 +1,58 @@
+{
+ "upload_type": "software",
+ "title": "SIEV twin tracker: pupil tracker, synthetic twin and evaluation",
+ "version": "1.0.0",
+ "creators": [
+  {
+   "name": "Baier-Quezada, Nicolás",
+   "affiliation": "Escuela de Tecnología Médica, Sede Puerto Montt, Universidad Austral de Chile",
+   "orcid": "0000-0003-2818-0990"
+  },
+  {
+   "name": "Uribe-Hernández, Vanessa",
+   "affiliation": "Escuela de Tecnología Médica, Sede Puerto Montt, Universidad Austral de Chile",
+   "orcid": "0009-0003-0795-7921"
+  },
+  {
+   "name": "Barrientos-Toledo, Haydée",
+   "affiliation": "Escuela de Tecnología Médica, Sede Puerto Montt, Universidad Austral de Chile",
+   "orcid": "0000-0002-3306-4161"
+  },
+  {
+   "name": "Vargas-Bustamante, Cristina",
+   "affiliation": "Escuela de Tecnología Médica, Sede Puerto Montt, Universidad Austral de Chile",
+   "orcid": "0009-0003-8022-2200"
+  },
+  {
+   "name": "Catipillan-Ulloa, Benjamín",
+   "affiliation": "Escuela de Tecnología Médica, Sede Puerto Montt, Universidad Austral de Chile",
+   "orcid": "0009-0007-1411-3638"
+  },
+  {
+   "name": "López-Moncada, Fernanda",
+   "affiliation": "Escuela de Tecnología Médica, Sede Puerto Montt, Universidad Austral de Chile",
+   "orcid": "0000-0002-0810-7684"
+  }
+ ],
+ "description": "<p>Code, network weights, ground truth and evaluation of the paper \"A Single-Camera Binocular Videonystagmography Mask and a Hybrid Pupil Tracker Guided by a Network Trained Only on Its Synthetic Twin\".</p><p>It contains the frozen pupil tracker (Rust), the r06a network trained only on renders of a parametric 3-D twin of the mask, the Blender twin, the training scripts, the SAM 2 ground truth and the per-frame outputs of the four methods on the Mark1 volunteers, the manual validation of the truth, and <code>reproduce.sh</code>, which recomputes every table and figure of the paper and checks them against the released files. The volunteer recordings are not included.</p>",
+ "license": "polyform-noncommercial-1.0.0",
+ "keywords": [
+  "videonystagmography",
+  "pupil tracking",
+  "eye tracking",
+  "synthetic data",
+  "digital twin",
+  "domain randomization",
+  "infrared camera",
+  "vestibular testing"
+ ],
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/Debaq/siev-twin-tracker",
+   "relation": "isSupplementTo",
+   "resource_type": "software"
+  }
+ ],
+ "notes": "Code: PolyForm Noncommercial 1.0.0. Network weights and data: CC BY-NC 4.0. Blender scripts of the twin: GPL-3.0. See LICENSE.md.",
+ "access_right": "open"
+}

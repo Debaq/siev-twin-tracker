@@ -3,7 +3,9 @@ message: "If you use this code or data, please cite the paper."
 title: "SIEV twin tracker: pupil tracker, synthetic twin and evaluation"
 type: software
 repository-code: "https://github.com/Debaq/siev-twin-tracker"
+license: PolyForm-Noncommercial-1.0.0
 license-url: "https://polyformproject.org/licenses/noncommercial/1.0.0"
+version: "1.0.0"
 authors:
   - family-names: Baier-Quezada
     given-names: Nicolás
