@@ -19,7 +19,7 @@
 //!   sale cuando la confirman 2 cuadros; en el borde de un parpadeo (pupila perdida
 //!   hace menos de 1/12 s), 0,1 s de pupila salvo que el otro ojo haga el mismo salto.
 //!
-//! Version Rust de `siev_respaldo_tmp/2026-12-08_reflejo_relativo/{reflejos,relativo,binoc_fusion}.py`.
+//! Version Rust de un prototipo en Python (reflejos, relativo, binoc_fusion) del repositorio de desarrollo.
 //! Diferencias: sombrero de copa con cuadrado (lado 27 px a 1280) en vez de
 //! elipse de 31; ganancias aprendidas en vivo (no de la prueba completa).
 

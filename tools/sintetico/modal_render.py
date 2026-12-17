@@ -5,7 +5,7 @@
 
 Semilla = persona sintetica (aleatorio.py); "fija" = cara fija de escena.PARAMS.
 Salida: <salida>/sint_<guion>_s<semilla>/ con video.mjpeg (sin pgm), verdad.jsonl, verdad_extra.jsonl,
-escena.json (defecto siev_vng_datos/sintetico). Lo que ya existe no se rehace.
+escena.json (defecto externos/datos/sintetico). Lo que ya existe no se rehace.
 """
 import io
 import os
