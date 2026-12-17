@@ -1,0 +1,58 @@
+{
+ "nota": "Traza del pipeline congelado (59d0a4e) sobre fixtures/mark1_dev1, OD; frame_idx desde 0 = pgm idx+1; coordenadas de la imagen combinada (OD: +0,+54 a la imagen completa).",
+ "cuadros": {
+  "400": {
+   "frame_idx": 400,
+   "eye": "right",
+   "status": "detected",
+   "raw_x": 159.2256,
+   "raw_y": 65.42207,
+   "raw_radius": 23.776424,
+   "raw_confidence": 0.88985765,
+   "trk_x": 159.2256,
+   "trk_y": 65.42207,
+   "trk_radius_smoothed": 23.830948,
+   "velocity_x": -0.07650457,
+   "velocity_y": -0.13533086,
+   "lost_count": 0,
+   "threshold_used": 25,
+   "search_box": [
+    68,
+    0,
+    249,
+    153
+   ],
+   "filtered_x": 5.122232564290357,
+   "filtered_y": -0.6525700887044223,
+   "raw_a": 27.400623,
+   "raw_b": 25.242712,
+   "raw_ang": -69.73473,
+   "origen": "medida"
+  },
+  "2906": {
+   "frame_idx": 2906,
+   "eye": "right",
+   "status": "blink",
+   "raw_x": null,
+   "raw_y": null,
+   "raw_radius": null,
+   "raw_confidence": -1.0,
+   "trk_x": 154.28943,
+   "trk_y": 82.64497,
+   "trk_radius_smoothed": 21.9039,
+   "velocity_x": 0.844772,
+   "velocity_y": 6.294045,
+   "lost_count": 0,
+   "threshold_used": 31,
+   "search_box": [
+    55,
+    0,
+    256,
+    190
+   ],
+   "filtered_x": null,
+   "filtered_y": null,
+   "origen": "nada"
+  }
+ }
+}

@@ -1,0 +1,4 @@
+{"nombre":"parpadeo","fps":120,
+ "segmentos":[
+  {"fase":"fijacion","dur":0.8,"ojos":{"h":3,"pupila_mm":2.8},"parpadeos":[{"t":0.3,"dur_ms":200}]},
+  {"fase":"sacadas","dur":1.2,"ojos":{"h":{"tipo":"keys","suave":true,"k":[[0,3],[0.3,3],[0.35,-12],[0.8,-12],[0.85,12],[1.2,12]]},"v":{"tipo":"sacada","t":0.5,"desde":0,"hasta":8},"pupila_mm":{"tipo":"keys","k":[[0,2.8],[1.2,4.0]]}}}]}

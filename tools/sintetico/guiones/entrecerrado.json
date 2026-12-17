@@ -1,0 +1,5 @@
+{"nombre":"entrecerrado","fps":120,
+ "segmentos":[
+  {"fase":"abierto","dur":0.4,"ojos":{"pupila_mm":3.0}},
+  {"fase":"entrecerrando","dur":1.2,"ojos":{"apertura":{"tipo":"keys","k":[[0,1],[0.6,0.35],[1.2,0.0]]},"pupila_mm":3.0}},
+  {"fase":"reabriendo","dur":0.8,"ojos":{"apertura":{"tipo":"keys","k":[[0,0],[0.8,1]]},"pupila_mm":3.0}}]}

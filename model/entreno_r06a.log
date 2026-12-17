@@ -1,0 +1,807 @@
+/usr/local/bin/python -u /src/entrenar.py --datos /datos/annotix /datos/sintetico_ds /datos/sintetico_ds_t2 --out /datos/salidas/r06a --nombre siev_ojo_r06a --epocas 40 --workers 7 --excluir test_*,sint_[!s]* --val sint_sueltos_s28?,sint_sueltos_s29?,sint_sueltos_s300
+dispositivo cuda 2.15.0+cu132
+{'sint_sueltos_s101': 53, 'sint_sueltos_s102': 60, 'sint_sueltos_s103': 59, 'sint_sueltos_s104': 54, 'sint_sueltos_s105': 56, 'sint_sueltos_s106': 57, 'sint_sueltos_s107': 52, 'sint_sueltos_s108': 54, 'sint_sueltos_s109': 58, 'sint_sueltos_s110': 58, 'sint_sueltos_s111': 55, 'sint_sueltos_s112': 56, 'sint_sueltos_s113': 53, 'sint_sueltos_s114': 53, 'sint_sueltos_s115': 55, 'sint_sueltos_s116': 58, 'sint_sueltos_s117': 53, 'sint_sueltos_s118': 51, 'sint_sueltos_s119': 56, 'sint_sueltos_s120': 58, 'sint_sueltos_s121': 53, 'sint_sueltos_s122': 58, 'sint_sueltos_s123': 53, 'sint_sueltos_s124': 57, 'sint_sueltos_s125': 49, 'sint_sueltos_s126': 59, 'sint_sueltos_s127': 58, 'sint_sueltos_s128': 59, 'sint_sueltos_s129': 60, 'sint_sueltos_s130': 54, 'sint_sueltos_s131': 55, 'sint_sueltos_s132': 58, 'sint_sueltos_s133': 54, 'sint_sueltos_s134': 53, 'sint_sueltos_s135': 56, 'sint_sueltos_s136': 49, 'sint_sueltos_s137': 55, 'sint_sueltos_s138': 58, 'sint_sueltos_s139': 60, 'sint_sueltos_s140': 55, 'sint_sueltos_s141': 48, 'sint_sueltos_s142': 57, 'sint_sueltos_s143': 52, 'sint_sueltos_s144': 50, 'sint_sueltos_s145': 51, 'sint_sueltos_s146': 51, 'sint_sueltos_s147': 59, 'sint_sueltos_s148': 55, 'sint_sueltos_s149': 54, 'sint_sueltos_s150': 59, 'sint_sueltos_s151': 57, 'sint_sueltos_s152': 58, 'sint_sueltos_s153': 60, 'sint_sueltos_s154': 56, 'sint_sueltos_s155': 50, 'sint_sueltos_s156': 60, 'sint_sueltos_s157': 59, 'sint_sueltos_s158': 59, 'sint_sueltos_s159': 58, 'sint_sueltos_s160': 49, 'sint_sueltos_s161': 56, 'sint_sueltos_s162': 54, 'sint_sueltos_s163': 50, 'sint_sueltos_s164': 56, 'sint_sueltos_s165': 58, 'sint_sueltos_s166': 60, 'sint_sueltos_s167': 56, 'sint_sueltos_s168': 54, 'sint_sueltos_s169': 56, 'sint_sueltos_s170': 54, 'sint_sueltos_s171': 58, 'sint_sueltos_s172': 58, 'sint_sueltos_s173': 58, 'sint_sueltos_s174': 55, 'sint_sueltos_s175': 54, 'sint_sueltos_s176': 56, 'sint_sueltos_s177': 56, 'sint_sueltos_s178': 58, 'sint_sueltos_s179': 53, 'sint_sueltos_s180': 56, 'sint_sueltos_s181': 55, 'sint_sueltos_s182': 56, 'sint_sueltos_s183': 54, 'sint_sueltos_s184': 53, 'sint_sueltos_s185': 57, 'sint_sueltos_s186': 60, 'sint_sueltos_s187': 60, 'sint_sueltos_s188': 55, 'sint_sueltos_s189': 55, 'sint_sueltos_s190': 53, 'sint_sueltos_s191': 52, 'sint_sueltos_s192': 53, 'sint_sueltos_s193': 59, 'sint_sueltos_s194': 52, 'sint_sueltos_s195': 59, 'sint_sueltos_s196': 54, 'sint_sueltos_s197': 60, 'sint_sueltos_s198': 54, 'sint_sueltos_s199': 55, 'sint_sueltos_s200': 55, 'sint_sueltos_s201': 53, 'sint_sueltos_s202': 57, 'sint_sueltos_s203': 57, 'sint_sueltos_s204': 59, 'sint_sueltos_s205': 56, 'sint_sueltos_s206': 56, 'sint_sueltos_s207': 54, 'sint_sueltos_s208': 56, 'sint_sueltos_s209': 54, 'sint_sueltos_s210': 56, 'sint_sueltos_s211': 58, 'sint_sueltos_s212': 55, 'sint_sueltos_s213': 58, 'sint_sueltos_s214': 56, 'sint_sueltos_s215': 59, 'sint_sueltos_s216': 60, 'sint_sueltos_s217': 58, 'sint_sueltos_s218': 54, 'sint_sueltos_s219': 55, 'sint_sueltos_s220': 55, 'sint_sueltos_s221': 54, 'sint_sueltos_s222': 49, 'sint_sueltos_s223': 57, 'sint_sueltos_s224': 54, 'sint_sueltos_s225': 56, 'sint_sueltos_s226': 56, 'sint_sueltos_s227': 52, 'sint_sueltos_s228': 58, 'sint_sueltos_s229': 59, 'sint_sueltos_s230': 51, 'sint_sueltos_s231': 57, 'sint_sueltos_s232': 58, 'sint_sueltos_s233': 57, 'sint_sueltos_s234': 58, 'sint_sueltos_s235': 55, 'sint_sueltos_s236': 58, 'sint_sueltos_s237': 52, 'sint_sueltos_s238': 58, 'sint_sueltos_s239': 56, 'sint_sueltos_s240': 48, 'sint_sueltos_s241': 58, 'sint_sueltos_s242': 59, 'sint_sueltos_s243': 51, 'sint_sueltos_s244': 52, 'sint_sueltos_s245': 53, 'sint_sueltos_s246': 59, 'sint_sueltos_s247': 56, 'sint_sueltos_s248': 56, 'sint_sueltos_s249': 60, 'sint_sueltos_s250': 54, 'sint_sueltos_s251': 53, 'sint_sueltos_s252': 58, 'sint_sueltos_s253': 57, 'sint_sueltos_s254': 60, 'sint_sueltos_s255': 58, 'sint_sueltos_s256': 58, 'sint_sueltos_s257': 54, 'sint_sueltos_s258': 57, 'sint_sueltos_s259': 57, 'sint_sueltos_s260': 51, 'sint_sueltos_s261': 55, 'sint_sueltos_s262': 56, 'sint_sueltos_s263': 56, 'sint_sueltos_s264': 53, 'sint_sueltos_s265': 60, 'sint_sueltos_s266': 59, 'sint_sueltos_s267': 53, 'sint_sueltos_s268': 59, 'sint_sueltos_s269': 53, 'sint_sueltos_s270': 47, 'sint_sueltos_s271': 59, 'sint_sueltos_s272': 55, 'sint_sueltos_s273': 59, 'sint_sueltos_s274': 59, 'sint_sueltos_s275': 51, 'sint_sueltos_s276': 56, 'sint_sueltos_s277': 60, 'sint_sueltos_s278': 57, 'sint_sueltos_s279': 56, 'sint_sueltos_s280': 57, 'sint_sueltos_s281': 58, 'sint_sueltos_s282': 51, 'sint_sueltos_s283': 56, 'sint_sueltos_s284': 58, 'sint_sueltos_s285': 56, 'sint_sueltos_s286': 57, 'sint_sueltos_s287': 55, 'sint_sueltos_s288': 58, 'sint_sueltos_s289': 59, 'sint_sueltos_s290': 55, 'sint_sueltos_s291': 49, 'sint_sueltos_s292': 50, 'sint_sueltos_s293': 54, 'sint_sueltos_s294': 57, 'sint_sueltos_s295': 60, 'sint_sueltos_s296': 59, 'sint_sueltos_s297': 58, 'sint_sueltos_s298': 48, 'sint_sueltos_s299': 57, 'sint_sueltos_s300': 58}
+entrena reales 0 con iris 0 ; sinteticas 9964
+entrena 9964 mitades; val ['sint_sueltos_s280', 'sint_sueltos_s281', 'sint_sueltos_s282', 'sint_sueltos_s283', 'sint_sueltos_s284', 'sint_sueltos_s285', 'sint_sueltos_s286', 'sint_sueltos_s287', 'sint_sueltos_s288', 'sint_sueltos_s289', 'sint_sueltos_s290', 'sint_sueltos_s291', 'sint_sueltos_s292', 'sint_sueltos_s293', 'sint_sueltos_s294', 'sint_sueltos_s295', 'sint_sueltos_s296', 'sint_sueltos_s297', 'sint_sueltos_s298', 'sint_sueltos_s299', 'sint_sueltos_s300'] ; informar []
+parametros 62868
+muestreo: cerrados 0.15 de 2367 ; frac_real None
+{"epoca": 0, "foc": 3.2979399910220852, "l1": 2.5950195309403656, "seg": 4.1}
+{"epoca": 1, "foc": 1.792750180541695, "l1": 1.1591079506007107, "seg": 2.9}
+{"epoca": 2, "foc": 1.0122818482386602, "l1": 0.8473592686962772, "seg": 2.9}
+{"epoca": 3, "foc": 0.6796798760240729, "l1": 0.7859528970408749, "seg": 2.9}
+{"epoca": 4, "foc": 0.5166693082103482, "l1": 0.734554114279809, "seg": 2.9, "sint_sueltos_s280@1.0_det": 1.0, "sint_sueltos_s280@1.0_p95": 21.72420883178711, "sint_sueltos_s280@1.0_fp": 0.09090909090909091, "sint_sueltos_s280@0.6_det": 0.9782608695652174, "sint_sueltos_s280@0.6_p95": 19.803787231445312, "sint_sueltos_s280@0.6_fp": 0.0, "sint_sueltos_s281@1.0_det": 0.9302325581395349, "sint_sueltos_s281@1.0_p95": 8.482099533081055, "sint_sueltos_s281@1.0_fp": 0.3333333333333333, "sint_sueltos_s281@0.6_det": 0.8837209302325582, "sint_sueltos_s281@0.6_p95": 9.016885757446289, "sint_sueltos_s281@0.6_fp": 0.06666666666666667, "sint_sueltos_s282@1.0_det": 1.0, "sint_sueltos_s282@1.0_p95": 19.94736671447754, "sint_sueltos_s282@1.0_fp": 0.0, "sint_sueltos_s282@0.6_det": 1.0, "sint_sueltos_s282@0.6_p95": 17.817747116088867, "sint_sueltos_s282@0.6_fp": 0.11764705882352941, "sint_sueltos_s283@1.0_det": 0.9555555555555556, "sint_sueltos_s283@1.0_p95": 10.581613540649414, "sint_sueltos_s283@1.0_fp": 0.0, "sint_sueltos_s283@0.6_det": 0.7555555555555555, "sint_sueltos_s283@0.6_p95": 15.778273582458496, "sint_sueltos_s283@0.6_fp": 0.09090909090909091, "sint_sueltos_s284@1.0_det": 1.0, "sint_sueltos_s284@1.0_p95": 13.043907165527344, "sint_sueltos_s284@1.0_fp": 0.21428571428571427, "sint_sueltos_s284@0.6_det": 0.9318181818181818, "sint_sueltos_s284@0.6_p95": 12.95556926727295, "sint_sueltos_s284@0.6_fp": 0.0, "sint_sueltos_s285@1.0_det": 0.9767441860465116, "sint_sueltos_s285@1.0_p95": 10.507354736328125, "sint_sueltos_s285@1.0_fp": 0.0, "sint_sueltos_s285@0.6_det": 0.8372093023255814, "sint_sueltos_s285@0.6_p95": 13.599773406982422, "sint_sueltos_s285@0.6_fp": 0.0, "sint_sueltos_s286@1.0_det": 0.8979591836734694, "sint_sueltos_s286@1.0_p95": 8.708233833312988, "sint_sueltos_s286@1.0_fp": 0.0, "sint_sueltos_s286@0.6_det": 0.673469387755102, "sint_sueltos_s286@0.6_p95": 12.576383590698242, "sint_sueltos_s286@0.6_fp": 0.0, "sint_sueltos_s287@1.0_det": 0.8048780487804879, "sint_sueltos_s287@1.0_p95": 9.849103927612305, "sint_sueltos_s287@1.0_fp": 0.07142857142857142, "sint_sueltos_s287@0.6_det": 0.7804878048780488, "sint_sueltos_s287@0.6_p95": 17.866840362548828, "sint_sueltos_s287@0.6_fp": 0.0, "sint_sueltos_s288@1.0_det": 0.9333333333333333, "sint_sueltos_s288@1.0_p95": 6.392019271850586, "sint_sueltos_s288@1.0_fp": 0.0, "sint_sueltos_s288@0.6_det": 0.9333333333333333, "sint_sueltos_s288@0.6_p95": 9.569720268249512, "sint_sueltos_s288@0.6_fp": 0.07692307692307693, "sint_sueltos_s289@1.0_det": 1.0, "sint_sueltos_s289@1.0_p95": 7.291490077972412, "sint_sueltos_s289@1.0_fp": 0.0, "sint_sueltos_s289@0.6_det": 0.9814814814814815, "sint_sueltos_s289@0.6_p95": 12.02575397491455, "sint_sueltos_s289@0.6_fp": 0.0, "sint_sueltos_s290@1.0_det": 0.9555555555555556, "sint_sueltos_s290@1.0_p95": 9.4764986038208, "sint_sueltos_s290@1.0_fp": 0.0, "sint_sueltos_s290@0.6_det": 0.9555555555555556, "sint_sueltos_s290@0.6_p95": 17.59157943725586, "sint_sueltos_s290@0.6_fp": 0.0, "sint_sueltos_s291@1.0_det": 1.0, "sint_sueltos_s291@1.0_p95": 9.190155982971191, "sint_sueltos_s291@1.0_fp": 0.0, "sint_sueltos_s291@0.6_det": 1.0, "sint_sueltos_s291@0.6_p95": 8.625544548034668, "sint_sueltos_s291@0.6_fp": 0.0, "sint_sueltos_s292@1.0_det": 0.9459459459459459, "sint_sueltos_s292@1.0_p95": 16.1939697265625, "sint_sueltos_s292@1.0_fp": 0.0, "sint_sueltos_s292@0.6_det": 0.972972972972973, "sint_sueltos_s292@0.6_p95": 18.02901268005371, "sint_sueltos_s292@0.6_fp": 0.0, "sint_sueltos_s293@1.0_det": 0.90625, "sint_sueltos_s293@1.0_p95": 12.584983825683594, "sint_sueltos_s293@1.0_fp": 0.22727272727272727, "sint_sueltos_s293@0.6_det": 0.90625, "sint_sueltos_s293@0.6_p95": 66.76214599609375, "sint_sueltos_s293@0.6_fp": 0.22727272727272727, "sint_sueltos_s294@1.0_det": 0.9777777777777777, "sint_sueltos_s294@1.0_p95": 7.878983974456787, "sint_sueltos_s294@1.0_fp": 0.0, "sint_sueltos_s294@0.6_det": 0.8444444444444444, "sint_sueltos_s294@0.6_p95": 6.971551418304443, "sint_sueltos_s294@0.6_fp": 0.08333333333333333, "sint_sueltos_s295@1.0_det": 1.0, "sint_sueltos_s295@1.0_p95": 12.780216217041016, "sint_sueltos_s295@1.0_fp": 0.07142857142857142, "sint_sueltos_s295@0.6_det": 1.0, "sint_sueltos_s295@0.6_p95": 10.190828323364258, "sint_sueltos_s295@0.6_fp": 0.07142857142857142, "sint_sueltos_s296@1.0_det": 1.0, "sint_sueltos_s296@1.0_p95": 6.669809818267822, "sint_sueltos_s296@1.0_fp": 0.13333333333333333, "sint_sueltos_s296@0.6_det": 0.8409090909090909, "sint_sueltos_s296@0.6_p95": 8.957491874694824, "sint_sueltos_s296@0.6_fp": 0.0, "sint_sueltos_s297@1.0_det": 0.9787234042553191, "sint_sueltos_s297@1.0_p95": 7.765381336212158, "sint_sueltos_s297@1.0_fp": 0.09090909090909091, "sint_sueltos_s297@0.6_det": 0.9787234042553191, "sint_sueltos_s297@0.6_p95": 7.442245960235596, "sint_sueltos_s297@0.6_fp": 0.0, "sint_sueltos_s298@1.0_det": 1.0, "sint_sueltos_s298@1.0_p95": 13.731325149536133, "sint_sueltos_s298@1.0_fp": 0.0, "sint_sueltos_s298@0.6_det": 0.868421052631579, "sint_sueltos_s298@0.6_p95": 9.993795394897461, "sint_sueltos_s298@0.6_fp": 0.0, "sint_sueltos_s299@1.0_det": 1.0, "sint_sueltos_s299@1.0_p95": 15.182390213012695, "sint_sueltos_s299@1.0_fp": 0.0, "sint_sueltos_s299@0.6_det": 0.9811320754716981, "sint_sueltos_s299@0.6_p95": 9.299890518188477, "sint_sueltos_s299@0.6_fp": 0.25, "sint_sueltos_s300@1.0_det": 0.825, "sint_sueltos_s300@1.0_p95": 11.19791030883789, "sint_sueltos_s300@1.0_fp": 0.16666666666666666, "sint_sueltos_s300@0.6_det": 0.675, "sint_sueltos_s300@0.6_p95": 12.389751434326172, "sint_sueltos_s300@0.6_fp": 0.0, "puntaje": 0.2062088957308882}
+{"epoca": 5, "foc": 0.4367991995501828, "l1": 0.6886643419018039, "seg": 2.9}
+{"epoca": 6, "foc": 0.3797979076187332, "l1": 0.6576099302861598, "seg": 2.9}
+{"epoca": 7, "foc": 0.3336351347434056, "l1": 0.6311589146589304, "seg": 2.9}
+{"epoca": 8, "foc": 0.29090382468390774, "l1": 0.6117107937862347, "seg": 2.9}
+{"epoca": 9, "foc": 0.27549543144640987, "l1": 0.5972263913650018, "seg": 2.9, "sint_sueltos_s280@1.0_det": 1.0, "sint_sueltos_s280@1.0_p95": 14.41782283782959, "sint_sueltos_s280@1.0_fp": 0.2727272727272727, "sint_sueltos_s280@0.6_det": 1.0, "sint_sueltos_s280@0.6_p95": 17.659934997558594, "sint_sueltos_s280@0.6_fp": 0.2727272727272727, "sint_sueltos_s281@1.0_det": 0.9767441860465116, "sint_sueltos_s281@1.0_p95": 6.720606803894043, "sint_sueltos_s281@1.0_fp": 0.13333333333333333, "sint_sueltos_s281@0.6_det": 1.0, "sint_sueltos_s281@0.6_p95": 10.430023193359375, "sint_sueltos_s281@0.6_fp": 0.0, "sint_sueltos_s282@1.0_det": 1.0, "sint_sueltos_s282@1.0_p95": 14.8311128616333, "sint_sueltos_s282@1.0_fp": 0.058823529411764705, "sint_sueltos_s282@0.6_det": 1.0, "sint_sueltos_s282@0.6_p95": 12.164247512817383, "sint_sueltos_s282@0.6_fp": 0.35294117647058826, "sint_sueltos_s283@1.0_det": 1.0, "sint_sueltos_s283@1.0_p95": 6.692540645599365, "sint_sueltos_s283@1.0_fp": 0.0, "sint_sueltos_s283@0.6_det": 1.0, "sint_sueltos_s283@0.6_p95": 15.139036178588867, "sint_sueltos_s283@0.6_fp": 0.0, "sint_sueltos_s284@1.0_det": 1.0, "sint_sueltos_s284@1.0_p95": 10.060054779052734, "sint_sueltos_s284@1.0_fp": 0.07142857142857142, "sint_sueltos_s284@0.6_det": 1.0, "sint_sueltos_s284@0.6_p95": 8.686497688293457, "sint_sueltos_s284@0.6_fp": 0.07142857142857142, "sint_sueltos_s285@1.0_det": 1.0, "sint_sueltos_s285@1.0_p95": 9.441720962524414, "sint_sueltos_s285@1.0_fp": 0.3076923076923077, "sint_sueltos_s285@0.6_det": 0.9534883720930233, "sint_sueltos_s285@0.6_p95": 10.152606010437012, "sint_sueltos_s285@0.6_fp": 0.0, "sint_sueltos_s286@1.0_det": 0.9795918367346939, "sint_sueltos_s286@1.0_p95": 6.017247200012207, "sint_sueltos_s286@1.0_fp": 0.125, "sint_sueltos_s286@0.6_det": 0.8979591836734694, "sint_sueltos_s286@0.6_p95": 36.82564926147461, "sint_sueltos_s286@0.6_fp": 0.125, "sint_sueltos_s287@1.0_det": 0.9512195121951219, "sint_sueltos_s287@1.0_p95": 26.21560287475586, "sint_sueltos_s287@1.0_fp": 0.42857142857142855, "sint_sueltos_s287@0.6_det": 0.9512195121951219, "sint_sueltos_s287@0.6_p95": 55.582096099853516, "sint_sueltos_s287@0.6_fp": 0.21428571428571427, "sint_sueltos_s288@1.0_det": 1.0, "sint_sueltos_s288@1.0_p95": 4.6591033935546875, "sint_sueltos_s288@1.0_fp": 0.23076923076923078, "sint_sueltos_s288@0.6_det": 1.0, "sint_sueltos_s288@0.6_p95": 7.692708969116211, "sint_sueltos_s288@0.6_fp": 0.0, "sint_sueltos_s289@1.0_det": 1.0, "sint_sueltos_s289@1.0_p95": 5.4590163230896, "sint_sueltos_s289@1.0_fp": 0.0, "sint_sueltos_s289@0.6_det": 0.9814814814814815, "sint_sueltos_s289@0.6_p95": 5.909246444702148, "sint_sueltos_s289@0.6_fp": 0.0, "sint_sueltos_s290@1.0_det": 1.0, "sint_sueltos_s290@1.0_p95": 7.8898491859436035, "sint_sueltos_s290@1.0_fp": 0.1, "sint_sueltos_s290@0.6_det": 1.0, "sint_sueltos_s290@0.6_p95": 9.243766784667969, "sint_sueltos_s290@0.6_fp": 0.1, "sint_sueltos_s291@1.0_det": 1.0, "sint_sueltos_s291@1.0_p95": 7.877109527587891, "sint_sueltos_s291@1.0_fp": 0.0, "sint_sueltos_s291@0.6_det": 1.0, "sint_sueltos_s291@0.6_p95": 7.063628196716309, "sint_sueltos_s291@0.6_fp": 0.0, "sint_sueltos_s292@1.0_det": 1.0, "sint_sueltos_s292@1.0_p95": 15.754030227661133, "sint_sueltos_s292@1.0_fp": 0.38461538461538464, "sint_sueltos_s292@0.6_det": 1.0, "sint_sueltos_s292@0.6_p95": 15.320585250854492, "sint_sueltos_s292@0.6_fp": 0.07692307692307693, "sint_sueltos_s293@1.0_det": 0.96875, "sint_sueltos_s293@1.0_p95": 9.504135131835938, "sint_sueltos_s293@1.0_fp": 0.6818181818181818, "sint_sueltos_s293@0.6_det": 1.0, "sint_sueltos_s293@0.6_p95": 32.267250061035156, "sint_sueltos_s293@0.6_fp": 0.22727272727272727, "sint_sueltos_s294@1.0_det": 1.0, "sint_sueltos_s294@1.0_p95": 5.099263668060303, "sint_sueltos_s294@1.0_fp": 0.08333333333333333, "sint_sueltos_s294@0.6_det": 1.0, "sint_sueltos_s294@0.6_p95": 6.727318286895752, "sint_sueltos_s294@0.6_fp": 0.08333333333333333, "sint_sueltos_s295@1.0_det": 1.0, "sint_sueltos_s295@1.0_p95": 9.56087875366211, "sint_sueltos_s295@1.0_fp": 0.0, "sint_sueltos_s295@0.6_det": 1.0, "sint_sueltos_s295@0.6_p95": 9.733138084411621, "sint_sueltos_s295@0.6_fp": 0.0, "sint_sueltos_s296@1.0_det": 1.0, "sint_sueltos_s296@1.0_p95": 6.831393718719482, "sint_sueltos_s296@1.0_fp": 0.0, "sint_sueltos_s296@0.6_det": 0.9772727272727273, "sint_sueltos_s296@0.6_p95": 6.611825942993164, "sint_sueltos_s296@0.6_fp": 0.0, "sint_sueltos_s297@1.0_det": 1.0, "sint_sueltos_s297@1.0_p95": 5.720040321350098, "sint_sueltos_s297@1.0_fp": 0.18181818181818182, "sint_sueltos_s297@0.6_det": 1.0, "sint_sueltos_s297@0.6_p95": 6.692809581756592, "sint_sueltos_s297@0.6_fp": 0.0, "sint_sueltos_s298@1.0_det": 1.0, "sint_sueltos_s298@1.0_p95": 9.0127534866333, "sint_sueltos_s298@1.0_fp": 0.0, "sint_sueltos_s298@0.6_det": 1.0, "sint_sueltos_s298@0.6_p95": 9.845004081726074, "sint_sueltos_s298@0.6_fp": 0.1, "sint_sueltos_s299@1.0_det": 1.0, "sint_sueltos_s299@1.0_p95": 10.351564407348633, "sint_sueltos_s299@1.0_fp": 0.0, "sint_sueltos_s299@0.6_det": 1.0, "sint_sueltos_s299@0.6_p95": 8.132737159729004, "sint_sueltos_s299@0.6_fp": 0.0, "sint_sueltos_s300@1.0_det": 0.9, "sint_sueltos_s300@1.0_p95": 6.474431037902832, "sint_sueltos_s300@1.0_fp": 0.2777777777777778, "sint_sueltos_s300@0.6_det": 0.975, "sint_sueltos_s300@0.6_p95": 19.494173049926758, "sint_sueltos_s300@0.6_fp": 0.16666666666666666, "puntaje": 0.2591955164287896}
+{"epoca": 10, "foc": 0.25903053775236207, "l1": 0.5813449435419851, "seg": 2.9}
+{"epoca": 11, "foc": 0.23762119513053398, "l1": 0.5640122940788022, "seg": 2.9}
+{"epoca": 12, "foc": 0.2172861805596909, "l1": 0.5544761218033828, "seg": 2.9}
+{"epoca": 13, "foc": 0.18931084542305437, "l1": 0.5355075121699989, "seg": 2.9}
+{"epoca": 14, "foc": 0.18595176761026505, "l1": 0.5213585538523537, "seg": 2.9, "sint_sueltos_s280@1.0_det": 1.0, "sint_sueltos_s280@1.0_p95": 13.140304565429688, "sint_sueltos_s280@1.0_fp": 0.0, "sint_sueltos_s280@0.6_det": 1.0, "sint_sueltos_s280@0.6_p95": 11.28377628326416, "sint_sueltos_s280@0.6_fp": 0.0, "sint_sueltos_s281@1.0_det": 0.9767441860465116, "sint_sueltos_s281@1.0_p95": 7.198779106140137, "sint_sueltos_s281@1.0_fp": 0.0, "sint_sueltos_s281@0.6_det": 1.0, "sint_sueltos_s281@0.6_p95": 7.594311714172363, "sint_sueltos_s281@0.6_fp": 0.13333333333333333, "sint_sueltos_s282@1.0_det": 1.0, "sint_sueltos_s282@1.0_p95": 13.754748344421387, "sint_sueltos_s282@1.0_fp": 0.0, "sint_sueltos_s282@0.6_det": 1.0, "sint_sueltos_s282@0.6_p95": 12.708374977111816, "sint_sueltos_s282@0.6_fp": 0.23529411764705882, "sint_sueltos_s283@1.0_det": 1.0, "sint_sueltos_s283@1.0_p95": 4.653671741485596, "sint_sueltos_s283@1.0_fp": 0.0, "sint_sueltos_s283@0.6_det": 1.0, "sint_sueltos_s283@0.6_p95": 11.204495429992676, "sint_sueltos_s283@0.6_fp": 0.18181818181818182, "sint_sueltos_s284@1.0_det": 1.0, "sint_sueltos_s284@1.0_p95": 6.972867965698242, "sint_sueltos_s284@1.0_fp": 0.07142857142857142, "sint_sueltos_s284@0.6_det": 1.0, "sint_sueltos_s284@0.6_p95": 8.961992263793945, "sint_sueltos_s284@0.6_fp": 0.07142857142857142, "sint_sueltos_s285@1.0_det": 1.0, "sint_sueltos_s285@1.0_p95": 7.50966215133667, "sint_sueltos_s285@1.0_fp": 0.0, "sint_sueltos_s285@0.6_det": 1.0, "sint_sueltos_s285@0.6_p95": 9.544624328613281, "sint_sueltos_s285@0.6_fp": 0.0, "sint_sueltos_s286@1.0_det": 0.9795918367346939, "sint_sueltos_s286@1.0_p95": 3.4054572582244873, "sint_sueltos_s286@1.0_fp": 0.125, "sint_sueltos_s286@0.6_det": 0.9387755102040817, "sint_sueltos_s286@0.6_p95": 9.582609176635742, "sint_sueltos_s286@0.6_fp": 0.125, "sint_sueltos_s287@1.0_det": 0.8780487804878049, "sint_sueltos_s287@1.0_p95": 10.631144523620605, "sint_sueltos_s287@1.0_fp": 0.21428571428571427, "sint_sueltos_s287@0.6_det": 0.7804878048780488, "sint_sueltos_s287@0.6_p95": 10.62962818145752, "sint_sueltos_s287@0.6_fp": 0.07142857142857142, "sint_sueltos_s288@1.0_det": 1.0, "sint_sueltos_s288@1.0_p95": 3.1629130840301514, "sint_sueltos_s288@1.0_fp": 0.0, "sint_sueltos_s288@0.6_det": 0.9777777777777777, "sint_sueltos_s288@0.6_p95": 4.025424957275391, "sint_sueltos_s288@0.6_fp": 0.07692307692307693, "sint_sueltos_s289@1.0_det": 1.0, "sint_sueltos_s289@1.0_p95": 3.72419810295105, "sint_sueltos_s289@1.0_fp": 0.0, "sint_sueltos_s289@0.6_det": 0.9814814814814815, "sint_sueltos_s289@0.6_p95": 6.764916896820068, "sint_sueltos_s289@0.6_fp": 0.0, "sint_sueltos_s290@1.0_det": 1.0, "sint_sueltos_s290@1.0_p95": 7.474827289581299, "sint_sueltos_s290@1.0_fp": 0.0, "sint_sueltos_s290@0.6_det": 1.0, "sint_sueltos_s290@0.6_p95": 8.799132347106934, "sint_sueltos_s290@0.6_fp": 0.0, "sint_sueltos_s291@1.0_det": 1.0, "sint_sueltos_s291@1.0_p95": 7.476284027099609, "sint_sueltos_s291@1.0_fp": 0.0, "sint_sueltos_s291@0.6_det": 1.0, "sint_sueltos_s291@0.6_p95": 8.602282524108887, "sint_sueltos_s291@0.6_fp": 0.0, "sint_sueltos_s292@1.0_det": 0.972972972972973, "sint_sueltos_s292@1.0_p95": 16.21569061279297, "sint_sueltos_s292@1.0_fp": 0.07692307692307693, "sint_sueltos_s292@0.6_det": 1.0, "sint_sueltos_s292@0.6_p95": 14.709908485412598, "sint_sueltos_s292@0.6_fp": 0.23076923076923078, "sint_sueltos_s293@1.0_det": 0.96875, "sint_sueltos_s293@1.0_p95": 7.823333740234375, "sint_sueltos_s293@1.0_fp": 0.2727272727272727, "sint_sueltos_s293@0.6_det": 1.0, "sint_sueltos_s293@0.6_p95": 32.08518981933594, "sint_sueltos_s293@0.6_fp": 0.4090909090909091, "sint_sueltos_s294@1.0_det": 1.0, "sint_sueltos_s294@1.0_p95": 3.70588755607605, "sint_sueltos_s294@1.0_fp": 0.0, "sint_sueltos_s294@0.6_det": 1.0, "sint_sueltos_s294@0.6_p95": 4.825030326843262, "sint_sueltos_s294@0.6_fp": 0.0, "sint_sueltos_s295@1.0_det": 1.0, "sint_sueltos_s295@1.0_p95": 8.176616668701172, "sint_sueltos_s295@1.0_fp": 0.07142857142857142, "sint_sueltos_s295@0.6_det": 1.0, "sint_sueltos_s295@0.6_p95": 6.790566444396973, "sint_sueltos_s295@0.6_fp": 0.07142857142857142, "sint_sueltos_s296@1.0_det": 1.0, "sint_sueltos_s296@1.0_p95": 5.487460136413574, "sint_sueltos_s296@1.0_fp": 0.0, "sint_sueltos_s296@0.6_det": 1.0, "sint_sueltos_s296@0.6_p95": 5.170347213745117, "sint_sueltos_s296@0.6_fp": 0.0, "sint_sueltos_s297@1.0_det": 1.0, "sint_sueltos_s297@1.0_p95": 4.185637950897217, "sint_sueltos_s297@1.0_fp": 0.0, "sint_sueltos_s297@0.6_det": 1.0, "sint_sueltos_s297@0.6_p95": 4.855025768280029, "sint_sueltos_s297@0.6_fp": 0.0, "sint_sueltos_s298@1.0_det": 1.0, "sint_sueltos_s298@1.0_p95": 8.945611000061035, "sint_sueltos_s298@1.0_fp": 0.0, "sint_sueltos_s298@0.6_det": 1.0, "sint_sueltos_s298@0.6_p95": 10.113723754882812, "sint_sueltos_s298@0.6_fp": 0.0, "sint_sueltos_s299@1.0_det": 1.0, "sint_sueltos_s299@1.0_p95": 7.460468292236328, "sint_sueltos_s299@1.0_fp": 0.0, "sint_sueltos_s299@0.6_det": 1.0, "sint_sueltos_s299@0.6_p95": 7.133427143096924, "sint_sueltos_s299@0.6_fp": 0.0, "sint_sueltos_s300@1.0_det": 0.925, "sint_sueltos_s300@1.0_p95": 4.022953033447266, "sint_sueltos_s300@1.0_fp": 0.1111111111111111, "sint_sueltos_s300@0.6_det": 0.975, "sint_sueltos_s300@0.6_p95": 25.218769073486328, "sint_sueltos_s300@0.6_fp": 0.1111111111111111, "puntaje": 0.4739880153491632}
+{"epoca": 15, "foc": 0.17489782711128135, "l1": 0.5193778411908583, "seg": 2.9}
+{"epoca": 16, "foc": 0.17106884340574216, "l1": 0.5146049086923723, "seg": 3.0}
+{"epoca": 17, "foc": 0.16500879437118382, "l1": 0.5104389047467863, "seg": 2.9}
+{"epoca": 18, "foc": 0.15976911202653662, "l1": 0.5017366219650615, "seg": 2.9}
+{"epoca": 19, "foc": 0.15126334024327143, "l1": 0.4956721183541533, "seg": 2.9, "sint_sueltos_s280@1.0_det": 1.0, "sint_sueltos_s280@1.0_p95": 11.99272346496582, "sint_sueltos_s280@1.0_fp": 0.0, "sint_sueltos_s280@0.6_det": 1.0, "sint_sueltos_s280@0.6_p95": 8.895459175109863, "sint_sueltos_s280@0.6_fp": 0.0, "sint_sueltos_s281@1.0_det": 1.0, "sint_sueltos_s281@1.0_p95": 4.216472625732422, "sint_sueltos_s281@1.0_fp": 0.0, "sint_sueltos_s281@0.6_det": 0.9767441860465116, "sint_sueltos_s281@0.6_p95": 6.267920970916748, "sint_sueltos_s281@0.6_fp": 0.0, "sint_sueltos_s282@1.0_det": 1.0, "sint_sueltos_s282@1.0_p95": 14.56458568572998, "sint_sueltos_s282@1.0_fp": 0.058823529411764705, "sint_sueltos_s282@0.6_det": 1.0, "sint_sueltos_s282@0.6_p95": 14.711075782775879, "sint_sueltos_s282@0.6_fp": 0.11764705882352941, "sint_sueltos_s283@1.0_det": 1.0, "sint_sueltos_s283@1.0_p95": 4.7748188972473145, "sint_sueltos_s283@1.0_fp": 0.0, "sint_sueltos_s283@0.6_det": 1.0, "sint_sueltos_s283@0.6_p95": 6.756427764892578, "sint_sueltos_s283@0.6_fp": 0.0, "sint_sueltos_s284@1.0_det": 1.0, "sint_sueltos_s284@1.0_p95": 7.041478633880615, "sint_sueltos_s284@1.0_fp": 0.0, "sint_sueltos_s284@0.6_det": 1.0, "sint_sueltos_s284@0.6_p95": 6.609960079193115, "sint_sueltos_s284@0.6_fp": 0.0, "sint_sueltos_s285@1.0_det": 1.0, "sint_sueltos_s285@1.0_p95": 7.979519844055176, "sint_sueltos_s285@1.0_fp": 0.0, "sint_sueltos_s285@0.6_det": 0.9767441860465116, "sint_sueltos_s285@0.6_p95": 9.044456481933594, "sint_sueltos_s285@0.6_fp": 0.0, "sint_sueltos_s286@1.0_det": 1.0, "sint_sueltos_s286@1.0_p95": 4.001811504364014, "sint_sueltos_s286@1.0_fp": 0.0, "sint_sueltos_s286@0.6_det": 0.8775510204081632, "sint_sueltos_s286@0.6_p95": 5.921217918395996, "sint_sueltos_s286@0.6_fp": 0.0, "sint_sueltos_s287@1.0_det": 0.926829268292683, "sint_sueltos_s287@1.0_p95": 9.542908668518066, "sint_sueltos_s287@1.0_fp": 0.0, "sint_sueltos_s287@0.6_det": 0.8536585365853658, "sint_sueltos_s287@0.6_p95": 9.606335639953613, "sint_sueltos_s287@0.6_fp": 0.0, "sint_sueltos_s288@1.0_det": 1.0, "sint_sueltos_s288@1.0_p95": 4.560432434082031, "sint_sueltos_s288@1.0_fp": 0.0, "sint_sueltos_s288@0.6_det": 1.0, "sint_sueltos_s288@0.6_p95": 4.256044864654541, "sint_sueltos_s288@0.6_fp": 0.0, "sint_sueltos_s289@1.0_det": 1.0, "sint_sueltos_s289@1.0_p95": 3.2717456817626953, "sint_sueltos_s289@1.0_fp": 0.0, "sint_sueltos_s289@0.6_det": 0.9814814814814815, "sint_sueltos_s289@0.6_p95": 4.591114044189453, "sint_sueltos_s289@0.6_fp": 0.0, "sint_sueltos_s290@1.0_det": 1.0, "sint_sueltos_s290@1.0_p95": 6.0378923416137695, "sint_sueltos_s290@1.0_fp": 0.0, "sint_sueltos_s290@0.6_det": 1.0, "sint_sueltos_s290@0.6_p95": 7.42716646194458, "sint_sueltos_s290@0.6_fp": 0.0, "sint_sueltos_s291@1.0_det": 1.0, "sint_sueltos_s291@1.0_p95": 6.411293029785156, "sint_sueltos_s291@1.0_fp": 0.0, "sint_sueltos_s291@0.6_det": 1.0, "sint_sueltos_s291@0.6_p95": 8.111166954040527, "sint_sueltos_s291@0.6_fp": 0.0, "sint_sueltos_s292@1.0_det": 0.972972972972973, "sint_sueltos_s292@1.0_p95": 13.348884582519531, "sint_sueltos_s292@1.0_fp": 0.0, "sint_sueltos_s292@0.6_det": 1.0, "sint_sueltos_s292@0.6_p95": 12.921195030212402, "sint_sueltos_s292@0.6_fp": 0.0, "sint_sueltos_s293@1.0_det": 0.96875, "sint_sueltos_s293@1.0_p95": 6.353883743286133, "sint_sueltos_s293@1.0_fp": 0.09090909090909091, "sint_sueltos_s293@0.6_det": 1.0, "sint_sueltos_s293@0.6_p95": 11.192131042480469, "sint_sueltos_s293@0.6_fp": 0.13636363636363635, "sint_sueltos_s294@1.0_det": 1.0, "sint_sueltos_s294@1.0_p95": 4.239783763885498, "sint_sueltos_s294@1.0_fp": 0.0, "sint_sueltos_s294@0.6_det": 1.0, "sint_sueltos_s294@0.6_p95": 4.317523956298828, "sint_sueltos_s294@0.6_fp": 0.0, "sint_sueltos_s295@1.0_det": 1.0, "sint_sueltos_s295@1.0_p95": 7.377817153930664, "sint_sueltos_s295@1.0_fp": 0.0, "sint_sueltos_s295@0.6_det": 1.0, "sint_sueltos_s295@0.6_p95": 5.633089542388916, "sint_sueltos_s295@0.6_fp": 0.0, "sint_sueltos_s296@1.0_det": 1.0, "sint_sueltos_s296@1.0_p95": 4.204843997955322, "sint_sueltos_s296@1.0_fp": 0.0, "sint_sueltos_s296@0.6_det": 1.0, "sint_sueltos_s296@0.6_p95": 5.652523040771484, "sint_sueltos_s296@0.6_fp": 0.0, "sint_sueltos_s297@1.0_det": 1.0, "sint_sueltos_s297@1.0_p95": 3.8986058235168457, "sint_sueltos_s297@1.0_fp": 0.0, "sint_sueltos_s297@0.6_det": 1.0, "sint_sueltos_s297@0.6_p95": 4.236104965209961, "sint_sueltos_s297@0.6_fp": 0.0, "sint_sueltos_s298@1.0_det": 1.0, "sint_sueltos_s298@1.0_p95": 7.675625324249268, "sint_sueltos_s298@1.0_fp": 0.0, "sint_sueltos_s298@0.6_det": 1.0, "sint_sueltos_s298@0.6_p95": 7.698525428771973, "sint_sueltos_s298@0.6_fp": 0.0, "sint_sueltos_s299@1.0_det": 1.0, "sint_sueltos_s299@1.0_p95": 6.171815872192383, "sint_sueltos_s299@1.0_fp": 0.0, "sint_sueltos_s299@0.6_det": 1.0, "sint_sueltos_s299@0.6_p95": 5.213732719421387, "sint_sueltos_s299@0.6_fp": 0.0, "sint_sueltos_s300@1.0_det": 0.95, "sint_sueltos_s300@1.0_p95": 5.990116119384766, "sint_sueltos_s300@1.0_fp": 0.05555555555555555, "sint_sueltos_s300@0.6_det": 0.925, "sint_sueltos_s300@0.6_p95": 7.662883758544922, "sint_sueltos_s300@0.6_fp": 0.0, "puntaje": 0.6174113580960048}
+{"epoca": 20, "foc": 0.1438869693643087, "l1": 0.4859296435659582, "seg": 2.9}
+{"epoca": 21, "foc": 0.14108115763633283, "l1": 0.4812727818241367, "seg": 2.9}
+{"epoca": 22, "foc": 0.1394479324097757, "l1": 0.4749825608420682, "seg": 2.9}
+{"epoca": 23, "foc": 0.13832518380957765, "l1": 0.4661425897827396, "seg": 2.9}
+{"epoca": 24, "foc": 0.12316999197393269, "l1": 0.46651468609834645, "seg": 2.9, "sint_sueltos_s280@1.0_det": 1.0, "sint_sueltos_s280@1.0_p95": 9.915115356445312, "sint_sueltos_s280@1.0_fp": 0.09090909090909091, "sint_sueltos_s280@0.6_det": 1.0, "sint_sueltos_s280@0.6_p95": 9.27060604095459, "sint_sueltos_s280@0.6_fp": 0.0, "sint_sueltos_s281@1.0_det": 1.0, "sint_sueltos_s281@1.0_p95": 4.36468505859375, "sint_sueltos_s281@1.0_fp": 0.0, "sint_sueltos_s281@0.6_det": 1.0, "sint_sueltos_s281@0.6_p95": 8.637589454650879, "sint_sueltos_s281@0.6_fp": 0.06666666666666667, "sint_sueltos_s282@1.0_det": 1.0, "sint_sueltos_s282@1.0_p95": 15.060967445373535, "sint_sueltos_s282@1.0_fp": 0.058823529411764705, "sint_sueltos_s282@0.6_det": 1.0, "sint_sueltos_s282@0.6_p95": 12.595945358276367, "sint_sueltos_s282@0.6_fp": 0.058823529411764705, "sint_sueltos_s283@1.0_det": 1.0, "sint_sueltos_s283@1.0_p95": 6.217275142669678, "sint_sueltos_s283@1.0_fp": 0.0, "sint_sueltos_s283@0.6_det": 1.0, "sint_sueltos_s283@0.6_p95": 8.69271469116211, "sint_sueltos_s283@0.6_fp": 0.0, "sint_sueltos_s284@1.0_det": 1.0, "sint_sueltos_s284@1.0_p95": 11.020490646362305, "sint_sueltos_s284@1.0_fp": 0.0, "sint_sueltos_s284@0.6_det": 1.0, "sint_sueltos_s284@0.6_p95": 7.367679595947266, "sint_sueltos_s284@0.6_fp": 0.0, "sint_sueltos_s285@1.0_det": 1.0, "sint_sueltos_s285@1.0_p95": 6.938511848449707, "sint_sueltos_s285@1.0_fp": 0.07692307692307693, "sint_sueltos_s285@0.6_det": 0.9534883720930233, "sint_sueltos_s285@0.6_p95": 11.120595932006836, "sint_sueltos_s285@0.6_fp": 0.0, "sint_sueltos_s286@1.0_det": 1.0, "sint_sueltos_s286@1.0_p95": 3.370152473449707, "sint_sueltos_s286@1.0_fp": 0.0, "sint_sueltos_s286@0.6_det": 0.9183673469387755, "sint_sueltos_s286@0.6_p95": 19.22056770324707, "sint_sueltos_s286@0.6_fp": 0.0, "sint_sueltos_s287@1.0_det": 0.9024390243902439, "sint_sueltos_s287@1.0_p95": 11.435467720031738, "sint_sueltos_s287@1.0_fp": 0.14285714285714285, "sint_sueltos_s287@0.6_det": 0.8536585365853658, "sint_sueltos_s287@0.6_p95": 12.145036697387695, "sint_sueltos_s287@0.6_fp": 0.14285714285714285, "sint_sueltos_s288@1.0_det": 1.0, "sint_sueltos_s288@1.0_p95": 3.189484119415283, "sint_sueltos_s288@1.0_fp": 0.0, "sint_sueltos_s288@0.6_det": 1.0, "sint_sueltos_s288@0.6_p95": 4.110960960388184, "sint_sueltos_s288@0.6_fp": 0.0, "sint_sueltos_s289@1.0_det": 1.0, "sint_sueltos_s289@1.0_p95": 3.813450813293457, "sint_sueltos_s289@1.0_fp": 0.0, "sint_sueltos_s289@0.6_det": 0.9629629629629629, "sint_sueltos_s289@0.6_p95": 4.845207214355469, "sint_sueltos_s289@0.6_fp": 0.0, "sint_sueltos_s290@1.0_det": 1.0, "sint_sueltos_s290@1.0_p95": 6.781900882720947, "sint_sueltos_s290@1.0_fp": 0.0, "sint_sueltos_s290@0.6_det": 1.0, "sint_sueltos_s290@0.6_p95": 8.035855293273926, "sint_sueltos_s290@0.6_fp": 0.0, "sint_sueltos_s291@1.0_det": 1.0, "sint_sueltos_s291@1.0_p95": 5.834567546844482, "sint_sueltos_s291@1.0_fp": 0.0, "sint_sueltos_s291@0.6_det": 1.0, "sint_sueltos_s291@0.6_p95": 7.381259918212891, "sint_sueltos_s291@0.6_fp": 0.0, "sint_sueltos_s292@1.0_det": 0.972972972972973, "sint_sueltos_s292@1.0_p95": 12.322195053100586, "sint_sueltos_s292@1.0_fp": 0.07692307692307693, "sint_sueltos_s292@0.6_det": 1.0, "sint_sueltos_s292@0.6_p95": 13.374347686767578, "sint_sueltos_s292@0.6_fp": 0.0, "sint_sueltos_s293@1.0_det": 0.9375, "sint_sueltos_s293@1.0_p95": 8.438403129577637, "sint_sueltos_s293@1.0_fp": 0.0, "sint_sueltos_s293@0.6_det": 1.0, "sint_sueltos_s293@0.6_p95": 13.404257774353027, "sint_sueltos_s293@0.6_fp": 0.22727272727272727, "sint_sueltos_s294@1.0_det": 1.0, "sint_sueltos_s294@1.0_p95": 3.9659814834594727, "sint_sueltos_s294@1.0_fp": 0.0, "sint_sueltos_s294@0.6_det": 1.0, "sint_sueltos_s294@0.6_p95": 5.548372745513916, "sint_sueltos_s294@0.6_fp": 0.0, "sint_sueltos_s295@1.0_det": 1.0, "sint_sueltos_s295@1.0_p95": 5.962608814239502, "sint_sueltos_s295@1.0_fp": 0.0, "sint_sueltos_s295@0.6_det": 1.0, "sint_sueltos_s295@0.6_p95": 7.839714050292969, "sint_sueltos_s295@0.6_fp": 0.0, "sint_sueltos_s296@1.0_det": 1.0, "sint_sueltos_s296@1.0_p95": 2.7943432331085205, "sint_sueltos_s296@1.0_fp": 0.0, "sint_sueltos_s296@0.6_det": 1.0, "sint_sueltos_s296@0.6_p95": 6.10382604598999, "sint_sueltos_s296@0.6_fp": 0.0, "sint_sueltos_s297@1.0_det": 1.0, "sint_sueltos_s297@1.0_p95": 3.8058292865753174, "sint_sueltos_s297@1.0_fp": 0.0, "sint_sueltos_s297@0.6_det": 1.0, "sint_sueltos_s297@0.6_p95": 5.283884525299072, "sint_sueltos_s297@0.6_fp": 0.0, "sint_sueltos_s298@1.0_det": 1.0, "sint_sueltos_s298@1.0_p95": 10.032002449035645, "sint_sueltos_s298@1.0_fp": 0.0, "sint_sueltos_s298@0.6_det": 1.0, "sint_sueltos_s298@0.6_p95": 6.475855827331543, "sint_sueltos_s298@0.6_fp": 0.0, "sint_sueltos_s299@1.0_det": 1.0, "sint_sueltos_s299@1.0_p95": 9.502368927001953, "sint_sueltos_s299@1.0_fp": 0.0, "sint_sueltos_s299@0.6_det": 1.0, "sint_sueltos_s299@0.6_p95": 6.6168341636657715, "sint_sueltos_s299@0.6_fp": 0.0, "sint_sueltos_s300@1.0_det": 0.95, "sint_sueltos_s300@1.0_p95": 6.344912528991699, "sint_sueltos_s300@1.0_fp": 0.3888888888888889, "sint_sueltos_s300@0.6_det": 0.925, "sint_sueltos_s300@0.6_p95": 6.898793697357178, "sint_sueltos_s300@0.6_fp": 0.05555555555555555, "puntaje": 0.5520442338454218}
+{"epoca": 25, "foc": 0.13621242291160993, "l1": 0.47138226380595916, "seg": 2.9}
+{"epoca": 26, "foc": 0.12876698606974118, "l1": 0.46138426429265506, "seg": 2.9}
+{"epoca": 27, "foc": 0.11691248499147304, "l1": 0.4576453109840294, "seg": 2.9}
+{"epoca": 28, "foc": 0.11480249203257746, "l1": 0.4547399619182983, "seg": 2.9}
+{"epoca": 29, "foc": 0.11579653712642657, "l1": 0.450708442694181, "seg": 2.9, "sint_sueltos_s280@1.0_det": 1.0, "sint_sueltos_s280@1.0_p95": 7.994621753692627, "sint_sueltos_s280@1.0_fp": 0.0, "sint_sueltos_s280@0.6_det": 1.0, "sint_sueltos_s280@0.6_p95": 8.000224113464355, "sint_sueltos_s280@0.6_fp": 0.0, "sint_sueltos_s281@1.0_det": 1.0, "sint_sueltos_s281@1.0_p95": 3.513490676879883, "sint_sueltos_s281@1.0_fp": 0.0, "sint_sueltos_s281@0.6_det": 1.0, "sint_sueltos_s281@0.6_p95": 5.582396984100342, "sint_sueltos_s281@0.6_fp": 0.0, "sint_sueltos_s282@1.0_det": 1.0, "sint_sueltos_s282@1.0_p95": 14.729382514953613, "sint_sueltos_s282@1.0_fp": 0.058823529411764705, "sint_sueltos_s282@0.6_det": 1.0, "sint_sueltos_s282@0.6_p95": 13.124893188476562, "sint_sueltos_s282@0.6_fp": 0.0, "sint_sueltos_s283@1.0_det": 1.0, "sint_sueltos_s283@1.0_p95": 4.272903919219971, "sint_sueltos_s283@1.0_fp": 0.0, "sint_sueltos_s283@0.6_det": 1.0, "sint_sueltos_s283@0.6_p95": 7.361960411071777, "sint_sueltos_s283@0.6_fp": 0.0, "sint_sueltos_s284@1.0_det": 1.0, "sint_sueltos_s284@1.0_p95": 7.240114688873291, "sint_sueltos_s284@1.0_fp": 0.0, "sint_sueltos_s284@0.6_det": 1.0, "sint_sueltos_s284@0.6_p95": 6.142319202423096, "sint_sueltos_s284@0.6_fp": 0.0, "sint_sueltos_s285@1.0_det": 1.0, "sint_sueltos_s285@1.0_p95": 7.228730201721191, "sint_sueltos_s285@1.0_fp": 0.0, "sint_sueltos_s285@0.6_det": 0.9767441860465116, "sint_sueltos_s285@0.6_p95": 8.67619800567627, "sint_sueltos_s285@0.6_fp": 0.07692307692307693, "sint_sueltos_s286@1.0_det": 1.0, "sint_sueltos_s286@1.0_p95": 3.1082561016082764, "sint_sueltos_s286@1.0_fp": 0.0, "sint_sueltos_s286@0.6_det": 0.8979591836734694, "sint_sueltos_s286@0.6_p95": 9.054365158081055, "sint_sueltos_s286@0.6_fp": 0.0, "sint_sueltos_s287@1.0_det": 0.9024390243902439, "sint_sueltos_s287@1.0_p95": 7.8046793937683105, "sint_sueltos_s287@1.0_fp": 0.0, "sint_sueltos_s287@0.6_det": 0.7560975609756098, "sint_sueltos_s287@0.6_p95": 8.092283248901367, "sint_sueltos_s287@0.6_fp": 0.0, "sint_sueltos_s288@1.0_det": 1.0, "sint_sueltos_s288@1.0_p95": 3.389981985092163, "sint_sueltos_s288@1.0_fp": 0.0, "sint_sueltos_s288@0.6_det": 0.9777777777777777, "sint_sueltos_s288@0.6_p95": 3.3861348628997803, "sint_sueltos_s288@0.6_fp": 0.0, "sint_sueltos_s289@1.0_det": 1.0, "sint_sueltos_s289@1.0_p95": 2.877596616744995, "sint_sueltos_s289@1.0_fp": 0.0, "sint_sueltos_s289@0.6_det": 0.9814814814814815, "sint_sueltos_s289@0.6_p95": 3.7037339210510254, "sint_sueltos_s289@0.6_fp": 0.0, "sint_sueltos_s290@1.0_det": 1.0, "sint_sueltos_s290@1.0_p95": 4.938880443572998, "sint_sueltos_s290@1.0_fp": 0.0, "sint_sueltos_s290@0.6_det": 1.0, "sint_sueltos_s290@0.6_p95": 7.375370502471924, "sint_sueltos_s290@0.6_fp": 0.0, "sint_sueltos_s291@1.0_det": 1.0, "sint_sueltos_s291@1.0_p95": 6.184328079223633, "sint_sueltos_s291@1.0_fp": 0.0, "sint_sueltos_s291@0.6_det": 1.0, "sint_sueltos_s291@0.6_p95": 8.553322792053223, "sint_sueltos_s291@0.6_fp": 0.0, "sint_sueltos_s292@1.0_det": 1.0, "sint_sueltos_s292@1.0_p95": 10.718774795532227, "sint_sueltos_s292@1.0_fp": 0.07692307692307693, "sint_sueltos_s292@0.6_det": 1.0, "sint_sueltos_s292@0.6_p95": 11.197005271911621, "sint_sueltos_s292@0.6_fp": 0.0, "sint_sueltos_s293@1.0_det": 0.96875, "sint_sueltos_s293@1.0_p95": 6.550350189208984, "sint_sueltos_s293@1.0_fp": 0.0, "sint_sueltos_s293@0.6_det": 1.0, "sint_sueltos_s293@0.6_p95": 11.972991943359375, "sint_sueltos_s293@0.6_fp": 0.13636363636363635, "sint_sueltos_s294@1.0_det": 1.0, "sint_sueltos_s294@1.0_p95": 4.109602928161621, "sint_sueltos_s294@1.0_fp": 0.0, "sint_sueltos_s294@0.6_det": 1.0, "sint_sueltos_s294@0.6_p95": 4.847957134246826, "sint_sueltos_s294@0.6_fp": 0.0, "sint_sueltos_s295@1.0_det": 1.0, "sint_sueltos_s295@1.0_p95": 5.439519882202148, "sint_sueltos_s295@1.0_fp": 0.14285714285714285, "sint_sueltos_s295@0.6_det": 1.0, "sint_sueltos_s295@0.6_p95": 7.0731987953186035, "sint_sueltos_s295@0.6_fp": 0.0, "sint_sueltos_s296@1.0_det": 1.0, "sint_sueltos_s296@1.0_p95": 3.7528674602508545, "sint_sueltos_s296@1.0_fp": 0.0, "sint_sueltos_s296@0.6_det": 1.0, "sint_sueltos_s296@0.6_p95": 5.186248302459717, "sint_sueltos_s296@0.6_fp": 0.0, "sint_sueltos_s297@1.0_det": 1.0, "sint_sueltos_s297@1.0_p95": 3.7262332439422607, "sint_sueltos_s297@1.0_fp": 0.0, "sint_sueltos_s297@0.6_det": 1.0, "sint_sueltos_s297@0.6_p95": 5.264976978302002, "sint_sueltos_s297@0.6_fp": 0.0, "sint_sueltos_s298@1.0_det": 1.0, "sint_sueltos_s298@1.0_p95": 7.2890143394470215, "sint_sueltos_s298@1.0_fp": 0.0, "sint_sueltos_s298@0.6_det": 1.0, "sint_sueltos_s298@0.6_p95": 6.349340438842773, "sint_sueltos_s298@0.6_fp": 0.0, "sint_sueltos_s299@1.0_det": 1.0, "sint_sueltos_s299@1.0_p95": 5.826170444488525, "sint_sueltos_s299@1.0_fp": 0.0, "sint_sueltos_s299@0.6_det": 1.0, "sint_sueltos_s299@0.6_p95": 5.497783184051514, "sint_sueltos_s299@0.6_fp": 0.0, "sint_sueltos_s300@1.0_det": 0.95, "sint_sueltos_s300@1.0_p95": 5.445411205291748, "sint_sueltos_s300@1.0_fp": 0.05555555555555555, "sint_sueltos_s300@0.6_det": 0.9, "sint_sueltos_s300@0.6_p95": 5.747196674346924, "sint_sueltos_s300@0.6_fp": 0.05555555555555555, "puntaje": 0.6378977867115705}
+{"epoca": 30, "foc": 0.11928849014175402, "l1": 0.44956058496004575, "seg": 2.9}
+{"epoca": 31, "foc": 0.1156996236509317, "l1": 0.44520496780222113, "seg": 2.9}
+{"epoca": 32, "foc": 0.11186282046429523, "l1": 0.447986209934408, "seg": 2.9}
+{"epoca": 33, "foc": 0.11126110039941677, "l1": 0.44869824663385166, "seg": 2.9}
+{"epoca": 34, "foc": 0.1067472282651957, "l1": 0.4451715334669336, "seg": 2.9, "sint_sueltos_s280@1.0_det": 1.0, "sint_sueltos_s280@1.0_p95": 10.982497215270996, "sint_sueltos_s280@1.0_fp": 0.0, "sint_sueltos_s280@0.6_det": 1.0, "sint_sueltos_s280@0.6_p95": 9.402587890625, "sint_sueltos_s280@0.6_fp": 0.0, "sint_sueltos_s281@1.0_det": 1.0, "sint_sueltos_s281@1.0_p95": 3.5944323539733887, "sint_sueltos_s281@1.0_fp": 0.0, "sint_sueltos_s281@0.6_det": 1.0, "sint_sueltos_s281@0.6_p95": 5.7754106521606445, "sint_sueltos_s281@0.6_fp": 0.0, "sint_sueltos_s282@1.0_det": 1.0, "sint_sueltos_s282@1.0_p95": 13.751002311706543, "sint_sueltos_s282@1.0_fp": 0.058823529411764705, "sint_sueltos_s282@0.6_det": 1.0, "sint_sueltos_s282@0.6_p95": 12.809855461120605, "sint_sueltos_s282@0.6_fp": 0.058823529411764705, "sint_sueltos_s283@1.0_det": 1.0, "sint_sueltos_s283@1.0_p95": 3.734321117401123, "sint_sueltos_s283@1.0_fp": 0.0, "sint_sueltos_s283@0.6_det": 1.0, "sint_sueltos_s283@0.6_p95": 5.440915107727051, "sint_sueltos_s283@0.6_fp": 0.0, "sint_sueltos_s284@1.0_det": 1.0, "sint_sueltos_s284@1.0_p95": 6.095512866973877, "sint_sueltos_s284@1.0_fp": 0.0, "sint_sueltos_s284@0.6_det": 1.0, "sint_sueltos_s284@0.6_p95": 5.683504104614258, "sint_sueltos_s284@0.6_fp": 0.0, "sint_sueltos_s285@1.0_det": 1.0, "sint_sueltos_s285@1.0_p95": 7.39461088180542, "sint_sueltos_s285@1.0_fp": 0.0, "sint_sueltos_s285@0.6_det": 1.0, "sint_sueltos_s285@0.6_p95": 9.662110328674316, "sint_sueltos_s285@0.6_fp": 0.07692307692307693, "sint_sueltos_s286@1.0_det": 1.0, "sint_sueltos_s286@1.0_p95": 3.0928823947906494, "sint_sueltos_s286@1.0_fp": 0.0, "sint_sueltos_s286@0.6_det": 0.8775510204081632, "sint_sueltos_s286@0.6_p95": 8.786443710327148, "sint_sueltos_s286@0.6_fp": 0.0, "sint_sueltos_s287@1.0_det": 0.926829268292683, "sint_sueltos_s287@1.0_p95": 8.038043022155762, "sint_sueltos_s287@1.0_fp": 0.0, "sint_sueltos_s287@0.6_det": 0.8292682926829268, "sint_sueltos_s287@0.6_p95": 9.696537971496582, "sint_sueltos_s287@0.6_fp": 0.0, "sint_sueltos_s288@1.0_det": 1.0, "sint_sueltos_s288@1.0_p95": 2.7375495433807373, "sint_sueltos_s288@1.0_fp": 0.0, "sint_sueltos_s288@0.6_det": 1.0, "sint_sueltos_s288@0.6_p95": 3.775799512863159, "sint_sueltos_s288@0.6_fp": 0.0, "sint_sueltos_s289@1.0_det": 1.0, "sint_sueltos_s289@1.0_p95": 2.8498904705047607, "sint_sueltos_s289@1.0_fp": 0.0, "sint_sueltos_s289@0.6_det": 0.9814814814814815, "sint_sueltos_s289@0.6_p95": 3.9029643535614014, "sint_sueltos_s289@0.6_fp": 0.0, "sint_sueltos_s290@1.0_det": 1.0, "sint_sueltos_s290@1.0_p95": 5.463249206542969, "sint_sueltos_s290@1.0_fp": 0.0, "sint_sueltos_s290@0.6_det": 1.0, "sint_sueltos_s290@0.6_p95": 7.046593189239502, "sint_sueltos_s290@0.6_fp": 0.1, "sint_sueltos_s291@1.0_det": 1.0, "sint_sueltos_s291@1.0_p95": 5.313764572143555, "sint_sueltos_s291@1.0_fp": 0.0, "sint_sueltos_s291@0.6_det": 1.0, "sint_sueltos_s291@0.6_p95": 5.645501136779785, "sint_sueltos_s291@0.6_fp": 0.0, "sint_sueltos_s292@1.0_det": 1.0, "sint_sueltos_s292@1.0_p95": 10.812450408935547, "sint_sueltos_s292@1.0_fp": 0.15384615384615385, "sint_sueltos_s292@0.6_det": 1.0, "sint_sueltos_s292@0.6_p95": 11.833139419555664, "sint_sueltos_s292@0.6_fp": 0.0, "sint_sueltos_s293@1.0_det": 0.96875, "sint_sueltos_s293@1.0_p95": 7.009646415710449, "sint_sueltos_s293@1.0_fp": 0.0, "sint_sueltos_s293@0.6_det": 1.0, "sint_sueltos_s293@0.6_p95": 12.374754905700684, "sint_sueltos_s293@0.6_fp": 0.22727272727272727, "sint_sueltos_s294@1.0_det": 1.0, "sint_sueltos_s294@1.0_p95": 3.6180496215820312, "sint_sueltos_s294@1.0_fp": 0.0, "sint_sueltos_s294@0.6_det": 1.0, "sint_sueltos_s294@0.6_p95": 3.8030874729156494, "sint_sueltos_s294@0.6_fp": 0.0, "sint_sueltos_s295@1.0_det": 1.0, "sint_sueltos_s295@1.0_p95": 5.633700370788574, "sint_sueltos_s295@1.0_fp": 0.07142857142857142, "sint_sueltos_s295@0.6_det": 1.0, "sint_sueltos_s295@0.6_p95": 6.827962398529053, "sint_sueltos_s295@0.6_fp": 0.0, "sint_sueltos_s296@1.0_det": 1.0, "sint_sueltos_s296@1.0_p95": 2.888003349304199, "sint_sueltos_s296@1.0_fp": 0.0, "sint_sueltos_s296@0.6_det": 1.0, "sint_sueltos_s296@0.6_p95": 4.725869655609131, "sint_sueltos_s296@0.6_fp": 0.0, "sint_sueltos_s297@1.0_det": 1.0, "sint_sueltos_s297@1.0_p95": 4.558292865753174, "sint_sueltos_s297@1.0_fp": 0.0, "sint_sueltos_s297@0.6_det": 1.0, "sint_sueltos_s297@0.6_p95": 5.892693042755127, "sint_sueltos_s297@0.6_fp": 0.0, "sint_sueltos_s298@1.0_det": 1.0, "sint_sueltos_s298@1.0_p95": 5.459313869476318, "sint_sueltos_s298@1.0_fp": 0.0, "sint_sueltos_s298@0.6_det": 1.0, "sint_sueltos_s298@0.6_p95": 5.902375221252441, "sint_sueltos_s298@0.6_fp": 0.1, "sint_sueltos_s299@1.0_det": 1.0, "sint_sueltos_s299@1.0_p95": 5.3575239181518555, "sint_sueltos_s299@1.0_fp": 0.0, "sint_sueltos_s299@0.6_det": 1.0, "sint_sueltos_s299@0.6_p95": 5.374377727508545, "sint_sueltos_s299@0.6_fp": 0.0, "sint_sueltos_s300@1.0_det": 0.95, "sint_sueltos_s300@1.0_p95": 5.4616851806640625, "sint_sueltos_s300@1.0_fp": 0.1111111111111111, "sint_sueltos_s300@0.6_det": 0.95, "sint_sueltos_s300@0.6_p95": 9.400768280029297, "sint_sueltos_s300@0.6_fp": 0.05555555555555555, "puntaje": 0.6330860031643211}
+{"epoca": 35, "foc": 0.10867384303506318, "l1": 0.4440753072887272, "seg": 2.9}
+{"epoca": 36, "foc": 0.11364190594910027, "l1": 0.44548325879233225, "seg": 2.9}
+{"epoca": 37, "foc": 0.11571064963936806, "l1": 0.443852851143131, "seg": 2.9}
+{"epoca": 38, "foc": 0.11047071276547073, "l1": 0.4399184375614315, "seg": 3.0}
+{"epoca": 39, "foc": 0.10415315565157246, "l1": 0.4335435837894291, "seg": 2.9, "sint_sueltos_s280@1.0_det": 1.0, "sint_sueltos_s280@1.0_p95": 10.634138107299805, "sint_sueltos_s280@1.0_fp": 0.0, "sint_sueltos_s280@0.6_det": 1.0, "sint_sueltos_s280@0.6_p95": 7.818023681640625, "sint_sueltos_s280@0.6_fp": 0.0, "sint_sueltos_s281@1.0_det": 1.0, "sint_sueltos_s281@1.0_p95": 3.499729633331299, "sint_sueltos_s281@1.0_fp": 0.0, "sint_sueltos_s281@0.6_det": 1.0, "sint_sueltos_s281@0.6_p95": 5.861395359039307, "sint_sueltos_s281@0.6_fp": 0.0, "sint_sueltos_s282@1.0_det": 1.0, "sint_sueltos_s282@1.0_p95": 13.875239372253418, "sint_sueltos_s282@1.0_fp": 0.058823529411764705, "sint_sueltos_s282@0.6_det": 1.0, "sint_sueltos_s282@0.6_p95": 12.898589134216309, "sint_sueltos_s282@0.6_fp": 0.058823529411764705, "sint_sueltos_s283@1.0_det": 1.0, "sint_sueltos_s283@1.0_p95": 4.0197930335998535, "sint_sueltos_s283@1.0_fp": 0.0, "sint_sueltos_s283@0.6_det": 1.0, "sint_sueltos_s283@0.6_p95": 5.516326427459717, "sint_sueltos_s283@0.6_fp": 0.0, "sint_sueltos_s284@1.0_det": 1.0, "sint_sueltos_s284@1.0_p95": 6.167074203491211, "sint_sueltos_s284@1.0_fp": 0.0, "sint_sueltos_s284@0.6_det": 1.0, "sint_sueltos_s284@0.6_p95": 5.862684726715088, "sint_sueltos_s284@0.6_fp": 0.0, "sint_sueltos_s285@1.0_det": 1.0, "sint_sueltos_s285@1.0_p95": 7.208274841308594, "sint_sueltos_s285@1.0_fp": 0.0, "sint_sueltos_s285@0.6_det": 0.9767441860465116, "sint_sueltos_s285@0.6_p95": 9.657546997070312, "sint_sueltos_s285@0.6_fp": 0.0, "sint_sueltos_s286@1.0_det": 1.0, "sint_sueltos_s286@1.0_p95": 2.947464942932129, "sint_sueltos_s286@1.0_fp": 0.0, "sint_sueltos_s286@0.6_det": 0.8979591836734694, "sint_sueltos_s286@0.6_p95": 19.554645538330078, "sint_sueltos_s286@0.6_fp": 0.0, "sint_sueltos_s287@1.0_det": 0.926829268292683, "sint_sueltos_s287@1.0_p95": 7.897979736328125, "sint_sueltos_s287@1.0_fp": 0.0, "sint_sueltos_s287@0.6_det": 0.8048780487804879, "sint_sueltos_s287@0.6_p95": 9.107183456420898, "sint_sueltos_s287@0.6_fp": 0.0, "sint_sueltos_s288@1.0_det": 1.0, "sint_sueltos_s288@1.0_p95": 2.8053202629089355, "sint_sueltos_s288@1.0_fp": 0.0, "sint_sueltos_s288@0.6_det": 1.0, "sint_sueltos_s288@0.6_p95": 3.8835012912750244, "sint_sueltos_s288@0.6_fp": 0.0, "sint_sueltos_s289@1.0_det": 1.0, "sint_sueltos_s289@1.0_p95": 2.895651340484619, "sint_sueltos_s289@1.0_fp": 0.0, "sint_sueltos_s289@0.6_det": 0.9814814814814815, "sint_sueltos_s289@0.6_p95": 3.856802463531494, "sint_sueltos_s289@0.6_fp": 0.0, "sint_sueltos_s290@1.0_det": 1.0, "sint_sueltos_s290@1.0_p95": 4.4804887771606445, "sint_sueltos_s290@1.0_fp": 0.0, "sint_sueltos_s290@0.6_det": 1.0, "sint_sueltos_s290@0.6_p95": 6.857625961303711, "sint_sueltos_s290@0.6_fp": 0.1, "sint_sueltos_s291@1.0_det": 1.0, "sint_sueltos_s291@1.0_p95": 5.314541339874268, "sint_sueltos_s291@1.0_fp": 0.0, "sint_sueltos_s291@0.6_det": 1.0, "sint_sueltos_s291@0.6_p95": 5.872847080230713, "sint_sueltos_s291@0.6_fp": 0.0, "sint_sueltos_s292@1.0_det": 1.0, "sint_sueltos_s292@1.0_p95": 10.54990005493164, "sint_sueltos_s292@1.0_fp": 0.15384615384615385, "sint_sueltos_s292@0.6_det": 1.0, "sint_sueltos_s292@0.6_p95": 11.513971328735352, "sint_sueltos_s292@0.6_fp": 0.0, "sint_sueltos_s293@1.0_det": 0.96875, "sint_sueltos_s293@1.0_p95": 6.848980903625488, "sint_sueltos_s293@1.0_fp": 0.0, "sint_sueltos_s293@0.6_det": 1.0, "sint_sueltos_s293@0.6_p95": 12.246795654296875, "sint_sueltos_s293@0.6_fp": 0.18181818181818182, "sint_sueltos_s294@1.0_det": 1.0, "sint_sueltos_s294@1.0_p95": 3.5332484245300293, "sint_sueltos_s294@1.0_fp": 0.0, "sint_sueltos_s294@0.6_det": 1.0, "sint_sueltos_s294@0.6_p95": 3.804918050765991, "sint_sueltos_s294@0.6_fp": 0.0, "sint_sueltos_s295@1.0_det": 1.0, "sint_sueltos_s295@1.0_p95": 4.913719177246094, "sint_sueltos_s295@1.0_fp": 0.14285714285714285, "sint_sueltos_s295@0.6_det": 1.0, "sint_sueltos_s295@0.6_p95": 6.6696014404296875, "sint_sueltos_s295@0.6_fp": 0.0, "sint_sueltos_s296@1.0_det": 1.0, "sint_sueltos_s296@1.0_p95": 2.623392105102539, "sint_sueltos_s296@1.0_fp": 0.0, "sint_sueltos_s296@0.6_det": 1.0, "sint_sueltos_s296@0.6_p95": 4.715612411499023, "sint_sueltos_s296@0.6_fp": 0.0, "sint_sueltos_s297@1.0_det": 1.0, "sint_sueltos_s297@1.0_p95": 4.627988815307617, "sint_sueltos_s297@1.0_fp": 0.0, "sint_sueltos_s297@0.6_det": 1.0, "sint_sueltos_s297@0.6_p95": 5.912057399749756, "sint_sueltos_s297@0.6_fp": 0.0, "sint_sueltos_s298@1.0_det": 1.0, "sint_sueltos_s298@1.0_p95": 5.576269149780273, "sint_sueltos_s298@1.0_fp": 0.0, "sint_sueltos_s298@0.6_det": 1.0, "sint_sueltos_s298@0.6_p95": 5.592057704925537, "sint_sueltos_s298@0.6_fp": 0.1, "sint_sueltos_s299@1.0_det": 1.0, "sint_sueltos_s299@1.0_p95": 5.5728631019592285, "sint_sueltos_s299@1.0_fp": 0.0, "sint_sueltos_s299@0.6_det": 1.0, "sint_sueltos_s299@0.6_p95": 5.266504287719727, "sint_sueltos_s299@0.6_fp": 0.0, "sint_sueltos_s300@1.0_det": 0.95, "sint_sueltos_s300@1.0_p95": 5.376402854919434, "sint_sueltos_s300@1.0_fp": 0.05555555555555555, "sint_sueltos_s300@0.6_det": 0.95, "sint_sueltos_s300@0.6_p95": 9.586962699890137, "sint_sueltos_s300@0.6_fp": 0.05555555555555555, "puntaje": 0.6280513537175593}
+/src/entrenar.py:354: DeprecationWarning: You are using the legacy TorchScript-based ONNX export. Starting in PyTorch 2.9, the new torch.export-based ONNX exporter has become the default. Learn more about the new export logic: https://docs.pytorch.org/docs/stable/onnx_export.html. For exporting control flow: https://pytorch.org/tutorials/beginner/onnx/export_control_flow_model_to_onnx_tutorial.html
+  torch.onnx.export(model, ej, ruta, input_names=["imagen"], output_names=["mapa"], opset_version=17,
+{
+ "cabeza": "dw",
+ "mejor_epoca": 29,
+ "parametros": 62868,
+ "dispositivo": "cuda",
+ "semilla": 42,
+ "val_videos": [
+  "sint_sueltos_s280",
+  "sint_sueltos_s281",
+  "sint_sueltos_s282",
+  "sint_sueltos_s283",
+  "sint_sueltos_s284",
+  "sint_sueltos_s285",
+  "sint_sueltos_s286",
+  "sint_sueltos_s287",
+  "sint_sueltos_s288",
+  "sint_sueltos_s289",
+  "sint_sueltos_s290",
+  "sint_sueltos_s291",
+  "sint_sueltos_s292",
+  "sint_sueltos_s293",
+  "sint_sueltos_s294",
+  "sint_sueltos_s295",
+  "sint_sueltos_s296",
+  "sint_sueltos_s297",
+  "sint_sueltos_s298",
+  "sint_sueltos_s299",
+  "sint_sueltos_s300"
+ ],
+ "informar_videos": [],
+ "val": {
+  "sint_sueltos_s280@1.0": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0,
+   "n_sin_iris": 11,
+   "err_px_med": 2.57674503326416,
+   "err_px_p95": 7.994621753692627,
+   "err_radio_rel_med": 0.030360940843820572,
+   "lejos_8px": 0.06521739130434782
+  },
+  "sint_sueltos_s280@0.6": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0,
+   "n_sin_iris": 11,
+   "err_px_med": 3.060495376586914,
+   "err_px_p95": 8.000224113464355,
+   "err_radio_rel_med": 0.06279012560844421,
+   "lejos_8px": 0.06521739130434782
+  },
+  "sint_sueltos_s281@1.0": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0,
+   "n_sin_iris": 15,
+   "err_px_med": 1.2163922786712646,
+   "err_px_p95": 3.513490676879883,
+   "err_radio_rel_med": 0.0731598287820816,
+   "lejos_8px": 0.0
+  },
+  "sint_sueltos_s281@0.6": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0,
+   "n_sin_iris": 15,
+   "err_px_med": 1.9504295587539673,
+   "err_px_p95": 5.582396984100342,
+   "err_radio_rel_med": 0.08463261276483536,
+   "lejos_8px": 0.046511627906976744
+  },
+  "sint_sueltos_s282@1.0": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.058823529411764705,
+   "n_sin_iris": 17,
+   "err_px_med": 5.463539123535156,
+   "err_px_p95": 14.729382514953613,
+   "err_radio_rel_med": 0.0629848912358284,
+   "lejos_8px": 0.2647058823529412
+  },
+  "sint_sueltos_s282@0.6": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0,
+   "n_sin_iris": 17,
+   "err_px_med": 5.686639785766602,
+   "err_px_p95": 13.124893188476562,
+   "err_radio_rel_med": 0.03689771145582199,
+   "lejos_8px": 0.35294117647058826
+  },
+  "sint_sueltos_s283@1.0": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0,
+   "n_sin_iris": 11,
+   "err_px_med": 1.6967908143997192,
+   "err_px_p95": 4.272903919219971,
+   "err_radio_rel_med": 0.06415937095880508,
+   "lejos_8px": 0.0
+  },
+  "sint_sueltos_s283@0.6": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0,
+   "n_sin_iris": 11,
+   "err_px_med": 2.861453056335449,
+   "err_px_p95": 7.361960411071777,
+   "err_radio_rel_med": 0.0974501520395279,
+   "lejos_8px": 0.044444444444444446
+  },
+  "sint_sueltos_s284@1.0": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0,
+   "n_sin_iris": 14,
+   "err_px_med": 2.314363956451416,
+   "err_px_p95": 7.240114688873291,
+   "err_radio_rel_med": 0.07468178123235703,
+   "lejos_8px": 0.022727272727272728
+  },
+  "sint_sueltos_s284@0.6": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0,
+   "n_sin_iris": 14,
+   "err_px_med": 2.0332818031311035,
+   "err_px_p95": 6.142319202423096,
+   "err_radio_rel_med": 0.053228750824928284,
+   "lejos_8px": 0.0
+  },
+  "sint_sueltos_s285@1.0": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0,
+   "n_sin_iris": 13,
+   "err_px_med": 1.8074359893798828,
+   "err_px_p95": 7.228730201721191,
+   "err_radio_rel_med": 0.2029411792755127,
+   "lejos_8px": 0.023255813953488372
+  },
+  "sint_sueltos_s285@0.6": {
+   "deteccion": 0.9767441860465116,
+   "falsos_pos": 0.07692307692307693,
+   "n_sin_iris": 13,
+   "err_px_med": 3.151456594467163,
+   "err_px_p95": 8.67619800567627,
+   "err_radio_rel_med": 0.14221090078353882,
+   "lejos_8px": 0.07142857142857142
+  },
+  "sint_sueltos_s286@1.0": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0,
+   "n_sin_iris": 8,
+   "err_px_med": 1.3236650228500366,
+   "err_px_p95": 3.1082561016082764,
+   "err_radio_rel_med": 0.07957958430051804,
+   "lejos_8px": 0.0
+  },
+  "sint_sueltos_s286@0.6": {
+   "deteccion": 0.8979591836734694,
+   "falsos_pos": 0.0,
+   "n_sin_iris": 8,
+   "err_px_med": 2.6671366691589355,
+   "err_px_p95": 9.054365158081055,
+   "err_radio_rel_med": 0.06697262078523636,
+   "lejos_8px": 0.06818181818181818
+  },
+  "sint_sueltos_s287@1.0": {
+   "deteccion": 0.9024390243902439,
+   "falsos_pos": 0.0,
+   "n_sin_iris": 14,
+   "err_px_med": 2.4065043926239014,
+   "err_px_p95": 7.8046793937683105,
+   "err_radio_rel_med": 0.07376940548419952,
+   "lejos_8px": 0.05405405405405406
+  },
+  "sint_sueltos_s287@0.6": {
+   "deteccion": 0.7560975609756098,
+   "falsos_pos": 0.0,
+   "n_sin_iris": 14,
+   "err_px_med": 2.7495477199554443,
+   "err_px_p95": 8.092283248901367,
+   "err_radio_rel_med": 0.05175618454813957,
+   "lejos_8px": 0.06451612903225806
+  },
+  "sint_sueltos_s288@1.0": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0,
+   "n_sin_iris": 13,
+   "err_px_med": 1.2802478075027466,
+   "err_px_p95": 3.389981985092163,
+   "err_radio_rel_med": 0.045833609998226166,
+   "lejos_8px": 0.0
+  },
+  "sint_sueltos_s288@0.6": {
+   "deteccion": 0.9777777777777777,
+   "falsos_pos": 0.0,
+   "n_sin_iris": 13,
+   "err_px_med": 1.5469988584518433,
+   "err_px_p95": 3.3861348628997803,
+   "err_radio_rel_med": 0.06659922003746033,
+   "lejos_8px": 0.0
+  },
+  "sint_sueltos_s289@1.0": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0,
+   "n_sin_iris": 5,
+   "err_px_med": 1.2177822589874268,
+   "err_px_p95": 2.877596616744995,
+   "err_radio_rel_med": 0.04871658980846405,
+   "lejos_8px": 0.0
+  },
+  "sint_sueltos_s289@0.6": {
+   "deteccion": 0.9814814814814815,
+   "falsos_pos": 0.0,
+   "n_sin_iris": 5,
+   "err_px_med": 1.767393708229065,
+   "err_px_p95": 3.7037339210510254,
+   "err_radio_rel_med": 0.03336404263973236,
+   "lejos_8px": 0.0
+  },
+  "sint_sueltos_s290@1.0": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0,
+   "n_sin_iris": 10,
+   "err_px_med": 1.3154211044311523,
+   "err_px_p95": 4.938880443572998,
+   "err_radio_rel_med": 0.05474981665611267,
+   "lejos_8px": 0.022222222222222223
+  },
+  "sint_sueltos_s290@0.6": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0,
+   "n_sin_iris": 10,
+   "err_px_med": 2.970719337463379,
+   "err_px_p95": 7.375370502471924,
+   "err_radio_rel_med": 0.03940672054886818,
+   "lejos_8px": 0.044444444444444446
+  },
+  "sint_sueltos_s291@1.0": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0,
+   "n_sin_iris": 6,
+   "err_px_med": 1.980668544769287,
+   "err_px_p95": 6.184328079223633,
+   "err_radio_rel_med": 0.11549849063158035,
+   "lejos_8px": 0.023255813953488372
+  },
+  "sint_sueltos_s291@0.6": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0,
+   "n_sin_iris": 6,
+   "err_px_med": 2.2099711894989014,
+   "err_px_p95": 8.553322792053223,
+   "err_radio_rel_med": 0.07766204327344894,
+   "lejos_8px": 0.09302325581395349
+  },
+  "sint_sueltos_s292@1.0": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.07692307692307693,
+   "n_sin_iris": 13,
+   "err_px_med": 4.37305212020874,
+   "err_px_p95": 10.718774795532227,
+   "err_radio_rel_med": 0.09872353076934814,
+   "lejos_8px": 0.10810810810810811
+  },
+  "sint_sueltos_s292@0.6": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0,
+   "n_sin_iris": 13,
+   "err_px_med": 4.874515056610107,
+   "err_px_p95": 11.197005271911621,
+   "err_radio_rel_med": 0.0743274912238121,
+   "lejos_8px": 0.21621621621621623
+  },
+  "sint_sueltos_s293@1.0": {
+   "deteccion": 0.96875,
+   "falsos_pos": 0.0,
+   "n_sin_iris": 22,
+   "err_px_med": 1.661537766456604,
+   "err_px_p95": 6.550350189208984,
+   "err_radio_rel_med": 0.0850260779261589,
+   "lejos_8px": 0.0
+  },
+  "sint_sueltos_s293@0.6": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.13636363636363635,
+   "n_sin_iris": 22,
+   "err_px_med": 2.477390766143799,
+   "err_px_p95": 11.972991943359375,
+   "err_radio_rel_med": 0.06785886734724045,
+   "lejos_8px": 0.09375
+  },
+  "sint_sueltos_s294@1.0": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0,
+   "n_sin_iris": 12,
+   "err_px_med": 1.3423405885696411,
+   "err_px_p95": 4.109602928161621,
+   "err_radio_rel_med": 0.09467557072639465,
+   "lejos_8px": 0.0
+  },
+  "sint_sueltos_s294@0.6": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0,
+   "n_sin_iris": 12,
+   "err_px_med": 1.7679986953735352,
+   "err_px_p95": 4.847957134246826,
+   "err_radio_rel_med": 0.08164596557617188,
+   "lejos_8px": 0.0
+  },
+  "sint_sueltos_s295@1.0": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.14285714285714285,
+   "n_sin_iris": 14,
+   "err_px_med": 2.2733774185180664,
+   "err_px_p95": 5.439519882202148,
+   "err_radio_rel_med": 0.08885572850704193,
+   "lejos_8px": 0.0
+  },
+  "sint_sueltos_s295@0.6": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0,
+   "n_sin_iris": 14,
+   "err_px_med": 2.437717914581299,
+   "err_px_p95": 7.0731987953186035,
+   "err_radio_rel_med": 0.04940430819988251,
+   "lejos_8px": 0.0
+  },
+  "sint_sueltos_s296@1.0": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0,
+   "n_sin_iris": 15,
+   "err_px_med": 1.298785924911499,
+   "err_px_p95": 3.7528674602508545,
+   "err_radio_rel_med": 0.0456584095954895,
+   "lejos_8px": 0.0
+  },
+  "sint_sueltos_s296@0.6": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0,
+   "n_sin_iris": 15,
+   "err_px_med": 2.360745429992676,
+   "err_px_p95": 5.186248302459717,
+   "err_radio_rel_med": 0.06572640687227249,
+   "lejos_8px": 0.0
+  },
+  "sint_sueltos_s297@1.0": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0,
+   "n_sin_iris": 11,
+   "err_px_med": 0.9604719877243042,
+   "err_px_p95": 3.7262332439422607,
+   "err_radio_rel_med": 0.047129277139902115,
+   "lejos_8px": 0.0
+  },
+  "sint_sueltos_s297@0.6": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0,
+   "n_sin_iris": 11,
+   "err_px_med": 1.8382893800735474,
+   "err_px_p95": 5.264976978302002,
+   "err_radio_rel_med": 0.06565310060977936,
+   "lejos_8px": 0.0
+  },
+  "sint_sueltos_s298@1.0": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0,
+   "n_sin_iris": 10,
+   "err_px_med": 1.8526920080184937,
+   "err_px_p95": 7.2890143394470215,
+   "err_radio_rel_med": 0.05546136572957039,
+   "lejos_8px": 0.05263157894736842
+  },
+  "sint_sueltos_s298@0.6": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0,
+   "n_sin_iris": 10,
+   "err_px_med": 2.4840903282165527,
+   "err_px_p95": 6.349340438842773,
+   "err_radio_rel_med": 0.04982522875070572,
+   "lejos_8px": 0.05263157894736842
+  },
+  "sint_sueltos_s299@1.0": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0,
+   "n_sin_iris": 4,
+   "err_px_med": 1.88968825340271,
+   "err_px_p95": 5.826170444488525,
+   "err_radio_rel_med": 0.059147223830223083,
+   "lejos_8px": 0.03773584905660377
+  },
+  "sint_sueltos_s299@0.6": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0,
+   "n_sin_iris": 4,
+   "err_px_med": 1.997708797454834,
+   "err_px_p95": 5.497783184051514,
+   "err_radio_rel_med": 0.0528905913233757,
+   "lejos_8px": 0.018867924528301886
+  },
+  "sint_sueltos_s300@1.0": {
+   "deteccion": 0.95,
+   "falsos_pos": 0.05555555555555555,
+   "n_sin_iris": 18,
+   "err_px_med": 1.109863042831421,
+   "err_px_p95": 5.445411205291748,
+   "err_radio_rel_med": 0.08084018528461456,
+   "lejos_8px": 0.02631578947368421
+  },
+  "sint_sueltos_s300@0.6": {
+   "deteccion": 0.9,
+   "falsos_pos": 0.05555555555555555,
+   "n_sin_iris": 18,
+   "err_px_med": 2.306339979171753,
+   "err_px_p95": 5.747196674346924,
+   "err_radio_rel_med": 0.04828029125928879,
+   "lejos_8px": 0.0
+  }
+ },
+ "umbral_0.2": {
+  "sint_sueltos_s280": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s281": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s282": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.23529411764705882
+  },
+  "sint_sueltos_s283": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s284": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.07142857142857142
+  },
+  "sint_sueltos_s285": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.07692307692307693
+  },
+  "sint_sueltos_s286": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s287": {
+   "deteccion": 0.926829268292683,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s288": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s289": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s290": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s291": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s292": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.46153846153846156
+  },
+  "sint_sueltos_s293": {
+   "deteccion": 0.96875,
+   "falsos_pos": 0.045454545454545456
+  },
+  "sint_sueltos_s294": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s295": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.21428571428571427
+  },
+  "sint_sueltos_s296": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.06666666666666667
+  },
+  "sint_sueltos_s297": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s298": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.1
+  },
+  "sint_sueltos_s299": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s300": {
+   "deteccion": 0.975,
+   "falsos_pos": 0.16666666666666666
+  }
+ },
+ "umbral_0.3": {
+  "sint_sueltos_s280": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s281": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s282": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.058823529411764705
+  },
+  "sint_sueltos_s283": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s284": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s285": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s286": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s287": {
+   "deteccion": 0.9024390243902439,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s288": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s289": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s290": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s291": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s292": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.07692307692307693
+  },
+  "sint_sueltos_s293": {
+   "deteccion": 0.96875,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s294": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s295": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.14285714285714285
+  },
+  "sint_sueltos_s296": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s297": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s298": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s299": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s300": {
+   "deteccion": 0.95,
+   "falsos_pos": 0.05555555555555555
+  }
+ },
+ "umbral_0.5": {
+  "sint_sueltos_s280": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s281": {
+   "deteccion": 0.9534883720930233,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s282": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s283": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s284": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s285": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s286": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s287": {
+   "deteccion": 0.8048780487804879,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s288": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s289": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s290": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s291": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s292": {
+   "deteccion": 0.972972972972973,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s293": {
+   "deteccion": 0.875,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s294": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s295": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s296": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s297": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s298": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s299": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s300": {
+   "deteccion": 0.9,
+   "falsos_pos": 0.0
+  }
+ },
+ "umbral_0.7": {
+  "sint_sueltos_s280": {
+   "deteccion": 0.9565217391304348,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s281": {
+   "deteccion": 0.9302325581395349,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s282": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s283": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s284": {
+   "deteccion": 0.9545454545454546,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s285": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s286": {
+   "deteccion": 0.9387755102040817,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s287": {
+   "deteccion": 0.6829268292682927,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s288": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s289": {
+   "deteccion": 0.9814814814814815,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s290": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s291": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s292": {
+   "deteccion": 0.918918918918919,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s293": {
+   "deteccion": 0.78125,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s294": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s295": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s296": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s297": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s298": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s299": {
+   "deteccion": 1.0,
+   "falsos_pos": 0.0
+  },
+  "sint_sueltos_s300": {
+   "deteccion": 0.875,
+   "falsos_pos": 0.0
+  }
+ },
+ "onnx_dif_max": 3.337860107421875e-06,
+ "onnx_ms_cpu_192x160": 0.47867536544799805,
+ "onnx_bytes": 255394
+}

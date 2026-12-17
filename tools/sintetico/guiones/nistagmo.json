@@ -1,0 +1,5 @@
+{"nombre":"nistagmo","fps":120,
+ "segmentos":[
+  {"fase":"fijacion","dur":0.5,"ojos":{"pupila_mm":3.0}},
+  {"fase":"nistagmo_der","dur":1.5,"ojos":{"h":{"tipo":"nistagmo","freq_hz":3,"vel_dps":-20,"rapida_ms":30},"pupila_mm":3.0}},
+  {"fase":"nistagmo_vertical","dur":0.8,"ojos":{"v":{"tipo":"nistagmo","freq_hz":2.5,"vel_dps":15,"rapida_ms":30},"tor":{"tipo":"seno","amp":2,"freq_hz":1},"pupila_mm":3.8}}]}

@@ -1,0 +1,6 @@
+{"nombre":"prueba","fps":120,
+ "segmentos":[
+  {"fase":"fijacion","dur":0.3,"ojos":{"h":0,"v":0,"pupila_mm":3.0}},
+  {"fase":"nistagmo_der","dur":0.6,"ojos":{"h":{"tipo":"nistagmo","freq_hz":3,"vel_dps":-20,"rapida_ms":30},"pupila_mm":3.2},
+   "parpadeos":[{"t":0.3,"dur_ms":220}]},
+  {"fase":"fijacion","dur":0.1,"ojos":{"h":0,"v":0,"pupila_mm":3.0}}]}

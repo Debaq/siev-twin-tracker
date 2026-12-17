@@ -1,0 +1,35 @@
+[package]
+name = "siev-tracking"
+description = "SIEV - pipeline de seguimiento pupilar (captura, ROI, detector, Kalman)"
+version.workspace = true
+edition.workspace = true
+license-file = "../../LICENSE.md"
+authors.workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+chrono = { version = "0.4", features = ["serde"] }
+# Matematica e imagen
+nalgebra = "0.33"
+ndarray = { version = "0.17", optional = true }
+image = "0.25"
+imageproc = "0.26"
+zune-jpeg = "0.4"
+zune-core = "0.4"
+# Inferencia ONNX (solo para comparar; por defecto se usa el modelo propio en Rust)
+ort = { version = "=2.0.0-rc.11", features = ["ndarray"], optional = true }
+# Camara
+nokhwa = { version = "0.10.4", features = ["input-v4l"] }
+v4l = "0.14"
+# IMU de la mascara por serial (sin libudev: el puerto se da por ruta)
+serialport = { version = "4", default-features = false }
+# Video
+
+[features]
+default = []
+onnx = ["dep:ort", "dep:ndarray"]
+
+[[example]]
+name = "bench_siev_ojo"
+required-features = ["onnx"]

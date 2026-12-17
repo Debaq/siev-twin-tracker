@@ -1,0 +1,19 @@
+[ROI] Ojo derecho configurado: top=0.19, bottom=0.67, nasal=0.91, temporal=0.16
+[ROI] Ojo izquierdo configurado: top=0.17, bottom=0.68, nasal=0.14, temporal=0.86
+[THRESHOLD] Der=0, Izq=0
+[DETECTOR] reflejos=true umbral_valle=false umbral_semilla=true
+[IA] Activado
+[SIEV] Iniciando captura: cámara=0, 960x540@0
+[SIEV] Intentando cargar modelo: 
+[SIEV] IA no cargada. Usando modo manual. Ruta: 
+[SIEV] Iniciando bucle de captura...
+[CAM] Primer frame capturado: 960x540
+[PERF] FPS Reales: 996.7 | Latencia CPU: 0.985ms | Carga Pipeline: 98.2% | etapas ms [0.00031967703, 0.017224016, 8.4146435e-5, 0.9221495, 0.00031751653, 0.04532442]
+[PERF] FPS Reales: 1136.7 | Latencia CPU: 0.872ms | Carga Pipeline: 99.2% | etapas ms [0.00032812223, 0.016884213, 5.9685135e-5, 0.813265, 0.00029819174, 0.04157159]
+[PERF] FPS Reales: 1382.4 | Latencia CPU: 0.710ms | Carga Pipeline: 98.1% | etapas ms [0.00034482643, 0.016305273, 5.5676068e-5, 0.6587208, 0.00025350903, 0.03396222]
+[PERF] FPS Reales: 1122.6 | Latencia CPU: 0.655ms | Carga Pipeline: 73.5% | etapas ms [0.00033728228, 0.013638188, 6.947462e-5, 0.6074678, 0.0002913268, 0.03323998]
+4922 cuadros, 4885 muestras analizadas (OD 3328, OI 3060 con pupila), amp min 0.5 px
+OD H:   1 latidos  0.04 Hz  |SPV|    3.9 px/s  dir —
+OD V:   4 latidos  0.16 Hz  |SPV|    3.6 px/s  dir arriba
+OI H:   4 latidos  0.16 Hz  |SPV|    4.5 px/s  dir derecha
+OI V:   3 latidos  0.12 Hz  |SPV|    5.3 px/s  dir —

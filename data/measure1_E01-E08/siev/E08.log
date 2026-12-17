@@ -1,0 +1,28 @@
+[ROI] Ojo derecho configurado: top=0.19, bottom=0.67, nasal=0.91, temporal=0.16
+[ROI] Ojo izquierdo configurado: top=0.17, bottom=0.68, nasal=0.14, temporal=0.86
+[THRESHOLD] Der=0, Izq=0
+[DETECTOR] reflejos=true umbral_valle=false umbral_semilla=true
+[IA] Activado
+[SIEV] Iniciando captura: cámara=0, 960x540@0
+[SIEV] Intentando cargar modelo: <repo>/../siev_vng_models/siev_ojo_r06a.bin
+[SIEV] ✓ siev_ojo (Rust) cargado: <repo>/../siev_vng_models/siev_ojo_r06a.bin
+[SIEV] Iniciando bucle de captura...
+[CAM] Primer frame capturado: 960x540
+[PERF] FPS Reales: 133.7 | Latencia CPU: 3.775ms | Carga Pipeline: 50.5% | etapas ms [0.001681724, 0.03394544, 1.1966596, 2.1029603, 0.001519888, 0.43811354]
+[PERF] FPS Reales: 139.8 | Latencia CPU: 3.854ms | Carga Pipeline: 53.9% | etapas ms [0.0016688214, 0.032873273, 1.2354506, 2.1428406, 0.0015540929, 0.4394219]
+[PERF] FPS Reales: 270.4 | Latencia CPU: 2.666ms | Carga Pipeline: 72.1% | etapas ms [0.0013983616, 0.034841824, 0.86443925, 1.588631, 0.0013011883, 0.17489254]
+[PERF] FPS Reales: 404.6 | Latencia CPU: 2.397ms | Carga Pipeline: 97.0% | etapas ms [0.0012583827, 0.04091069, 0.7624159, 1.4731029, 0.001008126, 0.11840973]
+[PERF] FPS Reales: 413.7 | Latencia CPU: 2.403ms | Carga Pipeline: 99.4% | etapas ms [0.0012245241, 0.04383117, 0.7787573, 1.4594501, 0.0011113116, 0.11850333]
+[PERF] FPS Reales: 440.8 | Latencia CPU: 2.254ms | Carga Pipeline: 99.3% | etapas ms [0.0011738326, 0.042749476, 0.75036246, 1.3453003, 0.0010246697, 0.1134042]
+[IA] siev_ojo Rust: 0.836 ms por cuadro (2 ojos), 2000 cuadros
+[PERF] FPS Reales: 461.8 | Latencia CPU: 2.152ms | Carga Pipeline: 99.3% | etapas ms [0.0011670174, 0.04156503, 0.7380426, 1.2651172, 0.0009884372, 0.104656965]
+[PERF] FPS Reales: 507.8 | Latencia CPU: 1.956ms | Carga Pipeline: 99.3% | etapas ms [0.0010319804, 0.0388147, 0.7188978, 1.1028794, 0.0009115315, 0.09368585]
+[PERF] FPS Reales: 591.7 | Latencia CPU: 1.678ms | Carga Pipeline: 99.3% | etapas ms [0.0009981756, 0.041720893, 0.72820497, 0.8257086, 0.0007748058, 0.08091632]
+[PERF] FPS Reales: 609.9 | Latencia CPU: 1.628ms | Carga Pipeline: 99.3% | etapas ms [0.0009278918, 0.039849855, 0.7124965, 0.7922401, 0.0007709623, 0.08134824]
+[IA] siev_ojo Rust: 0.778 ms por cuadro (2 ojos), 4000 cuadros
+[PERF] FPS Reales: 483.3 | Latencia CPU: 2.057ms | Carga Pipeline: 99.4% | etapas ms [0.0010671508, 0.04231277, 0.75443786, 1.159332, 0.0009463161, 0.09891521]
+4922 cuadros, 4891 muestras analizadas (OD 4228, OI 4217 con pupila), amp min 0.5 px
+OD H:   2 latidos  0.08 Hz  |SPV|    4.1 px/s  dir —
+OD V:   3 latidos  0.12 Hz  |SPV|    1.9 px/s  dir arriba
+OI H:   4 latidos  0.16 Hz  |SPV|   18.8 px/s  dir derecha
+OI V:   3 latidos  0.12 Hz  |SPV|   10.4 px/s  dir —

@@ -1,0 +1,5 @@
+{"nombre":"deslizamiento","fps":120,
+ "segmentos":[
+  {"fase":"fijacion","dur":0.4,"ojos":{"pupila_mm":3.0}},
+  {"fase":"desliz_x","dur":1.0,"ojos":{"pupila_mm":3.0},"desliz":{"x":{"tipo":"keys","suave":true,"k":[[0,0],[1.0,3]]},"z":{"tipo":"keys","suave":true,"k":[[0,0],[1.0,-2]]}}},
+  {"fase":"desliz_vuelta","dur":0.6,"ojos":{"pupila_mm":3.0},"desliz":{"x":3,"z":-2,"y":{"tipo":"keys","suave":true,"k":[[0,0],[0.6,2]]}}}]}

@@ -1,0 +1,6 @@
+/target/
+/results/
+/externos/*
+!/externos/README.md
+__pycache__/
+docs/paper1/manuscrito/fig/

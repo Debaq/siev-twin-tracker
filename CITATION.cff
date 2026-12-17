@@ -1,0 +1,48 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper."
+title: "SIEV twin tracker: pupil tracker, synthetic twin and evaluation"
+type: software
+repository-code: "https://github.com/Debaq/siev-twin-tracker"
+license-url: "https://polyformproject.org/licenses/noncommercial/1.0.0"
+authors:
+  - family-names: Baier-Quezada
+    given-names: Nicolás
+    orcid: "https://orcid.org/0000-0003-2818-0990"
+    affiliation: "Escuela de Tecnología Médica, Sede Puerto Montt, Universidad Austral de Chile"
+  - family-names: Uribe-Hernández
+    given-names: Vanessa
+    orcid: "https://orcid.org/0009-0003-0795-7921"
+    affiliation: "Escuela de Tecnología Médica, Sede Puerto Montt, Universidad Austral de Chile"
+  - family-names: Barrientos-Toledo
+    given-names: Haydée
+    orcid: "https://orcid.org/0000-0002-3306-4161"
+    affiliation: "Escuela de Tecnología Médica, Sede Puerto Montt, Universidad Austral de Chile"
+  - family-names: Vargas-Bustamante
+    given-names: Cristina
+    orcid: "https://orcid.org/0009-0003-8022-2200"
+    affiliation: "Escuela de Tecnología Médica, Sede Puerto Montt, Universidad Austral de Chile"
+  - family-names: Catipillan-Ulloa
+    given-names: Benjamín
+    orcid: "https://orcid.org/0009-0007-1411-3638"
+    affiliation: "Escuela de Tecnología Médica, Sede Puerto Montt, Universidad Austral de Chile"
+  - family-names: López-Moncada
+    given-names: Fernanda
+    orcid: "https://orcid.org/0000-0002-0810-7684"
+    affiliation: "Escuela de Tecnología Médica, Sede Puerto Montt, Universidad Austral de Chile"
+preferred-citation:
+  type: article
+  title: "A Single-Camera Binocular Videonystagmography Mask and a Hybrid Pupil Tracker Guided by a Network Trained Only on Its Synthetic Twin"
+  authors:
+    - family-names: Baier-Quezada
+      given-names: Nicolás
+    - family-names: Uribe-Hernández
+      given-names: Vanessa
+    - family-names: Barrientos-Toledo
+      given-names: Haydée
+    - family-names: Vargas-Bustamante
+      given-names: Cristina
+    - family-names: Catipillan-Ulloa
+      given-names: Benjamín
+    - family-names: López-Moncada
+      given-names: Fernanda
+  status: submitted

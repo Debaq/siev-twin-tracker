@@ -1,0 +1,6 @@
+{"nombre":"entrecerrado_pestanas","fps":120,
+ "segmentos":[
+  {"fase":"abierto","dur":0.2,"ojos":{"pupila_mm":3.0}},
+  {"fase":"entrecerrando","dur":0.3,"ojos":{"apertura":{"tipo":"keys","suave":true,"k":[[0,1],[0.3,0.4]]},"pupila_mm":3.0}},
+  {"fase":"mirada_abajo","dur":0.25,"ojos":{"apertura":0.4,"v":{"tipo":"keys","suave":true,"k":[[0,0],[0.25,-25]]},"pupila_mm":3.0}},
+  {"fase":"parpadeo_lento","dur":0.25,"ojos":{"apertura":0.6,"v":-25,"pupila_mm":3.0},"parpadeos":[{"t":0.02,"dur_ms":220}]}]}

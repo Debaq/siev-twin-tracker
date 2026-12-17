@@ -1,0 +1,1607 @@
+{
+ "semilla": 20261215,
+ "por_persona": 20,
+ "cuadros": {
+  "v_0001": {
+   "seq": "E01",
+   "f": 2762,
+   "f_passthrough": 2775
+  },
+  "v_0002": {
+   "seq": "E11",
+   "f": 156,
+   "f_passthrough": 156
+  },
+  "v_0003": {
+   "seq": "E10",
+   "f": 1170,
+   "f_passthrough": 1174
+  },
+  "v_0004": {
+   "seq": "E10",
+   "f": 2294,
+   "f_passthrough": 2304
+  },
+  "v_0005": {
+   "seq": "E04",
+   "f": 4789,
+   "f_passthrough": 4812
+  },
+  "v_0006": {
+   "seq": "E14",
+   "f": 2245,
+   "f_passthrough": 2255
+  },
+  "v_0007": {
+   "seq": "E08",
+   "f": 546,
+   "f_passthrough": 547
+  },
+  "v_0008": {
+   "seq": "E13",
+   "f": 1961,
+   "f_passthrough": 1970
+  },
+  "v_0009": {
+   "seq": "E13",
+   "f": 4538,
+   "f_passthrough": 4560
+  },
+  "v_0010": {
+   "seq": "E12",
+   "f": 3636,
+   "f_passthrough": 3653
+  },
+  "v_0011": {
+   "seq": "E11",
+   "f": 1189,
+   "f_passthrough": 1194
+  },
+  "v_0012": {
+   "seq": "E15",
+   "f": 1834,
+   "f_passthrough": 1842
+  },
+  "v_0013": {
+   "seq": "E02",
+   "f": 4446,
+   "f_passthrough": 4468
+  },
+  "v_0014": {
+   "seq": "E02",
+   "f": 457,
+   "f_passthrough": 458
+  },
+  "v_0015": {
+   "seq": "E08",
+   "f": 4320,
+   "f_passthrough": 4341
+  },
+  "v_0016": {
+   "seq": "E08",
+   "f": 2995,
+   "f_passthrough": 3009
+  },
+  "v_0017": {
+   "seq": "E08",
+   "f": 2085,
+   "f_passthrough": 2094
+  },
+  "v_0018": {
+   "seq": "E03",
+   "f": 3341,
+   "f_passthrough": 3357
+  },
+  "v_0019": {
+   "seq": "E02",
+   "f": 2587,
+   "f_passthrough": 2599
+  },
+  "v_0020": {
+   "seq": "E05",
+   "f": 430,
+   "f_passthrough": 431
+  },
+  "v_0021": {
+   "seq": "E07",
+   "f": 1972,
+   "f_passthrough": 1981
+  },
+  "v_0022": {
+   "seq": "E08",
+   "f": 3785,
+   "f_passthrough": 3803
+  },
+  "v_0023": {
+   "seq": "E10",
+   "f": 1812,
+   "f_passthrough": 1819
+  },
+  "v_0024": {
+   "seq": "E11",
+   "f": 1886,
+   "f_passthrough": 1894
+  },
+  "v_0025": {
+   "seq": "E09",
+   "f": 1924,
+   "f_passthrough": 1933
+  },
+  "v_0026": {
+   "seq": "E02",
+   "f": 3403,
+   "f_passthrough": 3419
+  },
+  "v_0027": {
+   "seq": "E10",
+   "f": 1227,
+   "f_passthrough": 1231
+  },
+  "v_0028": {
+   "seq": "E11",
+   "f": 621,
+   "f_passthrough": 623
+  },
+  "v_0029": {
+   "seq": "E08",
+   "f": 1519,
+   "f_passthrough": 1525
+  },
+  "v_0030": {
+   "seq": "E12",
+   "f": 1380,
+   "f_passthrough": 1386
+  },
+  "v_0031": {
+   "seq": "E13",
+   "f": 4889,
+   "f_passthrough": 4913
+  },
+  "v_0032": {
+   "seq": "E12",
+   "f": 1496,
+   "f_passthrough": 1502
+  },
+  "v_0033": {
+   "seq": "E09",
+   "f": 4400,
+   "f_passthrough": 4422
+  },
+  "v_0034": {
+   "seq": "E01",
+   "f": 1943,
+   "f_passthrough": 1951
+  },
+  "v_0035": {
+   "seq": "E10",
+   "f": 1878,
+   "f_passthrough": 1886
+  },
+  "v_0036": {
+   "seq": "E07",
+   "f": 2023,
+   "f_passthrough": 2032
+  },
+  "v_0037": {
+   "seq": "E05",
+   "f": 3998,
+   "f_passthrough": 4017
+  },
+  "v_0038": {
+   "seq": "E13",
+   "f": 4204,
+   "f_passthrough": 4224
+  },
+  "v_0039": {
+   "seq": "E02",
+   "f": 2115,
+   "f_passthrough": 2124
+  },
+  "v_0040": {
+   "seq": "E02",
+   "f": 3692,
+   "f_passthrough": 3710
+  },
+  "v_0041": {
+   "seq": "E04",
+   "f": 79,
+   "f_passthrough": 79
+  },
+  "v_0042": {
+   "seq": "E03",
+   "f": 738,
+   "f_passthrough": 740
+  },
+  "v_0043": {
+   "seq": "E13",
+   "f": 789,
+   "f_passthrough": 792
+  },
+  "v_0044": {
+   "seq": "E09",
+   "f": 517,
+   "f_passthrough": 518
+  },
+  "v_0045": {
+   "seq": "E10",
+   "f": 488,
+   "f_passthrough": 489
+  },
+  "v_0046": {
+   "seq": "E15",
+   "f": 3150,
+   "f_passthrough": 3165
+  },
+  "v_0047": {
+   "seq": "E06",
+   "f": 2889,
+   "f_passthrough": 2902
+  },
+  "v_0048": {
+   "seq": "E03",
+   "f": 4613,
+   "f_passthrough": 4635
+  },
+  "v_0049": {
+   "seq": "E13",
+   "f": 2828,
+   "f_passthrough": 2841
+  },
+  "v_0050": {
+   "seq": "E11",
+   "f": 2176,
+   "f_passthrough": 2186
+  },
+  "v_0051": {
+   "seq": "E15",
+   "f": 4257,
+   "f_passthrough": 4278
+  },
+  "v_0052": {
+   "seq": "E14",
+   "f": 865,
+   "f_passthrough": 868
+  },
+  "v_0053": {
+   "seq": "E03",
+   "f": 1257,
+   "f_passthrough": 1262
+  },
+  "v_0054": {
+   "seq": "E14",
+   "f": 641,
+   "f_passthrough": 643
+  },
+  "v_0055": {
+   "seq": "E13",
+   "f": 69,
+   "f_passthrough": 69
+  },
+  "v_0056": {
+   "seq": "E12",
+   "f": 2031,
+   "f_passthrough": 2040
+  },
+  "v_0057": {
+   "seq": "E08",
+   "f": 2891,
+   "f_passthrough": 2904
+  },
+  "v_0058": {
+   "seq": "E07",
+   "f": 4356,
+   "f_passthrough": 4377
+  },
+  "v_0059": {
+   "seq": "E07",
+   "f": 3135,
+   "f_passthrough": 3150
+  },
+  "v_0060": {
+   "seq": "E05",
+   "f": 4205,
+   "f_passthrough": 4225
+  },
+  "v_0061": {
+   "seq": "E06",
+   "f": 438,
+   "f_passthrough": 439
+  },
+  "v_0062": {
+   "seq": "E05",
+   "f": 3542,
+   "f_passthrough": 3559
+  },
+  "v_0063": {
+   "seq": "E05",
+   "f": 3573,
+   "f_passthrough": 3590
+  },
+  "v_0064": {
+   "seq": "E14",
+   "f": 3426,
+   "f_passthrough": 3442
+  },
+  "v_0065": {
+   "seq": "E01",
+   "f": 4511,
+   "f_passthrough": 4533
+  },
+  "v_0066": {
+   "seq": "E11",
+   "f": 4738,
+   "f_passthrough": 4762
+  },
+  "v_0067": {
+   "seq": "E13",
+   "f": 3324,
+   "f_passthrough": 3340
+  },
+  "v_0068": {
+   "seq": "E05",
+   "f": 1069,
+   "f_passthrough": 1073
+  },
+  "v_0069": {
+   "seq": "E03",
+   "f": 2434,
+   "f_passthrough": 2445
+  },
+  "v_0070": {
+   "seq": "E12",
+   "f": 4324,
+   "f_passthrough": 4345
+  },
+  "v_0071": {
+   "seq": "E03",
+   "f": 3344,
+   "f_passthrough": 3360
+  },
+  "v_0072": {
+   "seq": "E01",
+   "f": 1718,
+   "f_passthrough": 1725
+  },
+  "v_0073": {
+   "seq": "E15",
+   "f": 3643,
+   "f_passthrough": 3660
+  },
+  "v_0074": {
+   "seq": "E06",
+   "f": 1174,
+   "f_passthrough": 1178
+  },
+  "v_0075": {
+   "seq": "E05",
+   "f": 1334,
+   "f_passthrough": 1339
+  },
+  "v_0076": {
+   "seq": "E04",
+   "f": 420,
+   "f_passthrough": 421
+  },
+  "v_0077": {
+   "seq": "E10",
+   "f": 3306,
+   "f_passthrough": 3321
+  },
+  "v_0078": {
+   "seq": "E13",
+   "f": 4459,
+   "f_passthrough": 4481
+  },
+  "v_0079": {
+   "seq": "E13",
+   "f": 3300,
+   "f_passthrough": 3316
+  },
+  "v_0080": {
+   "seq": "E07",
+   "f": 1253,
+   "f_passthrough": 1258
+  },
+  "v_0081": {
+   "seq": "E05",
+   "f": 1225,
+   "f_passthrough": 1230
+  },
+  "v_0082": {
+   "seq": "E06",
+   "f": 4377,
+   "f_passthrough": 4398
+  },
+  "v_0083": {
+   "seq": "E10",
+   "f": 1683,
+   "f_passthrough": 1690
+  },
+  "v_0084": {
+   "seq": "E06",
+   "f": 3906,
+   "f_passthrough": 3925
+  },
+  "v_0085": {
+   "seq": "E01",
+   "f": 3220,
+   "f_passthrough": 3235
+  },
+  "v_0086": {
+   "seq": "E15",
+   "f": 1923,
+   "f_passthrough": 1931
+  },
+  "v_0087": {
+   "seq": "E03",
+   "f": 4605,
+   "f_passthrough": 4627
+  },
+  "v_0088": {
+   "seq": "E02",
+   "f": 4606,
+   "f_passthrough": 4628
+  },
+  "v_0089": {
+   "seq": "E11",
+   "f": 74,
+   "f_passthrough": 74
+  },
+  "v_0090": {
+   "seq": "E08",
+   "f": 674,
+   "f_passthrough": 676
+  },
+  "v_0091": {
+   "seq": "E08",
+   "f": 1293,
+   "f_passthrough": 1298
+  },
+  "v_0092": {
+   "seq": "E12",
+   "f": 2588,
+   "f_passthrough": 2600
+  },
+  "v_0093": {
+   "seq": "E07",
+   "f": 4258,
+   "f_passthrough": 4279
+  },
+  "v_0094": {
+   "seq": "E11",
+   "f": 4505,
+   "f_passthrough": 4528
+  },
+  "v_0095": {
+   "seq": "E08",
+   "f": 1734,
+   "f_passthrough": 1741
+  },
+  "v_0096": {
+   "seq": "E10",
+   "f": 2637,
+   "f_passthrough": 2649
+  },
+  "v_0097": {
+   "seq": "E13",
+   "f": 2510,
+   "f_passthrough": 2521
+  },
+  "v_0098": {
+   "seq": "E12",
+   "f": 3058,
+   "f_passthrough": 3072
+  },
+  "v_0099": {
+   "seq": "E12",
+   "f": 2325,
+   "f_passthrough": 2336
+  },
+  "v_0100": {
+   "seq": "E12",
+   "f": 4487,
+   "f_passthrough": 4509
+  },
+  "v_0101": {
+   "seq": "E14",
+   "f": 723,
+   "f_passthrough": 725
+  },
+  "v_0102": {
+   "seq": "E15",
+   "f": 2841,
+   "f_passthrough": 2854
+  },
+  "v_0103": {
+   "seq": "E10",
+   "f": 3342,
+   "f_passthrough": 3357
+  },
+  "v_0104": {
+   "seq": "E04",
+   "f": 1772,
+   "f_passthrough": 1780
+  },
+  "v_0105": {
+   "seq": "E01",
+   "f": 1268,
+   "f_passthrough": 1273
+  },
+  "v_0106": {
+   "seq": "E08",
+   "f": 3656,
+   "f_passthrough": 3673
+  },
+  "v_0107": {
+   "seq": "E10",
+   "f": 3827,
+   "f_passthrough": 3844
+  },
+  "v_0108": {
+   "seq": "E10",
+   "f": 928,
+   "f_passthrough": 931
+  },
+  "v_0109": {
+   "seq": "E09",
+   "f": 2897,
+   "f_passthrough": 2911
+  },
+  "v_0110": {
+   "seq": "E01",
+   "f": 1401,
+   "f_passthrough": 1407
+  },
+  "v_0111": {
+   "seq": "E15",
+   "f": 1637,
+   "f_passthrough": 1644
+  },
+  "v_0112": {
+   "seq": "E06",
+   "f": 2707,
+   "f_passthrough": 2719
+  },
+  "v_0113": {
+   "seq": "E13",
+   "f": 4854,
+   "f_passthrough": 4878
+  },
+  "v_0114": {
+   "seq": "E04",
+   "f": 3910,
+   "f_passthrough": 3929
+  },
+  "v_0115": {
+   "seq": "E06",
+   "f": 2719,
+   "f_passthrough": 2732
+  },
+  "v_0116": {
+   "seq": "E10",
+   "f": 1587,
+   "f_passthrough": 1593
+  },
+  "v_0117": {
+   "seq": "E03",
+   "f": 3686,
+   "f_passthrough": 3703
+  },
+  "v_0118": {
+   "seq": "E09",
+   "f": 2779,
+   "f_passthrough": 2792
+  },
+  "v_0119": {
+   "seq": "E01",
+   "f": 2435,
+   "f_passthrough": 2446
+  },
+  "v_0120": {
+   "seq": "E11",
+   "f": 133,
+   "f_passthrough": 133
+  },
+  "v_0121": {
+   "seq": "E08",
+   "f": 1951,
+   "f_passthrough": 1960
+  },
+  "v_0122": {
+   "seq": "E03",
+   "f": 2236,
+   "f_passthrough": 2246
+  },
+  "v_0123": {
+   "seq": "E03",
+   "f": 386,
+   "f_passthrough": 386
+  },
+  "v_0124": {
+   "seq": "E06",
+   "f": 3038,
+   "f_passthrough": 3052
+  },
+  "v_0125": {
+   "seq": "E06",
+   "f": 4514,
+   "f_passthrough": 4536
+  },
+  "v_0126": {
+   "seq": "E09",
+   "f": 2892,
+   "f_passthrough": 2906
+  },
+  "v_0127": {
+   "seq": "E03",
+   "f": 2041,
+   "f_passthrough": 2050
+  },
+  "v_0128": {
+   "seq": "E11",
+   "f": 4409,
+   "f_passthrough": 4431
+  },
+  "v_0129": {
+   "seq": "E05",
+   "f": 759,
+   "f_passthrough": 761
+  },
+  "v_0130": {
+   "seq": "E01",
+   "f": 4023,
+   "f_passthrough": 4042
+  },
+  "v_0131": {
+   "seq": "E04",
+   "f": 1284,
+   "f_passthrough": 1289
+  },
+  "v_0132": {
+   "seq": "E14",
+   "f": 1559,
+   "f_passthrough": 1566
+  },
+  "v_0133": {
+   "seq": "E04",
+   "f": 3405,
+   "f_passthrough": 3421
+  },
+  "v_0134": {
+   "seq": "E10",
+   "f": 4410,
+   "f_passthrough": 4431
+  },
+  "v_0135": {
+   "seq": "E02",
+   "f": 1276,
+   "f_passthrough": 1281
+  },
+  "v_0136": {
+   "seq": "E13",
+   "f": 2206,
+   "f_passthrough": 2216
+  },
+  "v_0137": {
+   "seq": "E05",
+   "f": 1224,
+   "f_passthrough": 1229
+  },
+  "v_0138": {
+   "seq": "E07",
+   "f": 2252,
+   "f_passthrough": 2262
+  },
+  "v_0139": {
+   "seq": "E03",
+   "f": 3897,
+   "f_passthrough": 3916
+  },
+  "v_0140": {
+   "seq": "E04",
+   "f": 1045,
+   "f_passthrough": 1049
+  },
+  "v_0141": {
+   "seq": "E01",
+   "f": 3627,
+   "f_passthrough": 3644
+  },
+  "v_0142": {
+   "seq": "E15",
+   "f": 902,
+   "f_passthrough": 905
+  },
+  "v_0143": {
+   "seq": "E09",
+   "f": 410,
+   "f_passthrough": 411
+  },
+  "v_0144": {
+   "seq": "E15",
+   "f": 3771,
+   "f_passthrough": 3789
+  },
+  "v_0145": {
+   "seq": "E11",
+   "f": 3443,
+   "f_passthrough": 3460
+  },
+  "v_0146": {
+   "seq": "E01",
+   "f": 556,
+   "f_passthrough": 557
+  },
+  "v_0147": {
+   "seq": "E06",
+   "f": 203,
+   "f_passthrough": 203
+  },
+  "v_0148": {
+   "seq": "E12",
+   "f": 2125,
+   "f_passthrough": 2135
+  },
+  "v_0149": {
+   "seq": "E14",
+   "f": 4344,
+   "f_passthrough": 4365
+  },
+  "v_0150": {
+   "seq": "E11",
+   "f": 2866,
+   "f_passthrough": 2880
+  },
+  "v_0151": {
+   "seq": "E15",
+   "f": 2659,
+   "f_passthrough": 2671
+  },
+  "v_0152": {
+   "seq": "E11",
+   "f": 2815,
+   "f_passthrough": 2829
+  },
+  "v_0153": {
+   "seq": "E14",
+   "f": 675,
+   "f_passthrough": 677
+  },
+  "v_0154": {
+   "seq": "E09",
+   "f": 4713,
+   "f_passthrough": 4737
+  },
+  "v_0155": {
+   "seq": "E14",
+   "f": 628,
+   "f_passthrough": 630
+  },
+  "v_0156": {
+   "seq": "E07",
+   "f": 2584,
+   "f_passthrough": 2596
+  },
+  "v_0157": {
+   "seq": "E09",
+   "f": 4431,
+   "f_passthrough": 4453
+  },
+  "v_0158": {
+   "seq": "E01",
+   "f": 787,
+   "f_passthrough": 790
+  },
+  "v_0159": {
+   "seq": "E06",
+   "f": 3945,
+   "f_passthrough": 3964
+  },
+  "v_0160": {
+   "seq": "E05",
+   "f": 2642,
+   "f_passthrough": 2654
+  },
+  "v_0161": {
+   "seq": "E03",
+   "f": 2718,
+   "f_passthrough": 2730
+  },
+  "v_0162": {
+   "seq": "E09",
+   "f": 4389,
+   "f_passthrough": 4411
+  },
+  "v_0163": {
+   "seq": "E11",
+   "f": 709,
+   "f_passthrough": 711
+  },
+  "v_0164": {
+   "seq": "E07",
+   "f": 902,
+   "f_passthrough": 905
+  },
+  "v_0165": {
+   "seq": "E09",
+   "f": 1810,
+   "f_passthrough": 1818
+  },
+  "v_0166": {
+   "seq": "E06",
+   "f": 2500,
+   "f_passthrough": 2511
+  },
+  "v_0167": {
+   "seq": "E08",
+   "f": 84,
+   "f_passthrough": 84
+  },
+  "v_0168": {
+   "seq": "E09",
+   "f": 4410,
+   "f_passthrough": 4432
+  },
+  "v_0169": {
+   "seq": "E08",
+   "f": 3228,
+   "f_passthrough": 3243
+  },
+  "v_0170": {
+   "seq": "E02",
+   "f": 4780,
+   "f_passthrough": 4803
+  },
+  "v_0171": {
+   "seq": "E12",
+   "f": 4544,
+   "f_passthrough": 4566
+  },
+  "v_0172": {
+   "seq": "E04",
+   "f": 520,
+   "f_passthrough": 521
+  },
+  "v_0173": {
+   "seq": "E01",
+   "f": 1763,
+   "f_passthrough": 1771
+  },
+  "v_0174": {
+   "seq": "E05",
+   "f": 1548,
+   "f_passthrough": 1554
+  },
+  "v_0175": {
+   "seq": "E08",
+   "f": 2111,
+   "f_passthrough": 2120
+  },
+  "v_0176": {
+   "seq": "E14",
+   "f": 4258,
+   "f_passthrough": 4279
+  },
+  "v_0177": {
+   "seq": "E15",
+   "f": 23,
+   "f_passthrough": 23
+  },
+  "v_0178": {
+   "seq": "E02",
+   "f": 502,
+   "f_passthrough": 503
+  },
+  "v_0179": {
+   "seq": "E02",
+   "f": 1643,
+   "f_passthrough": 1650
+  },
+  "v_0180": {
+   "seq": "E13",
+   "f": 992,
+   "f_passthrough": 996
+  },
+  "v_0181": {
+   "seq": "E12",
+   "f": 3170,
+   "f_passthrough": 3185
+  },
+  "v_0182": {
+   "seq": "E05",
+   "f": 1358,
+   "f_passthrough": 1363
+  },
+  "v_0183": {
+   "seq": "E05",
+   "f": 4753,
+   "f_passthrough": 4776
+  },
+  "v_0184": {
+   "seq": "E03",
+   "f": 311,
+   "f_passthrough": 311
+  },
+  "v_0185": {
+   "seq": "E08",
+   "f": 1468,
+   "f_passthrough": 1474
+  },
+  "v_0186": {
+   "seq": "E14",
+   "f": 233,
+   "f_passthrough": 233
+  },
+  "v_0187": {
+   "seq": "E04",
+   "f": 449,
+   "f_passthrough": 450
+  },
+  "v_0188": {
+   "seq": "E13",
+   "f": 3270,
+   "f_passthrough": 3285
+  },
+  "v_0189": {
+   "seq": "E10",
+   "f": 454,
+   "f_passthrough": 455
+  },
+  "v_0190": {
+   "seq": "E15",
+   "f": 2333,
+   "f_passthrough": 2344
+  },
+  "v_0191": {
+   "seq": "E11",
+   "f": 4192,
+   "f_passthrough": 4213
+  },
+  "v_0192": {
+   "seq": "E13",
+   "f": 1962,
+   "f_passthrough": 1971
+  },
+  "v_0193": {
+   "seq": "E01",
+   "f": 3136,
+   "f_passthrough": 3151
+  },
+  "v_0194": {
+   "seq": "E12",
+   "f": 1421,
+   "f_passthrough": 1427
+  },
+  "v_0195": {
+   "seq": "E11",
+   "f": 459,
+   "f_passthrough": 460
+  },
+  "v_0196": {
+   "seq": "E01",
+   "f": 652,
+   "f_passthrough": 654
+  },
+  "v_0197": {
+   "seq": "E12",
+   "f": 1428,
+   "f_passthrough": 1434
+  },
+  "v_0198": {
+   "seq": "E06",
+   "f": 267,
+   "f_passthrough": 267
+  },
+  "v_0199": {
+   "seq": "E12",
+   "f": 24,
+   "f_passthrough": 24
+  },
+  "v_0200": {
+   "seq": "E02",
+   "f": 2030,
+   "f_passthrough": 2039
+  },
+  "v_0201": {
+   "seq": "E07",
+   "f": 3591,
+   "f_passthrough": 3608
+  },
+  "v_0202": {
+   "seq": "E10",
+   "f": 2105,
+   "f_passthrough": 2114
+  },
+  "v_0203": {
+   "seq": "E05",
+   "f": 3026,
+   "f_passthrough": 3040
+  },
+  "v_0204": {
+   "seq": "E06",
+   "f": 3211,
+   "f_passthrough": 3226
+  },
+  "v_0205": {
+   "seq": "E14",
+   "f": 222,
+   "f_passthrough": 222
+  },
+  "v_0206": {
+   "seq": "E07",
+   "f": 2470,
+   "f_passthrough": 2481
+  },
+  "v_0207": {
+   "seq": "E09",
+   "f": 4056,
+   "f_passthrough": 4076
+  },
+  "v_0208": {
+   "seq": "E02",
+   "f": 4346,
+   "f_passthrough": 4367
+  },
+  "v_0209": {
+   "seq": "E04",
+   "f": 2691,
+   "f_passthrough": 2703
+  },
+  "v_0210": {
+   "seq": "E15",
+   "f": 3942,
+   "f_passthrough": 3961
+  },
+  "v_0211": {
+   "seq": "E09",
+   "f": 1582,
+   "f_passthrough": 1589
+  },
+  "v_0212": {
+   "seq": "E01",
+   "f": 2612,
+   "f_passthrough": 2624
+  },
+  "v_0213": {
+   "seq": "E06",
+   "f": 4026,
+   "f_passthrough": 4045
+  },
+  "v_0214": {
+   "seq": "E08",
+   "f": 4302,
+   "f_passthrough": 4323
+  },
+  "v_0215": {
+   "seq": "E15",
+   "f": 1177,
+   "f_passthrough": 1182
+  },
+  "v_0216": {
+   "seq": "E04",
+   "f": 4702,
+   "f_passthrough": 4725
+  },
+  "v_0217": {
+   "seq": "E03",
+   "f": 2788,
+   "f_passthrough": 2801
+  },
+  "v_0218": {
+   "seq": "E05",
+   "f": 2931,
+   "f_passthrough": 2945
+  },
+  "v_0219": {
+   "seq": "E04",
+   "f": 2072,
+   "f_passthrough": 2081
+  },
+  "v_0220": {
+   "seq": "E06",
+   "f": 3689,
+   "f_passthrough": 3707
+  },
+  "v_0221": {
+   "seq": "E03",
+   "f": 984,
+   "f_passthrough": 988
+  },
+  "v_0222": {
+   "seq": "E04",
+   "f": 2062,
+   "f_passthrough": 2071
+  },
+  "v_0223": {
+   "seq": "E05",
+   "f": 887,
+   "f_passthrough": 890
+  },
+  "v_0224": {
+   "seq": "E15",
+   "f": 2231,
+   "f_passthrough": 2241
+  },
+  "v_0225": {
+   "seq": "E09",
+   "f": 2330,
+   "f_passthrough": 2341
+  },
+  "v_0226": {
+   "seq": "E08",
+   "f": 2212,
+   "f_passthrough": 2222
+  },
+  "v_0227": {
+   "seq": "E06",
+   "f": 1253,
+   "f_passthrough": 1258
+  },
+  "v_0228": {
+   "seq": "E11",
+   "f": 1046,
+   "f_passthrough": 1050
+  },
+  "v_0229": {
+   "seq": "E01",
+   "f": 3444,
+   "f_passthrough": 3460
+  },
+  "v_0230": {
+   "seq": "E12",
+   "f": 76,
+   "f_passthrough": 76
+  },
+  "v_0231": {
+   "seq": "E15",
+   "f": 2357,
+   "f_passthrough": 2368
+  },
+  "v_0232": {
+   "seq": "E06",
+   "f": 2311,
+   "f_passthrough": 2321
+  },
+  "v_0233": {
+   "seq": "E10",
+   "f": 3147,
+   "f_passthrough": 3161
+  },
+  "v_0234": {
+   "seq": "E01",
+   "f": 2224,
+   "f_passthrough": 2234
+  },
+  "v_0235": {
+   "seq": "E15",
+   "f": 2367,
+   "f_passthrough": 2378
+  },
+  "v_0236": {
+   "seq": "E14",
+   "f": 3681,
+   "f_passthrough": 3699
+  },
+  "v_0237": {
+   "seq": "E11",
+   "f": 3497,
+   "f_passthrough": 3514
+  },
+  "v_0238": {
+   "seq": "E07",
+   "f": 1283,
+   "f_passthrough": 1288
+  },
+  "v_0239": {
+   "seq": "E02",
+   "f": 610,
+   "f_passthrough": 612
+  },
+  "v_0240": {
+   "seq": "E04",
+   "f": 1297,
+   "f_passthrough": 1302
+  },
+  "v_0241": {
+   "seq": "E01",
+   "f": 3282,
+   "f_passthrough": 3297
+  },
+  "v_0242": {
+   "seq": "E09",
+   "f": 4628,
+   "f_passthrough": 4651
+  },
+  "v_0243": {
+   "seq": "E04",
+   "f": 1700,
+   "f_passthrough": 1707
+  },
+  "v_0244": {
+   "seq": "E13",
+   "f": 355,
+   "f_passthrough": 355
+  },
+  "v_0245": {
+   "seq": "E05",
+   "f": 1744,
+   "f_passthrough": 1751
+  },
+  "v_0246": {
+   "seq": "E09",
+   "f": 3479,
+   "f_passthrough": 3496
+  },
+  "v_0247": {
+   "seq": "E02",
+   "f": 4659,
+   "f_passthrough": 4682
+  },
+  "v_0248": {
+   "seq": "E01",
+   "f": 4445,
+   "f_passthrough": 4467
+  },
+  "v_0249": {
+   "seq": "E15",
+   "f": 4712,
+   "f_passthrough": 4735
+  },
+  "v_0250": {
+   "seq": "E09",
+   "f": 4390,
+   "f_passthrough": 4412
+  },
+  "v_0251": {
+   "seq": "E07",
+   "f": 1031,
+   "f_passthrough": 1035
+  },
+  "v_0252": {
+   "seq": "E14",
+   "f": 3125,
+   "f_passthrough": 3140
+  },
+  "v_0253": {
+   "seq": "E02",
+   "f": 2544,
+   "f_passthrough": 2556
+  },
+  "v_0254": {
+   "seq": "E13",
+   "f": 3972,
+   "f_passthrough": 3991
+  },
+  "v_0255": {
+   "seq": "E07",
+   "f": 1389,
+   "f_passthrough": 1395
+  },
+  "v_0256": {
+   "seq": "E12",
+   "f": 873,
+   "f_passthrough": 876
+  },
+  "v_0257": {
+   "seq": "E03",
+   "f": 81,
+   "f_passthrough": 81
+  },
+  "v_0258": {
+   "seq": "E09",
+   "f": 164,
+   "f_passthrough": 164
+  },
+  "v_0259": {
+   "seq": "E05",
+   "f": 3946,
+   "f_passthrough": 3965
+  },
+  "v_0260": {
+   "seq": "E07",
+   "f": 681,
+   "f_passthrough": 683
+  },
+  "v_0261": {
+   "seq": "E06",
+   "f": 3884,
+   "f_passthrough": 3903
+  },
+  "v_0262": {
+   "seq": "E07",
+   "f": 271,
+   "f_passthrough": 271
+  },
+  "v_0263": {
+   "seq": "E11",
+   "f": 3918,
+   "f_passthrough": 3937
+  },
+  "v_0264": {
+   "seq": "E03",
+   "f": 1014,
+   "f_passthrough": 1018
+  },
+  "v_0265": {
+   "seq": "E10",
+   "f": 1464,
+   "f_passthrough": 1470
+  },
+  "v_0266": {
+   "seq": "E12",
+   "f": 1726,
+   "f_passthrough": 1733
+  },
+  "v_0267": {
+   "seq": "E04",
+   "f": 3176,
+   "f_passthrough": 3191
+  },
+  "v_0268": {
+   "seq": "E10",
+   "f": 4634,
+   "f_passthrough": 4656
+  },
+  "v_0269": {
+   "seq": "E12",
+   "f": 3985,
+   "f_passthrough": 4004
+  },
+  "v_0270": {
+   "seq": "E07",
+   "f": 2054,
+   "f_passthrough": 2063
+  },
+  "v_0271": {
+   "seq": "E05",
+   "f": 4644,
+   "f_passthrough": 4667
+  },
+  "v_0272": {
+   "seq": "E02",
+   "f": 3101,
+   "f_passthrough": 3116
+  },
+  "v_0273": {
+   "seq": "E14",
+   "f": 1150,
+   "f_passthrough": 1154
+  },
+  "v_0274": {
+   "seq": "E02",
+   "f": 3575,
+   "f_passthrough": 3592
+  },
+  "v_0275": {
+   "seq": "E08",
+   "f": 1436,
+   "f_passthrough": 1442
+  },
+  "v_0276": {
+   "seq": "E15",
+   "f": 2851,
+   "f_passthrough": 2864
+  },
+  "v_0277": {
+   "seq": "E12",
+   "f": 2044,
+   "f_passthrough": 2053
+  },
+  "v_0278": {
+   "seq": "E04",
+   "f": 3873,
+   "f_passthrough": 3892
+  },
+  "v_0279": {
+   "seq": "E13",
+   "f": 2189,
+   "f_passthrough": 2199
+  },
+  "v_0280": {
+   "seq": "E11",
+   "f": 2433,
+   "f_passthrough": 2444
+  },
+  "v_0281": {
+   "seq": "E14",
+   "f": 1343,
+   "f_passthrough": 1348
+  },
+  "v_0282": {
+   "seq": "E03",
+   "f": 3434,
+   "f_passthrough": 3450
+  },
+  "v_0283": {
+   "seq": "E07",
+   "f": 1969,
+   "f_passthrough": 1978
+  },
+  "v_0284": {
+   "seq": "E02",
+   "f": 976,
+   "f_passthrough": 979
+  },
+  "v_0285": {
+   "seq": "E08",
+   "f": 1364,
+   "f_passthrough": 1370
+  },
+  "v_0286": {
+   "seq": "E14",
+   "f": 3038,
+   "f_passthrough": 3052
+  },
+  "v_0287": {
+   "seq": "E03",
+   "f": 1483,
+   "f_passthrough": 1489
+  },
+  "v_0288": {
+   "seq": "E07",
+   "f": 2342,
+   "f_passthrough": 2353
+  },
+  "v_0289": {
+   "seq": "E15",
+   "f": 566,
+   "f_passthrough": 567
+  },
+  "v_0290": {
+   "seq": "E02",
+   "f": 3655,
+   "f_passthrough": 3672
+  },
+  "v_0291": {
+   "seq": "E06",
+   "f": 4437,
+   "f_passthrough": 4458
+  },
+  "v_0292": {
+   "seq": "E04",
+   "f": 1468,
+   "f_passthrough": 1474
+  },
+  "v_0293": {
+   "seq": "E14",
+   "f": 1734,
+   "f_passthrough": 1741
+  },
+  "v_0294": {
+   "seq": "E09",
+   "f": 2882,
+   "f_passthrough": 2896
+  },
+  "v_0295": {
+   "seq": "E14",
+   "f": 1077,
+   "f_passthrough": 1081
+  },
+  "v_0296": {
+   "seq": "E14",
+   "f": 476,
+   "f_passthrough": 477
+  },
+  "v_0297": {
+   "seq": "E07",
+   "f": 3707,
+   "f_passthrough": 3725
+  },
+  "v_0298": {
+   "seq": "E13",
+   "f": 2354,
+   "f_passthrough": 2365
+  },
+  "v_0299": {
+   "seq": "E04",
+   "f": 114,
+   "f_passthrough": 114
+  },
+  "v_0300": {
+   "seq": "E10",
+   "f": 595,
+   "f_passthrough": 596
+  },
+  "w_0001": {
+   "seq": "E16",
+   "f": 4858,
+   "f_passthrough": 4882
+  },
+  "w_0002": {
+   "seq": "E16",
+   "f": 935,
+   "f_passthrough": 938
+  },
+  "w_0003": {
+   "seq": "E16",
+   "f": 849,
+   "f_passthrough": 852
+  },
+  "w_0004": {
+   "seq": "E16",
+   "f": 1077,
+   "f_passthrough": 1081
+  },
+  "w_0005": {
+   "seq": "E16",
+   "f": 15,
+   "f_passthrough": 15
+  },
+  "w_0006": {
+   "seq": "E16",
+   "f": 4051,
+   "f_passthrough": 4071
+  },
+  "w_0007": {
+   "seq": "E16",
+   "f": 1402,
+   "f_passthrough": 1408
+  },
+  "w_0008": {
+   "seq": "E16",
+   "f": 4104,
+   "f_passthrough": 4124
+  },
+  "w_0009": {
+   "seq": "E16",
+   "f": 785,
+   "f_passthrough": 788
+  },
+  "w_0010": {
+   "seq": "E16",
+   "f": 4173,
+   "f_passthrough": 4193
+  },
+  "w_0011": {
+   "seq": "E16",
+   "f": 183,
+   "f_passthrough": 183
+  },
+  "w_0012": {
+   "seq": "E16",
+   "f": 4585,
+   "f_passthrough": 4607
+  },
+  "w_0013": {
+   "seq": "E16",
+   "f": 189,
+   "f_passthrough": 189
+  },
+  "w_0014": {
+   "seq": "E16",
+   "f": 4501,
+   "f_passthrough": 4523
+  },
+  "w_0015": {
+   "seq": "E16",
+   "f": 4332,
+   "f_passthrough": 4353
+  },
+  "w_0016": {
+   "seq": "E16",
+   "f": 1640,
+   "f_passthrough": 1647
+  },
+  "w_0017": {
+   "seq": "E16",
+   "f": 1347,
+   "f_passthrough": 1352
+  },
+  "w_0018": {
+   "seq": "E16",
+   "f": 4180,
+   "f_passthrough": 4200
+  },
+  "w_0019": {
+   "seq": "E16",
+   "f": 762,
+   "f_passthrough": 764
+  },
+  "w_0020": {
+   "seq": "E16",
+   "f": 3921,
+   "f_passthrough": 3940
+  }
+ },
+ "numbering": "frame f in the default ffmpeg decoding (as SAM 2 and the benchmark); f_passthrough = numbering used when the frames were drawn"
+}

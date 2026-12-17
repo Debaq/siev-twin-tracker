@@ -1,0 +1,21 @@
+[workspace]
+resolver = "2"
+members = ["crates/siev-tracking"]
+
+[workspace.package]
+version = "0.1.0-paper1"
+edition = "2021"
+license-file = "LICENSE.md"
+authors = ["Nicolás Baier-Quezada and co-authors (see CITATION.cff)"]
+
+# zune-jpeg 0.4.21 with colour conversion skipped (identical Luma output, faster): see crates/zune-jpeg/SIEV.md
+[patch.crates-io]
+zune-jpeg = { path = "crates/zune-jpeg" }
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = 3
+
+[profile.dev.package."*"]
+opt-level = 2

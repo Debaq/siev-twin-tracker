@@ -1,0 +1,88 @@
+{
+ "camara": {
+  "nombre": "USB Camera: USB GS CAM",
+  "ancho": 960,
+  "alto": 540,
+  "fps": 120,
+  "brillo": 4,
+  "contraste": 34.0,
+  "mostrar_mascaras": false,
+  "mostrar_zonas": false,
+  "mostrar_pupila": true,
+  "sensor": {}
+ },
+ "ojos": {
+  "auto_od": true,
+  "auto_oi": true,
+  "umbral_od": 61,
+  "umbral_oi": 16,
+  "roi_od": {
+   "top": 0.19,
+   "bottom": 0.67,
+   "nasal": 0.91,
+   "temporal": 0.16
+  },
+  "roi_oi": {
+   "top": 0.17,
+   "bottom": 0.68,
+   "nasal": 0.14,
+   "temporal": 0.86
+  },
+  "franja_nasal": 0.25,
+  "alto_ojo": 0.25
+ },
+ "detector": {
+  "suavizado": 2.5,
+  "min_circularidad": 0.55,
+  "min_area": 30,
+  "max_area_ratio": 0.6,
+  "parpadeo": true,
+  "parpadeo_blanco": 0.6,
+  "tolerancia_perdida": 5,
+  "margen_velocidad": 2.0,
+  "aspecto_min": 0.4,
+  "aspecto_max": 2.5,
+  "quitar_reflejos": true,
+  "metodo_auto": "Region",
+  "zona_fija": false
+ },
+ "analisis": {
+  "amplitud_min": 0.5,
+  "ventana_s": 10.0,
+  "espejar_h": false
+ },
+ "ia": {
+  "modelo": "model/siev_ojo_r06a.bin",
+  "usar": true,
+  "margen": 0.15,
+  "juez": true
+ },
+ "estacion": {
+  "monitor": 0,
+  "monitor_nombre": "eDP-1",
+  "cm_por_px": 0.016145833333333335,
+  "distancia_cm": 110.0,
+  "amplitud_h": 10.0,
+  "amplitud_v": 8.0,
+  "amplitud_mirada": 30.0
+ },
+ "equipo": {
+  "cpu": "AMD Ryzen 7 PRO 4750U with Radeon Graphics",
+  "ms_sin_ia": 0.3579517133333333,
+  "ms_con_ia": 0.7564896966666667,
+  "px_ref": 230400,
+  "fecha": 1796298276
+ },
+ "video": {
+  "activo": true,
+  "calidad": 120,
+  "fps": 60.0,
+  "margen": 0.15,
+  "crudo": true
+ },
+ "depuracion": true,
+ "sonido": {
+  "pitidos": true,
+  "voz": false
+ }
+}

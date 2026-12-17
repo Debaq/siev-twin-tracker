@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><style>
+@page { size: A4; margin: 16mm 15mm; @bottom-right { content: counter(page) " / " counter(pages); font: 9pt sans-serif; color: #777; } }
+body { font: 10.5pt/1.45 "DejaVu Sans", "Noto Sans", sans-serif; color: #1c1c1c; }
+h1 { font-size: 20pt; margin: 0 0 2mm; } h2 { font-size: 13.5pt; margin: 6mm 0 2mm; border-bottom: 2px solid #1f6f43; padding-bottom: 1mm; break-after: avoid; }
+p { margin: 0 0 2.5mm; } ol, ul { margin: 0 0 2.5mm; padding-left: 6mm; } li { margin-bottom: 1.2mm; }
+.sub { color: #555; margin-bottom: 4mm; }
+.caja { border: 1px solid #bbb; border-left: 5px solid #1f6f43; padding: 3mm 4mm; margin: 3mm 0; background: #f4f8f5; break-inside: avoid; }
+.ojo { border-left-color: #c0392b; background: #fbf3f2; }
+.fila { display: flex; gap: 3mm; margin: 2mm 0 3mm; break-inside: avoid; } .fila img { width: 100%; display: block; } .fila div { flex: 1; }
+.grande img { width: 100%; }
+kbd { border: 1px solid #888; border-bottom-width: 2px; border-radius: 3px; padding: 0 1.5mm; font: 9.5pt monospace; background: #fff; }
+table { border-collapse: collapse; width: 100%; margin: 2mm 0 3mm; } td, th { border: 1px solid #bbb; padding: 1.5mm 2.5mm; text-align: left; vertical-align: top; } th { background: #e9efe9; }
+.pag { break-before: page; } b.v { color: #1f6f43; } b.r { color: #c0392b; }
+</style></head><body>
+
+<h1>SIEV — marcar pupilas a mano</h1>
+<p class="sub">Instrucciones para quien etiqueta. Tiempo estimado: 1,5 a 2,5 horas para las {{N}} imágenes; se puede hacer por partes.</p>
+
+<div class="caja"><b>Qué te pedimos.</b> En cada imagen se ven los dos ojos de una persona, grabados con luz infrarroja. Tienes que dibujar el contorno de la <b>pupila</b> (el círculo negro del centro del ojo) en cada ojo. Con tus marcas vamos a comprobar si un programa automático ubica bien la pupila.</div>
+
+<div class="caja ojo"><b>Tres reglas que importan más que todo lo demás.</b>
+<ol><li><b>Trabaja a solas.</b> No comentes ni compares tus marcas con otra persona que esté etiquetando: necesitamos dos opiniones independientes.</li>
+<li><b>No uses ninguna ayuda automática</b> de Annotix (SAM, inferencia, pre-etiquetas). Solo el polígono a mano.</li>
+<li><b>No compartas las imágenes.</b> Son ojos de voluntarios; no se publican ni se reenvían.</li></ol></div>
+
+<h2>1. Qué hay en el paquete</h2>
+<table><tr><th>Archivo</th><th>Para qué</th></tr>
+<tr><td><b>siev_pupilas.tix</b></td><td>El proyecto listo para abrir en Annotix: {{N}} imágenes y la clase «pupila». Es un archivo de Annotix: <b>no lo abras con otro programa ni lo descomprimas.</b></td></tr>
+<tr><td><b>INSTRUCCIONES.pdf</b></td><td>Este documento.</td></tr></table>
+<p>Necesitas <b>Annotix</b> instalado (versión 2.11 o posterior).</p>
+
+<h2>2. Abrir el proyecto en Annotix</h2>
+<ol><li>Abre Annotix. En la pantalla <b>Proyectos</b>, pulsa <b>Importar</b>.</li>
+<li>Arrastra <b>siev_pupilas.tix</b> a la ventana «Importar Dataset» (o haz clic y selecciónalo).</li>
+<li>Annotix lo analiza. Revisa que diga: Formato detectado <b>TIX</b>, Tipo de proyecto <b>Polígono</b>, <b>1</b> clase.</li>
+<li>En «Nombre del Proyecto» agrega tus iniciales, por ejemplo <b>SIEV pupilas VM</b>. Pulsa <b>Importar Proyecto</b> y luego <b>Abrir Proyecto</b>.</li></ol>
+
+<h2>3. Cómo se ve una imagen</h2>
+<div class="grande"><img src="{{EJ}}/0_cuadro_completo.png"></div>
+<p>Cada imagen trae <b>dos ojos</b>. Lo normal es dibujar <b>dos polígonos</b>, uno por pupila (aquí en verde). Si un ojo está cerrado o su pupila no se ve, ese ojo queda sin marcar.</p>
+
+<h2>4. Dibujar la pupila</h2>
+<ol><li>Haz clic en una imagen para abrirla. Acerca la vista con la rueda del ratón hasta que la pupila se vea grande.</li>
+<li>Elige la herramienta <b>Polígono</b> (tecla <kbd>P</kbd>).</li>
+<li>Haz clic sobre el <b>borde</b> de la pupila, dando la vuelta completa: entre <b>8 y 10 puntos</b>, repartidos parejo.</li>
+<li>Pulsa <kbd>Enter</kbd> para cerrar el polígono.</li>
+<li>Repite con el otro ojo. Después pasa a la imagen siguiente.</li></ol>
+<p>Si un punto quedó mal: herramienta <b>Seleccionar</b> (tecla <kbd>V</kbd>), arrastra el punto; o borra el polígono y hazlo de nuevo.</p>
+
+<div class="pag"></div>
+<h2>5. Así está <b class="v">bien</b></h2>
+<div class="fila"><div><img src="{{EJ}}/1_bien.png"></div><div><img src="{{EJ}}/2_bien_parpado.png"></div><div><img src="{{EJ}}/3_bien_cerrado.png"></div></div>
+<ul><li><b>Pupila completa:</b> los puntos van justo donde el negro cambia a gris.</li>
+<li><b>Párpado o pestañas encima:</b> marca <b>solo la parte de la pupila que se ve</b>. El polígono queda «cortado» arriba, y está bien.</li>
+<li><b>Ojo cerrado:</b> no marques nada en ese ojo.</li>
+<li><b>Puntos blancos brillantes</b> (reflejos de las luces): si están dentro de la pupila o sobre su borde, <b>ignóralos</b> y sigue el borde como si no estuvieran.</li></ul>
+
+<h2>6. Así está <b class="r">mal</b></h2>
+<div class="fila"><div><img src="{{EJ}}/4_mal_iris.png"></div><div><img src="{{EJ}}/6_mal_suelto.png"></div></div>
+<div class="fila"><div><img src="{{EJ}}/5_mal_pocos.png"></div><div><img src="{{EJ}}/7_mal_parpado.png"></div></div>
+
+<h2>7. Casos dudosos</h2>
+<table><tr><th>Lo que ves</th><th>Qué hacer</th></tr>
+<tr><td>Se ve menos de la mitad de la pupila</td><td>Marca lo que se ve, aunque sea un trozo.</td></tr>
+<tr><td>Solo una rendija oscura entre las pestañas y no sabes si es pupila</td><td>No marques.</td></tr>
+<tr><td>La pupila está cortada por el borde de la imagen</td><td>Marca la parte que entra en la imagen.</td></tr>
+<tr><td>Imagen movida o borrosa</td><td>Marca donde creas que está el borde; no la saltes.</td></tr>
+<tr><td>El borde no se distingue del iris (ojo muy oscuro)</td><td>Acerca más la vista; el borde suele aparecer. Si no, marca tu mejor estimación.</td></tr></table>
+<p>No hay respuestas «correctas» que adivinar: marca lo que tú ves. Si dudas, no preguntes a la otra persona que etiqueta; anota el nombre de la imagen (por ejemplo <b>v_0123</b>) y coméntalo al entregar.</p>
+
+<h2>8. Entregar</h2>
+<ol><li>Revisa que pasaste por todas las imágenes (las que tienen los dos ojos cerrados quedan sin marcas, y está bien).</li>
+<li>En el proyecto, pulsa <b>Exportar</b>. En el grupo <b>«Exportar backup o compartir»</b> elige el formato <b>TIX</b> y descarga. Se guarda un archivo terminado en <b>.tix</b>.</li>
+<li>Cambia el nombre del archivo a <b>pupilas_TUS-INICIALES.tix</b> y envíaselo a Nicolás por el medio que acordaron.</li>
+<li>No borres el proyecto de Annotix hasta que te confirmen que llegó bien.</li></ol>
+
+</body></html>

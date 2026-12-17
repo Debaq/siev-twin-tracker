@@ -1,0 +1,46 @@
+regla de ojo abierto: vieja; verdad: etiquetas_sam2_modal.jsonl
+       E01 Sin red  | cob  82.8 % de   9732 | cerrado    0/21   | err 3.94 /  17.6 px (1.68 / 8.0 gr) | <=5px  50.6 % | saltos  374 | ruido 5.8/4.2 gr/s | >20gr/s 33.99 % | err vel 13.6 /  124.5 | 0.90 ms/cuadro (2 ojos, con lectura)
+       E01 SIEV     | cob  98.0 % de   9732 | cerrado    0/21   | err 3.40 /  15.3 px (1.49 / 6.3 gr) | <=5px  61.6 % | saltos  255 | ruido 4.6/3.3 gr/s | >20gr/s 15.48 % | err vel 9.9 /  121.2 | 2.45 ms/cuadro (2 ojos, con lectura)
+       E01 PuRe     | cob  98.3 % de   9732 | cerrado    1/21   | err 1.58 /  13.9 px (0.69 / 6.1 gr) | <=5px  83.4 % | saltos  883 | ruido 5.2/4.5 gr/s | >20gr/s 28.54 % | err vel 9.6 /  178.7 | 2.52 ms/ojo
+       E01 PuReST   | cob  98.7 % de   9732 | cerrado    4/21   | err 0.95 /   3.3 px (0.42 / 1.3 gr) | <=5px  96.7 % | saltos  133 | ruido 2.7/2.2 gr/s | >20gr/s  0.44 % | err vel 4.8 /   34.4 | 0.66 ms/ojo
+
+       E02 Sin red  | cob  77.7 % de   9281 | cerrado    8/166  | err 1.28 /  34.0 px (0.56 / 14.9 gr) | <=5px  68.6 % | saltos  294 | ruido 2.5/2.1 gr/s | >20gr/s  1.60 % | err vel 3.7 /   63.6 | 0.88 ms/cuadro (2 ojos, con lectura)
+       E02 SIEV     | cob  97.1 % de   9281 | cerrado    7/166  | err 1.49 /  13.0 px (0.63 / 5.4 gr) | <=5px  86.4 % | saltos  299 | ruido 1.8/1.7 gr/s | >20gr/s  3.79 % | err vel 3.4 /   56.1 | 2.07 ms/cuadro (2 ojos, con lectura)
+       E02 PuRe     | cob  96.2 % de   9281 | cerrado    2/166  | err 0.65 /   7.4 px (0.29 / 3.1 gr) | <=5px  90.0 % | saltos  397 | ruido 2.7/2.3 gr/s | >20gr/s  1.26 % | err vel 4.2 /   55.4 | 2.72 ms/ojo
+       E02 PuReST   | cob  98.7 % de   9281 | cerrado    9/166  | err 0.58 /   4.6 px (0.25 / 1.9 gr) | <=5px  94.0 % | saltos  282 | ruido 1.9/1.8 gr/s | >20gr/s  0.17 % | err vel 2.9 /   25.1 | 0.68 ms/ojo
+
+       E03 Sin red  | cob  65.7 % de   9333 | cerrado   73/509  | err 1.56 / 152.8 px (0.71 / 61.6 gr) | <=5px  43.5 % | saltos  291 | ruido 3.2/2.7 gr/s | >20gr/s 11.49 % | err vel 5.2 /  114.1 | 0.80 ms/cuadro (2 ojos, con lectura)
+       E03 SIEV     | cob  96.6 % de   9333 | cerrado   12/509  | err 1.46 /   3.9 px (0.65 / 1.6 gr) | <=5px  95.1 % | saltos   93 | ruido 5.2/2.5 gr/s | >20gr/s  2.18 % | err vel 4.8 /   24.9 | 2.17 ms/cuadro (2 ojos, con lectura)
+       E03 PuRe     | cob  99.2 % de   9333 | cerrado   72/509  | err 0.89 /   1.7 px (0.39 / 0.8 gr) | <=5px  97.8 % | saltos  133 | ruido 2.9/2.6 gr/s | >20gr/s  2.06 % | err vel 4.4 /   25.8 | 2.50 ms/ojo
+       E03 PuReST   | cob  99.9 % de   9333 | cerrado  186/509  | err 0.58 /   1.2 px (0.25 / 0.5 gr) | <=5px  99.8 % | saltos  125 | ruido 2.3/2.1 gr/s | >20gr/s  0.00 % | err vel 2.8 /   18.6 | 0.63 ms/ojo
+
+       E04 Sin red  | cob  89.1 % de   9330 | cerrado   44/485  | err 2.03 /  10.5 px (0.85 / 4.4 gr) | <=5px  78.1 % | saltos  174 | ruido 3.1/1.7 gr/s | >20gr/s  3.42 % | err vel 4.9 /   62.9 | 1.29 ms/cuadro (2 ojos, con lectura)
+       E04 SIEV     | cob  98.9 % de   9330 | cerrado    6/485  | err 1.88 /   6.9 px (0.78 / 2.9 gr) | <=5px  92.2 % | saltos  177 | ruido 2.8/1.7 gr/s | >20gr/s  2.61 % | err vel 4.1 /   42.0 | 3.05 ms/cuadro (2 ojos, con lectura)
+       E04 PuRe     | cob  98.7 % de   9330 | cerrado   10/485  | err 0.84 /  13.0 px (0.36 / 5.3 gr) | <=5px  89.8 % | saltos  628 | ruido 3.5/2.7 gr/s | >20gr/s  4.25 % | err vel 5.4 /  157.9 | 2.82 ms/ojo
+       E04 PuReST   | cob  99.6 % de   9330 | cerrado   92/485  | err 0.59 /   2.9 px (0.25 / 1.2 gr) | <=5px  95.8 % | saltos  166 | ruido 2.7/1.9 gr/s | >20gr/s  0.30 % | err vel 3.4 /   22.9 | 0.66 ms/ojo
+
+       E05 Sin red  | cob  92.6 % de   9186 | cerrado    1/38   | err 1.93 /  10.3 px (0.81 / 4.4 gr) | <=5px  77.1 % | saltos  147 | ruido 2.7/1.9 gr/s | >20gr/s  4.78 % | err vel 4.2 /   50.3 | 0.84 ms/cuadro (2 ojos, con lectura)
+       E05 SIEV     | cob  97.9 % de   9186 | cerrado    0/38   | err 1.78 /   4.7 px (0.75 / 2.0 gr) | <=5px  93.4 % | saltos  174 | ruido 2.5/1.8 gr/s | >20gr/s  0.39 % | err vel 3.2 /   29.4 | 2.43 ms/cuadro (2 ojos, con lectura)
+       E05 PuRe     | cob  96.9 % de   9186 | cerrado    0/38   | err 0.75 /   8.0 px (0.33 / 3.5 gr) | <=5px  89.6 % | saltos  547 | ruido 3.7/3.0 gr/s | >20gr/s 11.99 % | err vel 5.7 /  123.5 | 2.65 ms/ojo
+       E05 PuReST   | cob  98.5 % de   9186 | cerrado    2/38   | err 0.51 /   3.6 px (0.22 / 1.5 gr) | <=5px  95.0 % | saltos  302 | ruido 2.5/1.9 gr/s | >20gr/s  0.16 % | err vel 2.8 /   38.4 | 0.66 ms/ojo
+
+       E06 Sin red  | cob  75.4 % de   9674 | cerrado    6/139  | err 3.52 /  13.2 px (1.51 / 5.7 gr) | <=5px  49.6 % | saltos  305 | ruido 4.3/3.7 gr/s | >20gr/s 14.83 % | err vel 8.6 /   80.8 | 1.13 ms/cuadro (2 ojos, con lectura)
+       E06 SIEV     | cob  99.0 % de   9674 | cerrado    3/139  | err 3.79 /  10.1 px (1.63 / 4.1 gr) | <=5px  65.4 % | saltos  131 | ruido 4.7/4.1 gr/s | >20gr/s 10.82 % | err vel 8.0 /   49.5 | 2.58 ms/cuadro (2 ojos, con lectura)
+       E06 PuRe     | cob  87.2 % de   9674 | cerrado    5/139  | err 0.97 /  17.2 px (0.43 / 7.5 gr) | <=5px  72.5 % | saltos 1006 | ruido 4.5/5.3 gr/s | >20gr/s 16.92 % | err vel 9.8 /  239.3 | 2.39 ms/ojo
+       E06 PuReST   | cob  97.8 % de   9674 | cerrado   10/139  | err 0.79 /  11.1 px (0.36 / 4.8 gr) | <=5px  87.0 % | saltos  340 | ruido 2.8/2.8 gr/s | >20gr/s  4.97 % | err vel 5.0 /   73.0 | 0.68 ms/ojo
+
+       E07 Sin red  | cob  97.6 % de   9461 | cerrado    6/175  | err 1.50 /   2.6 px (0.65 / 1.1 gr) | <=5px  96.0 % | saltos   67 | ruido 1.6/2.0 gr/s | >20gr/s  0.08 % | err vel 2.8 /   16.3 | 0.87 ms/cuadro (2 ojos, con lectura)
+       E07 SIEV     | cob  99.4 % de   9461 | cerrado    0/175  | err 1.48 /   2.5 px (0.65 / 1.0 gr) | <=5px  96.8 % | saltos  128 | ruido 1.6/2.0 gr/s | >20gr/s  0.04 % | err vel 2.8 /   15.8 | 2.24 ms/cuadro (2 ojos, con lectura)
+       E07 PuRe     | cob  99.4 % de   9461 | cerrado    0/175  | err 0.91 /   1.7 px (0.39 / 0.8 gr) | <=5px  97.9 % | saltos   95 | ruido 2.5/2.4 gr/s | >20gr/s  0.45 % | err vel 3.9 /   24.5 | 2.67 ms/ojo
+       E07 PuReST   | cob  99.8 % de   9461 | cerrado    2/175  | err 0.64 /   1.2 px (0.28 / 0.5 gr) | <=5px  99.0 % | saltos   70 | ruido 2.0/2.1 gr/s | >20gr/s  0.00 % | err vel 2.6 /    8.2 | 0.65 ms/ojo
+
+       E08 Sin red  | cob  77.6 % de   9102 | cerrado   62/494  | err 2.04 /  20.7 px (0.91 / 8.4 gr) | <=5px  64.4 % | saltos  295 | ruido 2.2/1.7 gr/s | >20gr/s  2.87 % | err vel 4.4 /   68.7 | 0.88 ms/cuadro (2 ojos, con lectura)
+       E08 SIEV     | cob  98.8 % de   9102 | cerrado    4/494  | err 2.01 /   7.4 px (0.89 / 3.1 gr) | <=5px  89.1 % | saltos  141 | ruido 2.1/1.6 gr/s | >20gr/s  2.14 % | err vel 4.6 /   48.1 | 2.45 ms/cuadro (2 ojos, con lectura)
+       E08 PuRe     | cob  97.1 % de   9102 | cerrado   19/494  | err 1.02 /  15.4 px (0.46 / 6.4 gr) | <=5px  84.1 % | saltos 1032 | ruido 2.9/2.6 gr/s | >20gr/s  6.63 % | err vel 5.6 /  227.7 | 2.55 ms/ojo
+       E08 PuReST   | cob  99.1 % de   9102 | cerrado   70/494  | err 0.89 /  12.3 px (0.40 / 5.2 gr) | <=5px  88.0 % | saltos  437 | ruido 2.5/2.3 gr/s | >20gr/s  2.40 % | err vel 4.5 /   90.0 | 0.62 ms/ojo
+
+     TOTAL Sin red  | cob  82.3 % de  75099 | cerrado  200/2027 | err 1.99 /  15.8 px (0.86 / 7.0 gr) | <=5px  65.9 % | saltos 1947 | ruido 2.8/2.3 gr/s | >20gr/s  8.14 % | err vel 4.7 /   78.4 | 0.95 ms/cuadro (2 ojos, con lectura)
+     TOTAL SIEV     | cob  98.2 % de  75099 | cerrado   32/2027 | err 1.94 /  11.7 px (0.83 / 4.8 gr) | <=5px  84.8 % | saltos 1398 | ruido 2.9/2.1 gr/s | >20gr/s  4.49 % | err vel 4.5 /   51.7 | 2.43 ms/cuadro (2 ojos, con lectura)
+     TOTAL PuRe     | cob  96.6 % de  75099 | cerrado  109/2027 | err 0.90 /  10.5 px (0.39 / 4.6 gr) | <=5px  88.1 % | saltos 4721 | ruido 3.3/2.9 gr/s | >20gr/s  8.45 % | err vel 5.4 /  140.1 | 2.60 ms/ojo
+     TOTAL PuReST   | cob  99.0 % de  75099 | cerrado  375/2027 | err 0.66 /   4.6 px (0.29 / 2.0 gr) | <=5px  94.4 % | saltos 1855 | ruido 2.4/2.1 gr/s | >20gr/s  1.09 % | err vel 3.4 /   36.3 | 0.66 ms/ojo
+cuadros-ojo dudosos (no cuentan): 1626

@@ -1,0 +1,39 @@
+[ROI] Ojo derecho configurado: top=0.19, bottom=0.67, nasal=0.91, temporal=0.16
+[ROI] Ojo izquierdo configurado: top=0.17, bottom=0.68, nasal=0.14, temporal=0.86
+[THRESHOLD] Der=0, Izq=0
+[DETECTOR] reflejos=true umbral_valle=false umbral_semilla=true
+[IA] Activado
+[SIEV] Iniciando captura: cámara=0, 960x540@0
+[SIEV] Intentando cargar modelo: 
+[SIEV] IA no cargada. Usando modo manual. Ruta: 
+[SIEV] Iniciando bucle de captura...
+[CAM] Primer frame capturado: 960x540
+[PERF] FPS Reales: 182.0 | Latencia CPU: 5.395ms | Carga Pipeline: 98.2% | etapas ms [0.0011585329, 0.055498652, 0.0002472857, 4.754214, 0.0012863296, 0.58200186]
+[PERF] FPS Reales: 180.7 | Latencia CPU: 5.508ms | Carga Pipeline: 99.5% | etapas ms [0.0012446464, 0.07081661, 0.00043937573, 4.8144674, 0.0014285967, 0.61904204]
+[PERF] FPS Reales: 191.2 | Latencia CPU: 5.206ms | Carga Pipeline: 99.5% | etapas ms [0.0010270417, 0.058643583, 0.00024269271, 4.591483, 0.0011436562, 0.55303997]
+[PERF] FPS Reales: 198.5 | Latencia CPU: 5.014ms | Carga Pipeline: 99.5% | etapas ms [0.0009915277, 0.052345734, 0.0002076181, 4.4029694, 0.00097421603, 0.5560752]
+[PERF] FPS Reales: 208.0 | Latencia CPU: 4.781ms | Carga Pipeline: 99.4% | etapas ms [0.0011323828, 0.074930064, 0.00042510527, 4.163258, 0.0013581053, 0.5395316]
+[PERF] FPS Reales: 216.8 | Latencia CPU: 4.591ms | Carga Pipeline: 99.5% | etapas ms [0.0009588156, 0.054182366, 0.000248212, 4.0218954, 0.0011179586, 0.5129526]
+[PERF] FPS Reales: 232.5 | Latencia CPU: 4.282ms | Carga Pipeline: 99.5% | etapas ms [0.00092447636, 0.053084686, 0.00021491846, 3.7352188, 0.0010020129, 0.4917601]
+[PERF] FPS Reales: 229.2 | Latencia CPU: 4.343ms | Carga Pipeline: 99.5% | etapas ms [0.0009334043, 0.054234467, 0.00021057391, 3.7879708, 0.0010140652, 0.4981945]
+[PERF] FPS Reales: 217.0 | Latencia CPU: 4.587ms | Carga Pipeline: 99.5% | etapas ms [0.0009506959, 0.05216699, 0.00021066361, 4.0409236, 0.0010227558, 0.49197158]
+[PERF] FPS Reales: 197.8 | Latencia CPU: 5.014ms | Carga Pipeline: 99.2% | etapas ms [0.0010476211, 0.060003247, 0.00028371718, 4.3113575, 0.0011814595, 0.64027005]
+[PERF] FPS Reales: 202.4 | Latencia CPU: 4.918ms | Carga Pipeline: 99.5% | etapas ms [0.0011512069, 0.066266954, 0.00039878816, 4.3016534, 0.0011263842, 0.54760903]
+[PERF] FPS Reales: 200.3 | Latencia CPU: 4.965ms | Carga Pipeline: 99.5% | etapas ms [0.0012391238, 0.08588304, 0.00044846535, 4.3282456, 0.00135701, 0.5474679]
+[PERF] FPS Reales: 204.5 | Latencia CPU: 4.865ms | Carga Pipeline: 99.5% | etapas ms [0.001126722, 0.076265186, 0.00034190243, 4.2649765, 0.0012281123, 0.5208021]
+[PERF] FPS Reales: 219.6 | Latencia CPU: 4.531ms | Carga Pipeline: 99.5% | etapas ms [0.0010640045, 0.068913884, 0.00029156817, 3.8697565, 0.0011998955, 0.58981365]
+[PERF] FPS Reales: 160.5 | Latencia CPU: 5.057ms | Carga Pipeline: 81.2% | etapas ms [0.0019021181, 0.09232081, 0.0006057143, 4.1406097, 0.002853441, 0.8187521]
+[PERF] FPS Reales: 142.3 | Latencia CPU: 5.556ms | Carga Pipeline: 79.1% | etapas ms [0.0018442586, 0.0842249, 0.00048181822, 4.50584, 0.0020682518, 0.96165925]
+[PERF] FPS Reales: 132.0 | Latencia CPU: 5.386ms | Carga Pipeline: 71.1% | etapas ms [0.0018402239, 0.0855898, 0.00048720147, 4.1930256, 0.0019005971, 1.1028625]
+[PERF] FPS Reales: 181.3 | Latencia CPU: 5.401ms | Carga Pipeline: 97.9% | etapas ms [0.0015527637, 0.092808984, 0.0005612747, 4.495495, 0.0024353792, 0.8084587]
+[PERF] FPS Reales: 172.8 | Latencia CPU: 5.643ms | Carga Pipeline: 97.5% | etapas ms [0.0015290926, 0.10515013, 0.0005876763, 4.752713, 0.0026021271, 0.7804277]
+[PERF] FPS Reales: 168.7 | Latencia CPU: 5.299ms | Carga Pipeline: 89.4% | etapas ms [0.0017357575, 0.10131768, 0.00049909466, 4.385045, 0.0020774498, 0.80783135]
+[PERF] FPS Reales: 205.1 | Latencia CPU: 4.842ms | Carga Pipeline: 99.3% | etapas ms [0.0016687475, 0.111428, 0.0005970825, 4.18793, 0.0020073445, 0.53840107]
+[PERF] FPS Reales: 216.2 | Latencia CPU: 3.698ms | Carga Pipeline: 79.9% | etapas ms [0.0016225668, 0.08941425, 0.000523318, 3.0002563, 0.0018985022, 0.6039345]
+[PERF] FPS Reales: 242.5 | Latencia CPU: 4.086ms | Carga Pipeline: 99.1% | etapas ms [0.0014357696, 0.09982754, 0.00060904527, 3.5215762, 0.0021355187, 0.46057555]
+[PERF] FPS Reales: 219.9 | Latencia CPU: 4.516ms | Carga Pipeline: 99.3% | etapas ms [0.0013711402, 0.09620087, 0.00053940725, 3.8904333, 0.0019371719, 0.52498424]
+4922 cuadros, 4893 muestras analizadas (OD 3165, OI 3548 con pupila), amp min 0.5 px
+OD H:   6 latidos  0.24 Hz  |SPV|    2.8 px/s  dir izquierda
+OD V:   3 latidos  0.12 Hz  |SPV|    1.4 px/s  dir arriba
+OI H:   7 latidos  0.28 Hz  |SPV|    1.9 px/s  dir izquierda
+OI V:   5 latidos  0.20 Hz  |SPV|    2.3 px/s  dir arriba
