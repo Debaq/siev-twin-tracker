@@ -1,10 +1,15 @@
 # SIEV twin tracker: pupil tracker, synthetic twin and evaluation
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25336053.svg)](https://doi.org/10.5281/zenodo.25336053)
+
 Code, network weights, ground truth and per-frame results for
 
 > N. Baier-Quezada, V. Uribe-Hernández, H. Barrientos-Toledo, C. Vargas-Bustamante, B. Catipillan-Ulloa,
 > F. López-Moncada, "A Single-Camera Binocular Videonystagmography Mask and a Hybrid Pupil Tracker Guided by
 > a Network Trained Only on Its Synthetic Twin", submitted.
+
+This repository is archived at Zenodo: doi:[10.5281/zenodo.25336053](https://doi.org/10.5281/zenodo.25336053) (all versions; v1.0.0 is
+doi:[10.5281/zenodo.25336054](https://doi.org/10.5281/zenodo.25336054)).
 
 Everything needed to check the numbers of the paper is here, except the videos of the volunteers' eyes
 (see [Data that is not public](#data-that-is-not-public)). Licences: code PolyForm Noncommercial 1.0.0,
