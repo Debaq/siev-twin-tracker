@@ -102,6 +102,11 @@ SIEV_EL_RAYOS=180 SIEV_EL_ITER=300 SIEV_EL_RATIO=0.5 SIEV_EL_CAMBIO=0.04
 SIEV_SEM_MESETA=0.9 SIEV_IA_CADA=1 SIEV_IA=model/siev_ojo_r06a.bin   (network threshold 0.5)
 ```
 
+In `nistagmo_pgm` the options are matched as substrings of `SIEV_MEJORAS`, so `reflejos` also switches on
+`reflejo_relativo`, the application's corneal-reflex module. It ran in the offline runs (the `origen` and
+`filtered_*` fields of the traces come from it) but does not feed back into the detector: the evaluated
+centres are `raw_x` / `raw_y`, taken before it. The live tracker (`vivo_siev`) has it off.
+
 Changes made for the release, none of which affects a result: absolute paths replaced by paths inside the
 repository, a test that needs an unreleased clip removed, `evaluar_pure.py` also prints the curve at the
 0.66 threshold (the one in Fig. 7), and the statistics, first run inline, written out as
