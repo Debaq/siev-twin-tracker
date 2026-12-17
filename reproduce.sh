@@ -135,7 +135,7 @@ mark1() {
   local SRC="${1:?folder with <seq>/crudo.mkv}" D="$OUT/mark1"
   export MEJORAS=reflejos,semilla,elipse,eloff,refosc,elcentro SIEV_EL_RAYOS=180 SIEV_EL_ITER=300 SIEV_EL_RATIO=0.5 SIEV_EL_CAMBIO=0.04
   for d in "$SRC"/E[0-9][0-9]*/; do tools/comparacion/correr_final_mark1.sh "$d" "$D"; done
-  echo "Compare $D/siev/<seq>.jsonl with data/measure2_E09-E16/siev/<seq>.jsonl (bit-identical with the released build)."
+  echo "Compare $D/siev/<seq>.jsonl with data/measure2_E09-E16/siev/<seq>.jsonl (identical to the released traces in every field except filtered_* and origen: see README)."
 }
 
 case "${1:-}" in

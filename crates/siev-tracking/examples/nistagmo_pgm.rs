@@ -79,7 +79,9 @@ fn main() {
         semilla_meseta: std::env::var("SIEV_SEM_MESETA").ok().and_then(|v| v.parse().ok()).unwrap_or(0.0),
         veto_ia: std::env::var("SIEV_VETO_IA").ok().and_then(|v| v.parse().ok()).unwrap_or(0.0),
         mapa_recorrido: mej.contains("mapa"),
-        reflejo_relativo: mej.contains("reflejo"),
+        // Solo si se pide con su nombre: antes "reflejos" lo encendia por coincidencia de texto y la
+        // medida congelada corrio con el; no toca los centros evaluados y cuesta ~0,13 ms (17-12-2026).
+        reflejo_relativo: mej.split(',').any(|m| m.trim() == "reflejo_rel"),
         tamano_siempre: mej.contains("tamsiempre"),
         inscrito: mej.contains("inscrito"),
         inscrito_centro: mej.contains("inscentro"),
