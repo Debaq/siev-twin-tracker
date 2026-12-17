@@ -296,29 +296,71 @@ def fig_pipeline():
     x0, y0, x1, y1 = q["search_box"]; y0 += dy; y1 += dy
     X0, Y0, W, H = 40, 30, 250, 210          # recorte comun de los paneles del ojo
     rec = lambda a: a[Y0:Y0 + H, X0:X0 + W]
-    g = cv2.GaussianBlur(im.astype(np.float32), (0, 0), 1.5)
-    mejor = None
-    for t in range(5, 120):
-        n, lab = cv2.connectedComponents((g < t).astype(np.uint8))
-        k = lab[int(cy), int(cx)]
-        if k == 0:
+    # Ventana predicta desde el cuadro anterior (native_video.rs, B4): semilado max(2 r + 2 |v|, 2,5 r) con
+    # r = radio suavizado; centro = anterior + velocidad (~ el centro de este cuadro, |v| < 0,2 px).
+    rv = q["trk_radius_smoothed"]; sp = np.hypot(q["velocity_x"], q["velocity_y"])
+    mg = int(max(2 * rv + 2 * sp, 2.5 * rv))
+    px, py = int(cx - x0), int(cy - y0)
+    sx, sy = max(px - mg, 0), max(py - mg, 0)
+    sw, sh = min(2 * mg, x1 - x0 - sx), min(2 * mg, y1 - y0 - sy)
+    wx, wy = x0 + sx, y0 + sy                     # esquina de la ventana en el cuadro
+    win = im[wy:wy + sh, wx:wx + sw].astype(np.int32)
+    # Relleno de reflejos (mejoras::quitar_reflejos_con, con refosc: minimo de los vecinos no marcados)
+    umbral = int(np.clip(win.mean() + 60, 170, 250))
+    brillo = win >= umbral
+    masc = np.zeros(win.shape, bool)
+    if brillo.any() and brillo.sum() <= 0.04 * win.size:
+        masc = cv2.dilate(brillo.astype(np.uint8), np.ones((5, 5), np.uint8)) > 0
+        m = masc.copy()
+        for _ in range(8):
+            cambios = []
+            for yy, xx in np.argwhere(m):
+                ys_, xs_ = slice(max(yy - 1, 0), yy + 2), slice(max(xx - 1, 0), xx + 2)
+                v = win[ys_, xs_][~m[ys_, xs_]]
+                if v.size:
+                    cambios.append((yy, xx, v.min()))
+            if not cambios:
+                break
+            for yy, xx, v in cambios:
+                win[yy, xx] = v; m[yy, xx] = False
+    win = win.astype(np.uint8)
+    im_rell = im.copy(); im_rell[wy:wy + sh, wx:wx + sw] = win
+    g = cv2.GaussianBlur(win, (0, 0), 2.5)        # suavizar_gauss, sigma de la app
+    # Mancha: region conectada bajo el umbral que uso el pipeline en este cuadro (threshold_used)
+    n, lab = cv2.connectedComponents((g <= q["threshold_used"]).astype(np.uint8))
+    k = lab[int(cy - wy), int(cx - wx)]
+    mancha = np.zeros(im.shape, bool); mancha[wy:wy + sh, wx:wx + sw] = lab == k
+    bys, bxs = np.nonzero(lab == k); bc = (bxs.mean(), bys.mean())   # centro de la mancha (ventana)
+    # Rayos (elipse::borde_por_rayos): cada 0,5 px desde 0,5 r - 1, gradiente (v[i+4] - v[i]) / 2,
+    # primer maximo local >= 2, refinado por parabola; fuera los puntos sobre el reflejo (mascara + 1 px)
+    gf = g.astype(np.float32); H_, W_ = gf.shape
+    def muestra(x, y):
+        xi, yi = int(np.floor(x)), int(np.floor(y))
+        if xi < 0 or yi < 0 or xi + 1 >= W_ or yi + 1 >= H_:
+            return None
+        fx, fy = x - xi, y - yi
+        return (gf[yi, xi] * (1 - fx) * (1 - fy) + gf[yi, xi + 1] * fx * (1 - fy)
+                + gf[yi + 1, xi] * (1 - fx) * fy + gf[yi + 1, xi + 1] * fx * fy)
+    rb = max(r, 4.0); r0, r1 = 0.5 * rb, 1.7 * rb + 4
+    pts, fuera = [], []
+    for kk in range(180):
+        th = 2 * np.pi * kk / 180; ux, uy = np.cos(th), np.sin(th)
+        v = [muestra(bc[0] + ux * (r0 - 1 + 0.5 * jj), bc[1] + uy * (r0 - 1 + 0.5 * jj)) for jj in range(int((r1 - r0) / 0.5) + 6)]
+        if None in v[:6]:
             continue
-        d = abs((lab == k).sum() - np.pi * r * r)
-        if mejor is None or d < mejor[0]:
-            mejor = (d, t, lab == k)
-    mancha = mejor[2]
-    pts = []
-    for th in np.linspace(0, 2 * np.pi, 180, endpoint=False):
-        rr = np.arange(0.5 * r, 1.7 * r + 4, 0.5)
-        xs, ys = cx + rr * np.cos(th), cy + rr * np.sin(th)
-        ok = (xs > 1) & (xs < im.shape[1] - 2) & (ys > 1) & (ys < im.shape[0] - 2)
-        if ok.sum() < 5:
-            continue
-        v = cv2.remap(g, xs[ok].astype(np.float32)[None], ys[ok].astype(np.float32)[None], cv2.INTER_LINEAR)[0]
-        dv = np.gradient(v); j = int(np.argmax(dv))
-        if dv[j] >= 2:
-            pts.append((xs[ok][j], ys[ok][j]))
-    pts = np.array(pts)
+        gr = [(v[ii + 4] - v[ii]) * 0.5 for ii in range(len(v) - 4) if v[ii + 4] is not None and v[ii] is not None]
+        for ii in range(1, min(len(gr) - 1, int((r1 - r0) / 0.5))):
+            g0, g1, g2 = gr[ii - 1], gr[ii], gr[ii + 1]
+            if g1 >= 2 and g1 >= g0 and g1 > g2:
+                den = g0 - 2 * g1 + g2
+                d = np.clip(0.5 * (g0 - g2) / den, -1, 1) if abs(den) > 1e-6 else 0.0
+                tt = r0 + 0.5 * (ii + d); xx, yy = bc[0] + ux * tt, bc[1] + uy * tt
+                xr, yr = int(round(xx)), int(round(yy))
+                sobre = masc[max(yr - 1, 0):yr + 2, max(xr - 1, 0):xr + 2].any()
+                (fuera if sobre else pts).append((xx + wx, yy + wy))
+                break
+    pts, fuera = np.array(pts), np.array(fuera).reshape(-1, 2)
+    bcx, bcy = bc[0] + wx, bc[1] + wy
     imc = pgm(2906)
 
     def calor(N, ax):
@@ -352,17 +394,18 @@ def fig_pipeline():
     etiqueta(ax, 6, 8, f"open {NA['conf']:.2f}", AZUL)
     ax.set_title("(b) Network: pupil\ncentre, open?", **tit)
     # (c) caja de busqueda y mancha
-    ax = axs[2]; ax.imshow(rec(im), cmap="gray", vmin=0, vmax=255)
+    ax = axs[2]; ax.imshow(rec(im_rell), cmap="gray", vmin=0, vmax=255)
     ax.add_patch(Rectangle((x0 - X0, y0 - Y0), x1 - x0, y1 - y0, fill=False, ec=AZUL, lw=1.2))
+    ax.add_patch(Rectangle((wx - X0, wy - Y0), sw, sh, fill=False, ec="white", lw=0.8, ls=(0, (2.5, 1.5))))
     m = np.zeros((*im.shape, 4)); m[mancha] = (1, 0.72, 0, 0.6); ax.imshow(rec(m))
     for f in (0.15, 0.75):
         ax.add_patch(Circle((NA["cx"] - X0, NA["cy"] - Y0), f * NA["r"], fill=False, ec=NAR, lw=0.6, ls=(0, (1.5, 1.5))))
     ax.set_xlim(0, W); ax.set_ylim(H, 0)
-    ax.set_title("(c) Box, size limits;\ndark blob", **tit)
+    ax.set_title("(c) Box, window; glints\nfilled, dark blob", **tit)
     # (d) rayos
-    ax = axs[3]; ax.imshow(rec(im), cmap="gray", vmin=0, vmax=255)
+    ax = axs[3]; ax.imshow(rec(im_rell), cmap="gray", vmin=0, vmax=255)
     for (px, py) in pts[::3]:
-        ax.plot([cx - X0, px - X0], [cy - Y0, py - Y0], color="#ffd166", lw=0.35, alpha=0.8)
+        ax.plot([bcx - X0, px - X0], [bcy - Y0, py - Y0], color="#ffd166", lw=0.35, alpha=0.8)
     ax.plot(pts[:, 0] - X0, pts[:, 1] - Y0, ".", color=ROJO, ms=1.6)
     ax.set_title("(d) 180 rays:\nedge points", **tit)
     # (e) elipse, centro reportado y centro de la red
