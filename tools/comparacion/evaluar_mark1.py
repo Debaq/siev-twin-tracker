@@ -25,12 +25,13 @@ import argparse, csv, json, os
 import numpy as np
 
 GR = {"od": 0.47, "oi": 0.40}
-NOM = {"sinred": "Sin red", "siev": "SIEV", "pure": "PuRe", "purest": "PuReST", "red": "Red sola", "red_sigue": "Red sigue"}
+NOM = {"sinred": "Sin red", "siev": "SIEV", "pure": "PuRe", "purest": "PuReST", "red": "Red sola", "red_sigue": "Red sigue", "deepvog": "DeepVOG"}
 ap = argparse.ArgumentParser()
 ap.add_argument("fixtures"); ap.add_argument("verdad"); ap.add_argument("res"); ap.add_argument("seqs", nargs="+")
 ap.add_argument("--factor", type=float, default=0.6); ap.add_argument("--conf", type=float, default=0.66)
 ap.add_argument("--compuerta", action="store_true"); ap.add_argument("--revision-cerrados")
 ap.add_argument("--metodos", default="sinred,siev,pure,purest"); ap.add_argument("--conf-red", type=float, default=0.5)
+ap.add_argument("--conf-deepvog", type=float, default=-1.0)  # marca = elipse ajustada; 0.96 = umbral de sus autores
 ap.add_argument("--regla", default="nueva"); ap.add_argument("--fps", type=float, default=120); ap.add_argument("--json")
 a = ap.parse_args()
 MET = tuple(a.metodos.split(","))
@@ -50,10 +51,11 @@ def marcas(m, s, o, n):
     else:
         for r in csv.DictReader(open(os.path.join(a.res, m, f"{s}_{o}.csv"))):
             ms.append(float(r["ms"]))
-            umbral_ok = float(r["confianza"]) >= a.conf_red if m.startswith("red") else float(r["confianza"]) > a.conf
+            umbral_ok = (float(r["confianza"]) >= a.conf_red if m.startswith("red") else
+                         float(r["confianza"]) > a.conf_deepvog if m.startswith("deepvog") else float(r["confianza"]) > a.conf)
             if float(r["x"]) > 0 and umbral_ok and int(r["f"]) < n:
                 P[int(r["f"])] = (float(r["x"]), float(r["y"]))
-        if a.compuerta and not m.startswith("red"):
+        if a.compuerta and not m.startswith(("red", "deepvog")):
             for l in open(os.path.join(a.res, "siev", s + ".jsonl")):
                 q = json.loads(l)
                 if {"right": "od", "left": "oi"}.get(q.get("eye")) == o and q.get("status") == "blink" and q["frame_idx"] < n:
@@ -128,7 +130,7 @@ def resumen(r):
 
 
 def fila(nom, m, x):
-    t = f"{x['ms']:.2f} ms/ojo" if m in ("pure", "purest") else f"{x['ms']:.2f} ms/cuadro (2 ojos, con lectura)"
+    t = f"{x['ms']:.2f} ms/ojo" if m in ("pure", "purest", "deepvog") else f"{x['ms']:.2f} ms/cuadro (2 ojos, con lectura)"
     print(f"  {nom:>8} {NOM[m]:8} | cob {x['cobertura']:5.1f} % de {x['abiertos']:6d} | cerrado {x['marcas_cerrado']:4d}/{x['cerrados']:<4d} | "
           f"err {x['err50']:.2f} / {x['err95']:5.1f} px ({x['err50_g']:.2f} / {x['err95_g']:.1f} gr) | <=5px {x['a5px']:5.1f} % | "
           f"saltos {x['saltos']:4d} | ruido {x['ruido_h']:.1f}/{x['ruido_v']:.1f} gr/s | >20gr/s {x['vel_falsa']:5.2f} % | "

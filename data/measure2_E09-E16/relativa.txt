@@ -1,54 +1,72 @@
-regla de ojo abierto: relativa; verdad: etiquetas_sam2_modal.jsonl
+regla de ojo abierto: relativa; verdad: truth_sam2.jsonl
   E09 corte de apertura: od 0.28, oi 0.22
        E09 Sin red  | cob  42.7 % de   7875 | cerrado  281/1067 | err 2.56 /  95.4 px (1.07 / 42.6 gr) | <=5px  23.3 % | saltos  416 | ruido 5.4/3.4 gr/s | >20gr/s 28.37 % | err vel 13.4 /  196.3 | 3.44 ms/cuadro (2 ojos, con lectura)
+       E09 Red sola | cob  75.5 % de   7875 | cerrado    0/1067 | err 6.34 /  15.2 px (2.86 / 6.3 gr) | <=5px  26.7 % | saltos  483 | ruido 5.5/4.1 gr/s | >20gr/s 14.56 % | err vel 17.3 /  120.1 | 5.89 ms/cuadro (2 ojos, con lectura)
        E09 SIEV     | cob  90.2 % de   7875 | cerrado    9/1067 | err 1.27 /  10.5 px (0.58 / 4.2 gr) | <=5px  72.3 % | saltos  332 | ruido 4.0/3.9 gr/s | >20gr/s 12.77 % | err vel 11.0 /   83.8 | 9.31 ms/cuadro (2 ojos, con lectura)
-       E09 PuRe     | cob  86.0 % de   7875 | cerrado   53/1067 | err 2.66 /  22.5 px (1.17 / 9.8 gr) | <=5px  53.2 % | saltos 1623 | ruido 7.3/10.3 gr/s | >20gr/s 39.66 % | err vel 28.4 /  318.2 | 7.35 ms/ojo
-       E09 PuReST   | cob  93.8 % de   7875 | cerrado  100/1067 | err 2.04 /  27.9 px (0.91 / 11.5 gr) | <=5px  60.3 % | saltos 1704 | ruido 5.0/4.9 gr/s | >20gr/s 24.74 % | err vel 15.9 /  298.1 | 2.10 ms/ojo
+       E09 PuRe     | cob  78.8 % de   7875 | cerrado   80/1067 | err 1.84 /  17.6 px (0.80 / 7.5 gr) | <=5px  58.2 % | saltos  822 | ruido 6.0/8.9 gr/s | >20gr/s 36.63 % | err vel 18.9 /  197.7 | 12.02 ms/ojo
+       E09 PuReST   | cob  93.7 % de   7875 | cerrado  139/1067 | err 1.89 /  24.9 px (0.85 / 10.4 gr) | <=5px  62.5 % | saltos 1569 | ruido 4.9/5.1 gr/s | >20gr/s 24.24 % | err vel 14.6 /  272.5 | 3.39 ms/ojo
+       E09 DeepVOG  | cob  97.7 % de   7875 | cerrado    0/1067 | err 1.65 /  13.1 px (0.71 / 5.6 gr) | <=5px  72.7 % | saltos  256 | ruido 2.8/3.3 gr/s | >20gr/s  2.33 % | err vel 8.7 /   88.4 | 19.74 ms/ojo
 
   E10 corte de apertura: od 0.50, oi 0.53
        E10 Sin red  | cob  67.8 % de   9254 | cerrado   39/361  | err 1.05 /  20.0 px (0.48 / 9.2 gr) | <=5px  53.9 % | saltos  366 | ruido 2.3/4.1 gr/s | >20gr/s  7.62 % | err vel 7.0 /  137.7 | 5.10 ms/cuadro (2 ojos, con lectura)
+       E10 Red sola | cob  99.9 % de   9254 | cerrado   10/361  | err 5.28 /  12.5 px (2.30 / 5.1 gr) | <=5px  46.7 % | saltos  550 | ruido 4.6/3.9 gr/s | >20gr/s  7.41 % | err vel 9.3 /  121.1 | 5.87 ms/cuadro (2 ojos, con lectura)
        E10 SIEV     | cob  99.9 % de   9254 | cerrado   32/361  | err 0.64 /   3.2 px (0.28 / 1.4 gr) | <=5px  97.7 % | saltos   99 | ruido 1.8/1.7 gr/s | >20gr/s  1.95 % | err vel 3.4 /   38.2 | 9.80 ms/cuadro (2 ojos, con lectura)
-       E10 PuRe     | cob  99.8 % de   9254 | cerrado   21/361  | err 0.96 /   8.6 px (0.41 / 3.8 gr) | <=5px  89.7 % | saltos  494 | ruido 3.0/2.6 gr/s | >20gr/s 11.81 % | err vel 4.9 /  119.0 | 6.98 ms/ojo
-       E10 PuReST   | cob 100.0 % de   9254 | cerrado  176/361  | err 0.72 /   7.2 px (0.31 / 3.1 gr) | <=5px  93.6 % | saltos  320 | ruido 1.9/1.7 gr/s | >20gr/s  1.17 % | err vel 3.4 /   53.5 | 1.64 ms/ojo
+       E10 PuRe     | cob  98.5 % de   9254 | cerrado   75/361  | err 0.68 /   7.9 px (0.29 / 3.5 gr) | <=5px  90.8 % | saltos  452 | ruido 2.3/2.2 gr/s | >20gr/s  3.13 % | err vel 3.7 /   93.6 | 12.00 ms/ojo
+       E10 PuReST   | cob 100.0 % de   9254 | cerrado  228/361  | err 0.73 /   5.6 px (0.32 / 2.4 gr) | <=5px  94.6 % | saltos  303 | ruido 1.9/1.8 gr/s | >20gr/s  0.95 % | err vel 3.3 /   39.8 | 1.15 ms/ojo
+       E10 DeepVOG  | cob 100.0 % de   9254 | cerrado   12/361  | err 0.95 /   4.9 px (0.41 / 2.1 gr) | <=5px  95.3 % | saltos   54 | ruido 1.6/1.5 gr/s | >20gr/s  0.18 % | err vel 3.1 /   20.1 | 19.89 ms/ojo
 
   E11 corte de apertura: od 0.26, oi 0.28
        E11 Sin red  | cob  41.9 % de   8642 | cerrado   68/455  | err 12.59 / 189.1 px (5.41 / 85.7 gr) | <=5px  12.8 % | saltos  187 | ruido 12.2/15.0 gr/s | >20gr/s 48.27 % | err vel 27.3 /  260.8 | 3.01 ms/cuadro (2 ojos, con lectura)
+       E11 Red sola | cob  69.9 % de   8642 | cerrado  120/455  | err 4.43 /  11.6 px (1.94 / 4.8 gr) | <=5px  41.7 % | saltos  201 | ruido 5.9/4.2 gr/s | >20gr/s  7.64 % | err vel 10.2 /   88.1 | 5.87 ms/cuadro (2 ojos, con lectura)
        E11 SIEV     | cob  94.8 % de   8642 | cerrado  100/455  | err 1.77 /  11.4 px (0.75 / 5.2 gr) | <=5px  76.4 % | saltos  163 | ruido 6.6/3.9 gr/s | >20gr/s 24.88 % | err vel 11.8 /   74.9 | 7.92 ms/cuadro (2 ojos, con lectura)
-       E11 PuRe     | cob  83.4 % de   8642 | cerrado  132/455  | err 7.56 /  42.4 px (3.27 / 17.2 gr) | <=5px  34.7 % | saltos 1459 | ruido 7.1/19.0 gr/s | >20gr/s 45.30 % | err vel 24.9 /  411.9 | 7.09 ms/ojo
-       E11 PuReST   | cob  94.0 % de   8642 | cerrado  182/455  | err 2.36 /  25.1 px (1.01 / 10.7 gr) | <=5px  56.0 % | saltos 1092 | ruido 4.5/3.4 gr/s | >20gr/s 14.46 % | err vel 8.0 /  285.5 | 1.83 ms/ojo
+       E11 PuRe     | cob  80.2 % de   8642 | cerrado  168/455  | err 5.70 /  62.4 px (2.51 / 25.2 gr) | <=5px  38.6 % | saltos 1418 | ruido 7.3/16.5 gr/s | >20gr/s 45.96 % | err vel 22.5 /  335.5 | 12.86 ms/ojo
+       E11 PuReST   | cob  94.9 % de   8642 | cerrado  236/455  | err 2.11 /  29.0 px (0.91 / 12.4 gr) | <=5px  59.1 % | saltos 1076 | ruido 4.3/3.3 gr/s | >20gr/s 12.33 % | err vel 7.6 /  247.2 | 1.56 ms/ojo
+       E11 DeepVOG  | cob  91.3 % de   8642 | cerrado   93/455  | err 4.26 /  12.0 px (1.78 / 5.5 gr) | <=5px  50.4 % | saltos  206 | ruido 2.3/4.1 gr/s | >20gr/s  1.88 % | err vel 6.1 /   58.4 | 19.75 ms/ojo
 
   E12 corte de apertura: od 0.31, oi 0.40
        E12 Sin red  | cob  69.9 % de   8202 | cerrado  115/839  | err 1.52 /  84.1 px (0.63 / 39.5 gr) | <=5px  47.6 % | saltos  435 | ruido 4.1/2.9 gr/s | >20gr/s 13.09 % | err vel 8.1 /  123.9 | 3.41 ms/cuadro (2 ojos, con lectura)
+       E12 Red sola | cob  85.7 % de   8202 | cerrado    0/839  | err 2.66 /   6.5 px (1.18 / 2.7 gr) | <=5px  76.8 % | saltos  232 | ruido 3.5/2.9 gr/s | >20gr/s  5.83 % | err vel 8.8 /   81.7 | 5.87 ms/cuadro (2 ojos, con lectura)
        E12 SIEV     | cob  97.2 % de   8202 | cerrado   30/839  | err 0.82 /   4.7 px (0.35 / 2.1 gr) | <=5px  93.0 % | saltos  229 | ruido 3.1/2.6 gr/s | >20gr/s  4.30 % | err vel 6.2 /   61.9 | 8.27 ms/cuadro (2 ojos, con lectura)
-       E12 PuRe     | cob  91.2 % de   8202 | cerrado   78/839  | err 0.93 /   5.9 px (0.40 / 2.5 gr) | <=5px  85.5 % | saltos  346 | ruido 3.3/3.9 gr/s | >20gr/s  6.46 % | err vel 6.7 /   81.5 | 6.84 ms/ojo
-       E12 PuReST   | cob  98.1 % de   8202 | cerrado  257/839  | err 0.66 /   4.6 px (0.29 / 1.9 gr) | <=5px  93.5 % | saltos  435 | ruido 2.4/2.5 gr/s | >20gr/s  1.07 % | err vel 4.3 /   57.1 | 4.78 ms/ojo
+       E12 PuRe     | cob  92.8 % de   8202 | cerrado   70/839  | err 0.75 /   5.6 px (0.33 / 2.4 gr) | <=5px  87.2 % | saltos  311 | ruido 4.2/4.3 gr/s | >20gr/s  8.99 % | err vel 6.8 /   83.1 | 6.31 ms/ojo
+       E12 PuReST   | cob  97.9 % de   8202 | cerrado  202/839  | err 0.69 /   4.4 px (0.30 / 1.8 gr) | <=5px  93.5 % | saltos  412 | ruido 2.4/2.3 gr/s | >20gr/s  1.01 % | err vel 4.5 /   56.6 | 0.99 ms/ojo
+       E12 DeepVOG  | cob  99.0 % de   8202 | cerrado   11/839  | err 0.86 /   4.9 px (0.37 / 2.1 gr) | <=5px  94.1 % | saltos  110 | ruido 1.6/1.6 gr/s | >20gr/s  0.66 % | err vel 4.2 /   27.5 | 19.65 ms/ojo
 
   E13 corte de apertura: od 0.32, oi 0.33
        E13 Sin red  | cob  80.5 % de   8158 | cerrado   29/400  | err 0.75 /  16.7 px (0.33 / 6.9 gr) | <=5px  69.5 % | saltos  316 | ruido 1.8/2.2 gr/s | >20gr/s  3.26 % | err vel 3.0 /   79.1 | 4.63 ms/cuadro (2 ojos, con lectura)
+       E13 Red sola | cob  91.3 % de   8158 | cerrado    2/400  | err 5.68 /  16.7 px (2.48 / 6.8 gr) | <=5px  37.8 % | saltos  513 | ruido 4.1/3.8 gr/s | >20gr/s  9.65 % | err vel 9.4 /  117.4 | 5.71 ms/cuadro (2 ojos, con lectura)
        E13 SIEV     | cob  99.0 % de   8158 | cerrado   29/400  | err 0.69 /   3.4 px (0.30 / 1.5 gr) | <=5px  96.4 % | saltos  197 | ruido 1.8/2.2 gr/s | >20gr/s  3.32 % | err vel 3.2 /   47.7 | 9.15 ms/cuadro (2 ojos, con lectura)
-       E13 PuRe     | cob  97.1 % de   8158 | cerrado   52/400  | err 0.86 /  11.0 px (0.36 / 4.8 gr) | <=5px  87.4 % | saltos  775 | ruido 2.6/2.7 gr/s | >20gr/s  5.12 % | err vel 4.8 /  170.9 | 6.78 ms/ojo
-       E13 PuReST   | cob  99.6 % de   8158 | cerrado  110/400  | err 0.70 /   5.4 px (0.30 / 2.3 gr) | <=5px  94.2 % | saltos  506 | ruido 2.0/2.3 gr/s | >20gr/s  0.99 % | err vel 3.2 /   55.3 | 2.75 ms/ojo
+       E13 PuRe     | cob  96.1 % de   8158 | cerrado   43/400  | err 0.69 /   6.1 px (0.30 / 2.6 gr) | <=5px  90.2 % | saltos  440 | ruido 2.3/2.5 gr/s | >20gr/s  4.56 % | err vel 3.8 /   95.4 | 5.82 ms/ojo
+       E13 PuReST   | cob  99.5 % de   8158 | cerrado   93/400  | err 0.70 /   4.7 px (0.30 / 1.9 gr) | <=5px  94.9 % | saltos  489 | ruido 2.0/2.3 gr/s | >20gr/s  1.05 % | err vel 3.2 /   51.5 | 0.98 ms/ojo
+       E13 DeepVOG  | cob  99.8 % de   8158 | cerrado    3/400  | err 0.90 /   5.8 px (0.39 / 2.5 gr) | <=5px  94.3 % | saltos   90 | ruido 1.7/2.2 gr/s | >20gr/s  0.33 % | err vel 3.1 /   29.7 | 19.73 ms/ojo
 
   E14 corte de apertura: od 0.54, oi 0.52
        E14 Sin red  | cob  74.1 % de   9200 | cerrado   14/149  | err 0.71 /  10.4 px (0.31 / 4.5 gr) | <=5px  69.3 % | saltos  184 | ruido 2.3/1.8 gr/s | >20gr/s  3.84 % | err vel 4.4 /   46.2 | 4.69 ms/cuadro (2 ojos, con lectura)
+       E14 Red sola | cob  97.0 % de   9200 | cerrado    0/149  | err 4.76 /  11.9 px (2.01 / 4.9 gr) | <=5px  50.5 % | saltos  407 | ruido 5.0/3.9 gr/s | >20gr/s  8.44 % | err vel 12.4 /  100.6 | 5.84 ms/cuadro (2 ojos, con lectura)
        E14 SIEV     | cob  99.8 % de   9200 | cerrado    3/149  | err 0.63 /   1.6 px (0.27 / 0.7 gr) | <=5px  98.9 % | saltos  130 | ruido 2.4/1.7 gr/s | >20gr/s  0.48 % | err vel 4.2 /   23.3 | 8.29 ms/cuadro (2 ojos, con lectura)
-       E14 PuRe     | cob  99.7 % de   9200 | cerrado   12/149  | err 0.89 /   4.2 px (0.39 / 1.8 gr) | <=5px  95.2 % | saltos  390 | ruido 2.6/2.3 gr/s | >20gr/s  3.97 % | err vel 5.1 /   74.8 | 6.85 ms/ojo
-       E14 PuReST   | cob 100.0 % de   9200 | cerrado   27/149  | err 0.68 /   2.6 px (0.30 / 1.1 gr) | <=5px  97.5 % | saltos  178 | ruido 2.2/1.8 gr/s | >20gr/s  0.15 % | err vel 4.1 /   39.7 | 2.37 ms/ojo
+       E14 PuRe     | cob  97.4 % de   9200 | cerrado   19/149  | err 0.70 /   4.5 px (0.31 / 1.9 gr) | <=5px  93.0 % | saltos  502 | ruido 4.0/3.2 gr/s | >20gr/s  6.01 % | err vel 6.4 /   81.4 | 5.91 ms/ojo
+       E14 PuReST   | cob  99.9 % de   9200 | cerrado   48/149  | err 0.68 /   2.8 px (0.30 / 1.2 gr) | <=5px  97.1 % | saltos  179 | ruido 2.2/1.8 gr/s | >20gr/s  0.57 % | err vel 4.1 /   38.8 | 0.97 ms/ojo
+       E14 DeepVOG  | cob 100.0 % de   9200 | cerrado    0/149  | err 0.75 /   1.7 px (0.32 / 0.7 gr) | <=5px  99.5 % | saltos   54 | ruido 1.7/1.3 gr/s | >20gr/s  0.15 % | err vel 3.5 /   13.9 | 19.99 ms/ojo
 
   E15 corte de apertura: od 0.45, oi 0.42
        E15 Sin red  | cob  67.7 % de   9019 | cerrado   46/502  | err 2.32 /  19.3 px (0.99 / 8.7 gr) | <=5px  48.3 % | saltos  284 | ruido 5.5/8.9 gr/s | >20gr/s 24.40 % | err vel 11.4 /  107.0 | 6.78 ms/cuadro (2 ojos, con lectura)
+       E15 Red sola | cob  91.1 % de   9019 | cerrado    0/502  | err 3.15 /  12.9 px (1.35 / 5.4 gr) | <=5px  68.7 % | saltos  334 | ruido 4.0/4.4 gr/s | >20gr/s  8.61 % | err vel 10.9 /   98.5 | 5.89 ms/cuadro (2 ojos, con lectura)
        E15 SIEV     | cob  99.0 % de   9019 | cerrado    8/502  | err 0.55 /   2.1 px (0.24 / 0.9 gr) | <=5px  97.9 % | saltos  111 | ruido 2.7/2.8 gr/s | >20gr/s  0.49 % | err vel 4.3 /   30.6 | 14.62 ms/cuadro (2 ojos, con lectura)
-       E15 PuRe     | cob  97.3 % de   9019 | cerrado   15/502  | err 0.96 /  13.3 px (0.42 / 5.5 gr) | <=5px  86.7 % | saltos  913 | ruido 4.1/3.9 gr/s | >20gr/s 13.08 % | err vel 7.6 /  260.6 | 16.94 ms/ojo
-       E15 PuReST   | cob  99.5 % de   9019 | cerrado   40/502  | err 0.60 /   5.8 px (0.26 / 2.4 gr) | <=5px  93.7 % | saltos  254 | ruido 2.6/2.6 gr/s | >20gr/s  1.54 % | err vel 4.2 /   69.3 | 1.52 ms/ojo
+       E15 PuRe     | cob  97.5 % de   9019 | cerrado   29/502  | err 0.60 /   5.3 px (0.26 / 2.3 gr) | <=5px  92.2 % | saltos  434 | ruido 3.3/3.3 gr/s | >20gr/s  6.92 % | err vel 5.2 /   85.9 | 5.44 ms/ojo
+       E15 PuReST   | cob  99.3 % de   9019 | cerrado   40/502  | err 0.59 /   4.9 px (0.26 / 2.1 gr) | <=5px  94.4 % | saltos  254 | ruido 2.7/2.6 gr/s | >20gr/s  1.19 % | err vel 4.2 /   60.5 | 0.83 ms/ojo
+       E15 DeepVOG  | cob  99.9 % de   9019 | cerrado    0/502  | err 0.64 /   2.6 px (0.27 / 1.1 gr) | <=5px  98.5 % | saltos   78 | ruido 2.3/2.3 gr/s | >20gr/s  0.87 % | err vel 3.7 /   23.5 | 19.76 ms/ojo
 
   E16 corte de apertura: od 0.42, oi 0.24
        E16 Sin red  | cob  63.9 % de   7430 | cerrado   11/336  | err 0.81 /  25.3 px (0.34 / 10.8 gr) | <=5px  50.9 % | saltos  356 | ruido 3.3/3.4 gr/s | >20gr/s  5.13 % | err vel 7.3 /  107.7 | 7.60 ms/cuadro (2 ojos, con lectura)
+       E16 Red sola | cob  88.3 % de   7430 | cerrado    0/336  | err 6.30 /  12.5 px (2.63 / 5.4 gr) | <=5px  36.2 % | saltos  612 | ruido 4.2/3.9 gr/s | >20gr/s 12.26 % | err vel 14.3 /  116.5 | 5.93 ms/cuadro (2 ojos, con lectura)
        E16 SIEV     | cob  91.4 % de   7430 | cerrado    6/336  | err 0.59 /   7.3 px (0.26 / 3.2 gr) | <=5px  82.9 % | saltos  318 | ruido 2.8/3.0 gr/s | >20gr/s  1.82 % | err vel 6.2 /   66.8 | 14.43 ms/cuadro (2 ojos, con lectura)
-       E16 PuRe     | cob  75.5 % de   7430 | cerrado    7/336  | err 1.44 /  25.9 px (0.63 / 11.0 gr) | <=5px  57.2 % | saltos 1234 | ruido 10.7/13.3 gr/s | >20gr/s 43.40 % | err vel 22.5 /  329.1 | 13.54 ms/ojo
-       E16 PuReST   | cob  89.8 % de   7430 | cerrado   13/336  | err 1.36 /  26.8 px (0.57 / 10.7 gr) | <=5px  68.6 % | saltos  627 | ruido 4.5/5.1 gr/s | >20gr/s 10.24 % | err vel 9.1 /  151.8 | 1.66 ms/ojo
+       E16 PuRe     | cob  76.0 % de   7430 | cerrado   18/336  | err 1.27 /  15.5 px (0.55 / 6.6 gr) | <=5px  61.0 % | saltos  959 | ruido 10.9/25.8 gr/s | >20gr/s 52.88 % | err vel 21.6 /  198.5 | 5.00 ms/ojo
+       E16 PuReST   | cob  89.8 % de   7430 | cerrado   48/336  | err 1.34 /  15.6 px (0.55 / 6.4 gr) | <=5px  74.5 % | saltos  676 | ruido 3.8/4.8 gr/s | >20gr/s  7.88 % | err vel 8.4 /  132.5 | 0.95 ms/ojo
+       E16 DeepVOG  | cob  94.8 % de   7430 | cerrado    1/336  | err 1.05 /   7.3 px (0.44 / 3.2 gr) | <=5px  83.2 % | saltos  226 | ruido 2.1/2.8 gr/s | >20gr/s  0.82 % | err vel 6.1 /   61.2 | 19.64 ms/ojo
 
      TOTAL Sin red  | cob  63.8 % de  67780 | cerrado  603/4109 | err 1.08 /  78.9 px (0.47 / 33.7 gr) | <=5px  47.2 % | saltos 2544 | ruido 2.9/3.2 gr/s | >20gr/s 12.22 % | err vel 6.8 /  117.1 | 4.83 ms/cuadro (2 ojos, con lectura)
+     TOTAL Red sola | cob  87.7 % de  67780 | cerrado  132/4109 | err 4.46 /  12.7 px (1.93 / 5.4 gr) | <=5px  48.6 % | saltos 3332 | ruido 4.5/3.8 gr/s | >20gr/s  8.65 % | err vel 11.0 /  108.4 | 5.86 ms/cuadro (2 ojos, con lectura)
      TOTAL SIEV     | cob  96.6 % de  67780 | cerrado  217/4109 | err 0.72 /   6.4 px (0.32 / 2.7 gr) | <=5px  89.9 % | saltos 1579 | ruido 2.5/2.4 gr/s | >20gr/s  5.37 % | err vel 5.1 /   56.7 | 10.22 ms/cuadro (2 ojos, con lectura)
-     TOTAL PuRe     | cob  91.7 % de  67780 | cerrado  370/4109 | err 1.01 /  16.6 px (0.44 / 7.1 gr) | <=5px  74.4 % | saltos 7234 | ruido 3.5/3.6 gr/s | >20gr/s 16.27 % | err vel 7.4 /  224.4 | 7.17 ms/ojo
-     TOTAL PuReST   | cob  97.1 % de  67780 | cerrado  905/4109 | err 0.78 /  14.8 px (0.34 / 6.2 gr) | <=5px  82.8 % | saltos 5116 | ruido 2.5/2.4 gr/s | >20gr/s  4.57 % | err vel 4.8 /  145.9 | 1.97 ms/ojo
+     TOTAL PuRe     | cob  90.2 % de  67780 | cerrado  502/4109 | err 0.78 /  13.0 px (0.35 / 5.7 gr) | <=5px  77.1 % | saltos 5338 | ruido 3.5/3.5 gr/s | >20gr/s 14.74 % | err vel 6.4 /  140.3 | 6.36 ms/ojo
+     TOTAL PuReST   | cob  97.1 % de  67780 | cerrado 1034/4109 | err 0.79 /  12.9 px (0.34 / 5.4 gr) | <=5px  84.4 % | saltos 4958 | ruido 2.5/2.4 gr/s | >20gr/s  4.07 % | err vel 4.8 /  122.7 | 0.99 ms/ojo
+     TOTAL DeepVOG  | cob  97.9 % de  67780 | cerrado  120/4109 | err 0.91 /   8.5 px (0.40 / 3.6 gr) | <=5px  86.4 % | saltos 1074 | ruido 1.9/2.0 gr/s | >20gr/s  0.71 % | err vel 4.3 /   38.5 | 19.78 ms/ojo
 cuadros-ojo dudosos (no cuentan): 6863

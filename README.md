@@ -25,21 +25,25 @@ pip install numpy matplotlib opencv-python-headless   # Python 3.10+
 ./reproduce.sh evaluate
 ```
 
-Recomputes, from the released per-frame outputs and the SAM 2 ground truth, Table III (both open-eye
-rules), the first sealed measurement on E01–E08, Table IV (PuReST operating points and our closed-eye gate
-applied to PuReST), the rule sensitivity, the paired statistics (bootstrap CI, exact Wilcoxon, Holm) and
-Figs. 5–7 and the manual validation of the SAM 2 truth (two annotators, Section VI-A), and compares each
-regenerated file with the released one (`OK` / `DIFF`).
+Recomputes, from the released per-frame outputs and the SAM 2 ground truth, Table II (both open-eye
+rules), the first sealed measurement on E01–E08, Table III (PuReST operating points and our closed-eye gate
+applied to PuReST), the rule sensitivity, the paired statistics (bootstrap CI, exact Wilcoxon, Holm),
+Figs. 5–7 and S11 and the manual validation of the SAM 2 truth (two annotators, Section VI-A), and compares each
+regenerated file with the released one (`OK` / `DIFF`). `JOBS=<n>` sets how many evaluations run at a time.
 
 ## What reproduces what
 
 | Paper | Command | Needs |
 |---|---|---|
-| Table III, Table IV, statistics, Figs. 5, 6 | `./reproduce.sh evaluate` | this repository |
+| Table II, Table III, statistics, Figs. 5–7 | `./reproduce.sh evaluate` | this repository |
 | Manual validation of the truth (Section VI-A) | `./reproduce.sh evaluate` | this repository |
-| Fig. 7 and LPW numbers | `./reproduce.sh lpw <LPW>/LPW` | LPW download; PuRe/PuReST built for their curves |
+| Moving-eye twin (Sections VII-D, VII-F, Tables S9, S10) | `./reproduce.sh evaluate` | this repository |
+| Fig. S11 and LPW numbers | `./reproduce.sh lpw <LPW>/LPW` | LPW download; PuRe/PuReST built for their curves |
 | Świrski numbers | `./reproduce.sh swirski <swirski>/orig` | Świrski et al. download |
 | Tracker outputs on the Mark1 (the `siev/` and `sinred/` traces) | `./reproduce.sh mark1 <recordings>` | the recordings (not public) |
+| PuRe and PuReST on the Mark1 (`pure/`, `purest/`) | `tools/comparacion/correr_pure_region.sh <recordings> <out>` | the recordings (not public), PuRe/PuReST built |
+| DeepVOG outputs (`deepvog/`) | `tools/comparacion/deepvog/` | DeepVOG (see `externos/README.md`); the recordings or the public datasets |
+| Network only (`red/`) | `examples/red_sola.rs` | the recordings (not public) |
 | Timing and live load (R4) | `tools/comparacion/medir_recursos.sh` | the Mark1 mask on a V4L2 device |
 | Network r06a | see [Training](#training-the-network) | synthetic batch 2 (Zenodo), a GPU |
 | Synthetic twin | `tools/sintetico/render.sh` (local) or `modal_render.py` | Blender 5.3 |
@@ -78,13 +82,18 @@ data/truth_sam2/        SAM 2 ground truth per recording (pupil and iris ellipse
 data/manual_validation/ pupil polygons of two independent annotators on 320 random frames (no images), the
                         frame key and the comparison with SAM 2
 data/measure1_E01-E08/  first sealed measurement (earlier tracker version), outputs of the four methods
-data/measure2_E09-E16/  frozen solution measured once: outputs of the four methods, tables, revision analyses;
+data/measure2_E09-E16/  frozen solution measured once: outputs of the six methods, tables, revision analyses;
                         closed_reviewed/ = the same tables with the reviewed closed-eye class (the paper's results)
+data/twin_batch1/       moving-eye twin: exact truth of the 100 sequences and outputs of the trackers (DeepVOG on the
+                        40 nystagmus and hard-face sequences)
 data/lpw/, data/swirski/ outputs on the public datasets
 ```
 
 `siev/` is our tracker, `sinred/` the same pipeline with the network replaced by fixed boxes,
-`pure/` and `purest/` the authors' implementations, run on each eye half (`_od` / `_oi`).
+`red/` the network alone, `pure/` and `purest/` the authors' implementations and `deepvog/` DeepVOG with its published
+weights, one file per eye (`_od` / `_oi`). On E09–E16 PuRe, PuReST and DeepVOG run on the same 360×270 eye region as
+our tracker. Version 1.0.0 had PuRe and PuReST on the 480×540 eye half and no DeepVOG; its outputs for our tracker
+are the same as here.
 The `corrida_original.sh` files are the exact commands run at the time, kept as a record; paths were
 replaced by placeholders.
 
@@ -111,10 +120,8 @@ are without it.
 
 Changes made for the release, none of which affects a result: absolute paths replaced by paths inside the
 repository, a test that needs an unreleased clip removed, `evaluar_pure.py` also prints the curve at the
-0.66 threshold (the one in Fig. 7), and the statistics, first run inline, written out as
-`tools/comparacion/estadistica_mark1.py` with a fixed seed (the bootstrap intervals of the first run,
-seed not recorded, are kept in `data/measure2_E09-E16/revision/estadistica_original_semilla_desconocida.txt`
-and differ by at most 0.2 points).
+0.66 threshold (the one in Fig. S11), and the statistics, first run inline, written out as
+`tools/comparacion/estadistica_mark1.py` with a fixed seed.
 
 ### Closed-eye class reviewed after the measurement
 
@@ -126,8 +133,8 @@ leave the closed class and do not count; the 52 with the eye open but the pupil 
 stay. The truth files and the tracker outputs are unchanged. `evaluar_mark1.py --revision-cerrados` applies
 the review; `./reproduce.sh evaluate` checks both the original tables (`data/measure2_E09-E16/`) and the
 reviewed ones (`data/measure2_E09-E16/closed_reviewed/`, used in the paper). Only the closed-eye counts
-change: marks with the eye closed go from 5.3 / 14.7 / 9.0 / 22.0 % to 2.8 / 13.1 / 6.5 / 19.6 % (ours, no
-network, PuRe, PuReST), with the same ranking and the same paired test result.
+change: marks with the eye closed go from 5.3 / 14.7 / 3.2 / 12.2 / 25.2 / 2.9 % to 2.8 / 13.1 / 0.7 / 9.9 / 22.4 / 0.03 % (ours, no
+network, network only, PuRe, PuReST, DeepVOG), with the same ranking and the same paired test result.
 
 ## Building
 

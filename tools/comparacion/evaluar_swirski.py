@@ -5,6 +5,7 @@ uso: python3 -I evaluar_swirski.py <swirski/orig> <swirski_mark1> <dir_trazas_si
         desplazamiento fijo por geometria (0, 54), sin ajuste contra la verdad.
   PuRe / PuReST: correr_pure sobre las imagenes originales (<dir_csv_pure>/<pure|purest>_<video>.csv),
         marca = confianza > 0,66 (el umbral del autor).
+  DeepVOG (17-12-2026, opcional): <dir_csv_pure>/deepvog_<video>.csv; marca = elipse ajustada (DV>0,96: umbral de sus autores).
 Error en px de la imagen original (620x460); cuadro sin marca = fallo.
 """
 import csv, glob, json, os, sys
@@ -39,24 +40,32 @@ def siev(v):
     return m
 
 
-def pure(alg, v):
+def pure(alg, v, conf=0.66):
     m = {}
-    for r in csv.DictReader(open(os.path.join(dp, f"{alg}_{v}.csv"))):
-        if float(r["confianza"]) > 0.66 and float(r["x"]) > 0:
+    ruta = os.path.join(dp, f"{alg}_{v}.csv")
+    if not os.path.exists(ruta):
+        return None
+    for r in csv.DictReader(open(ruta)):
+        if float(r["confianza"]) > conf and float(r["x"]) > 0:
             m[int(r["f"])] = (float(r["x"]), float(r["y"]))
     return m
 
 
-fuentes = {"SIEV": siev, "PuReST": lambda v: pure("purest", v), "PuRe": lambda v: pure("pure", v)}
+fuentes = {"SIEV": siev, "PuReST": lambda v: pure("purest", v), "PuRe": lambda v: pure("pure", v),
+           "DeepVOG": lambda v: pure("deepvog", v, -1.0)}
 print(f"Swirski: {len(videos)} videos, error en px de 620x460, cuadro sin marca = fallo")
 print(f"{'':8} {'<=5px':>7} {'cob':>7} {'err50':>7} {'p95':>7}   curva 1..15 px   | por video <=5px")
 for nom, fn in fuentes.items():
     N = 0; E = []; pv = []
     for v in videos:
         ver = verdad(v); m = fn(v)
+        if m is None:
+            break
         e = [np.hypot(m[f][0] - x, m[f][1] - y) for f, (x, y) in ver.items() if f in m]
         N += len(ver); E += e
         pv.append(f"{v}:{100 * sum(x <= 5 for x in e) / len(ver):.0f}")
+    if not N:
+        continue
     e = np.array(E)
     print(f"{nom:8} {100 * (e <= 5).sum() / N:6.1f}% {100 * len(e) / N:6.1f}% {np.median(e):7.2f} {np.percentile(e, 95):7.1f}   "
           + " ".join(f"{100 * (e <= k).sum() / N:.0f}" for k in range(1, 16)) + "   | " + " ".join(pv))

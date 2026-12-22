@@ -8,7 +8,7 @@ Por guion y en total, sumando los dos ojos:
  - velocidad: diferencia central sobre 5 cuadros a 120 cuadros/s, en grados/s con la escala
    de la Mark1 (OD 0,47, OI 0,40 grados/px); error contra la velocidad de la verdad, y % de
    cuadros quietos (verdad < 5 grados/s) con velocidad falsa > 20 grados/s.
-PuRe / PuReST: marca = confianza > 0,66.
+PuRe / PuReST: marca = confianza > 0,66; DeepVOG (opcional, solo donde hay salida): elipse ajustada.
 """
 import csv, glob, json, os, sys
 import numpy as np
@@ -32,7 +32,7 @@ def cargar(res, met, seq, o, n):
                 P[q["frame_idx"]] = (q["raw_x"] + dx, q["raw_y"] + dy)
     else:
         for r in csv.DictReader(open(os.path.join(res, met, f"{seq}_{o}.csv"))):
-            if float(r["confianza"]) > 0.66 and int(r["f"]) < n:
+            if float(r["x"]) > 0 and float(r["confianza"]) > (-1.0 if met == "deepvog" else 0.66) and int(r["f"]) < n:
                 P[int(r["f"])] = (float(r["x"]), float(r["y"]))
     return P
 
@@ -56,7 +56,9 @@ def main():
                 elif ext[i][o + "_visible"] < 0.1:
                     ce[i] = True
             vt = vel(T, GR[o]); quieto = np.hypot(vt[:, 0], vt[:, 1]) < 5
-            for met in ("siev", "pure", "purest"):
+            for met in ("siev", "pure", "purest", "deepvog"):
+                if met == "deepvog" and not os.path.exists(os.path.join(res, met, f"{seq}_{o}.csv")):
+                    continue
                 P = cargar(res, met, seq, o, n)
                 m = ~np.isnan(P[:, 0])
                 vm = vel(P, GR[o]); ok = ~np.isnan(vm[:, 0]) & ~np.isnan(vt[:, 0])

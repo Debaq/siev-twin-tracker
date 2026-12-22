@@ -15,6 +15,18 @@ They need OpenCV 4 (they do not build with OpenCV 5). We used OpenCV 4.10 from c
 This builds `externos/build_pure/correr_pure` (offline, per frame) and, on request, `vivo_pure`
 (live from the mask camera; needs OpenCV with highgui and V4L2).
 
+## DeepVOG (comparison)
+
+Published weights, not retrained, GPL-3.0; the patch only restores compatibility with current numpy and matplotlib:
+
+    git clone https://github.com/pydsgz/DeepVOG.git externos/DeepVOG
+    git -C externos/DeepVOG checkout $(cat tools/comparacion/deepvog/DEEPVOG_COMMIT)
+    git -C externos/DeepVOG apply ../../tools/comparacion/deepvog/compatibilidad_deepvog.patch
+    python tools/comparacion/deepvog/correr_deepvog.py <recording>/crudo.mkv <out> <seq> region   # Mark1
+    python tools/comparacion/deepvog/correr_deepvog_pub.py lpw <video.avi> <out.csv>              # LPW
+
+It needs TensorFlow (2.20 used) and scikit-image; about 0.7 s per eye on a laptop CPU.
+
 ## Public datasets
 
 - LPW (Tonsen et al. 2016): download and unpack so that `<dir>/LPW/<person>/<video>.avi|.txt` exist,

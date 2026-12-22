@@ -27,8 +27,9 @@ SAL = os.path.join(AQUI, "fig")
 os.makedirs(SAL, exist_ok=True)
 
 GR = {"od": 0.47, "oi": 0.40}
-COL = {"siev": "#257de0", "purest": "#00b894", "pure": "#f47230", "sinred": "#8a8a8a"}
-NOM = {"siev": "SIEV", "purest": "PuReST", "pure": "PuRe", "sinred": "No network"}
+COL = {"siev": "#257de0", "purest": "#00b894", "pure": "#f47230", "sinred": "#8a8a8a", "deepvog": "#8c564b"}
+DV = True  # DeepVOG en las curvas
+NOM = {"siev": "Ours", "purest": "PuReST", "pure": "PuRe", "sinred": "No network", "deepvog": "DeepVOG"}
 TINTA, SUAVE, REJA = "#1f1f1f", "#6b6b6b", "#e6e6e6"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 7.5, "axes.titlesize": 8, "axes.labelsize": 7.5,
                      "xtick.labelsize": 7, "ytick.labelsize": 7, "axes.edgecolor": "#c8c8c8",
@@ -96,8 +97,15 @@ def marcas(m, s, o, n):
 
 
 # ---------------------------------------------------------------- Fig. curva de error en la Mark1
+def etiqueta_linea(ax, y, texto, m, lw=1.5, ls="-"):
+    """Etiqueta a la derecha del eje: muestra de la linea y texto, ambos con el color del metodo."""
+    tr = ax.get_yaxis_transform()
+    ax.plot([1.02, 1.07], [y, y], transform=tr, color=COL[m], lw=lw, ls=ls, clip_on=False, solid_capstyle="butt")
+    ax.text(1.085, y, texto, transform=tr, va="center", color=COL[m], fontsize=6.6, fontweight="bold")
+
+
 def fig_curva():
-    MET = ("siev", "purest", "pure", "sinred")
+    MET = ("siev", "purest", "pure", "sinred") + (("deepvog",) if DV else ())
     err = {m: [] for m in MET}; nab = 0
     for s in SEQS:
         ver = verdad(s)
@@ -107,53 +115,80 @@ def fig_curva():
                 P = marcas(m, s, o, len(ver)); ok = ab & ~np.isnan(P[:, 0])
                 err[m] += list(np.hypot(*(P[ok] - V[ok]).T) * GR[o])
     x = np.linspace(0, 4, 161)
-    fig, ax = plt.subplots(figsize=(3.45, 2.35))
-    for m in ("sinred", "pure", "purest", "siev"):
-        e = np.sort(err[m]); y = 100 * np.searchsorted(e, x, side="right") / nab
+    H = 1.85 if os.environ.get("FIG_BAJO") else 2.35
+    fig, ax = plt.subplots(figsize=(3.45, H))
+    Y = {m: 100 * np.searchsorted(np.sort(err[m]), x, side="right") / nab for m in MET}
+    ylab, prev = {}, None   # etiquetas de arriba abajo, sin encimarse
+    for m in sorted(MET, key=lambda m: -Y[m][-1]):
+        ylab[m] = Y[m][-1] if prev is None else min(Y[m][-1], prev - 8.5)
+        prev = ylab[m]
+    for m in ("sinred", "pure", "deepvog", "purest", "siev"):
+        if m not in MET:
+            continue
+        y = Y[m]
         ax.plot(x, y, color=COL[m], lw=2 if m == "siev" else 1.5, ls=(0, (4, 2)) if m == "sinred" else "-")
-        ax.annotate(f"{NOM[m]}  {y[-1]:.0f} %", (x[-1], y[-1]), xytext=(4, 0), textcoords="offset points",
-                    va="center", color=TINTA, fontsize=7)
+        etiqueta_linea(ax, ylab[m], f"{NOM[m]} {y[-1]:.0f} %", m, lw=2 if m == "siev" else 1.5,
+                       ls=(0, (2, 1)) if m == "sinred" else "-")
     for v in (0.5, 1.0, 2.0):
         ax.axvline(v, color=REJA, lw=0.6, zorder=0)
     i1 = np.searchsorted(x, 1.0)
-    ys = {m: 100 * np.searchsorted(np.sort(err[m]), 1.0, side="right") / nab for m in ("siev", "purest")}
-    ax.text(1.05, 22, f"within 1°:\nSIEV {ys['siev']:.0f} %\nPuReST {ys['purest']:.0f} %", color=TINTA, fontsize=7)
+    ys = {m: 100 * np.searchsorted(np.sort(err[m]), 1.0, side="right") / nab for m in MET}
+    # a 1°: abajo a la derecha, donde no hay curvas; cada valor con el color de su metodo
+    filas = [("siev", "Ours")] + [("purest", "PuReST")] + ([("deepvog", "DeepVOG")] if DV else [])
+    filas.sort(key=lambda q: ys[q[0]])  # de abajo arriba, de menor a mayor
+    for k, (m, nom) in enumerate(filas):
+        ax.text(3.95, 3 + 10 * k, f"{nom} {ys[m]:.0f} %", ha="right", va="bottom", color=COL[m], fontsize=7, fontweight="bold")
+    ax.text(3.95, 3 + 10 * len(filas), "within 1°:", ha="right", va="bottom", color=SUAVE, fontsize=6.5)
+    ax.text(1.02, 104, "at 4°:", transform=ax.get_yaxis_transform(), va="center", color=SUAVE, fontsize=6.5)
+    if not DV:  # con DeepVOG la nota choca; el pie ya lo dice
+        ax.text(3.95, 3, "E09–E16, both eyes;\nno mark = miss", ha="right", va="bottom", fontsize=6.3, color=SUAVE)
     ax.text(1.02, 99, "1°", color=SUAVE, fontsize=6.5, va="top")
     ax.set_xlim(0, 4); ax.set_ylim(0, 100)
     ax.set_xlabel("Accepted error of the pupil centre (°)")
-    ax.set_ylabel("Open-eye frames within error (%)")
+    ax.set_ylabel("Open-eye frames within error (%)" if H >= 2.35 else "Frames within error (%)")
     estilo(ax)
-    fig.subplots_adjust(left=0.13, right=0.73, top=0.97, bottom=0.17)
-    guardar(fig, "fig_mark1_curva")
+    fig.subplots_adjust(left=0.13, right=0.68, top=1 - 0.12 / H, bottom=0.4 / H)
+    guardar(fig, "fig_mark1_curva" + ("_bajo" if H < 2.35 else ""))
     return nab
 
 
 # ---------------------------------------------------------------- Fig. por persona
 def fig_personas():
+    """Las tres metricas primarias en un panel: cambio relativo de nuestro rastreador frente a PuReST por
+    voluntario (E09-E16), todas 'menos es mejor' (a 5 px se usa su complemento: cuadros a mas de 5 px o sin
+    marca). p de Wilcoxon exacto / Holm sobre los valores pareados: los del texto, recalculados con relativa.json."""
     R = json.load(open(os.path.join(MED, "closed_reviewed", "relativa.json")))
     S = [s for s in R if s != "TOTAL"]
-    pan = [("err95", "95th-percentile error (px)", "p = 0.016", False),
-           ("a5px", "Frames within 5 px (%)", "p = 0.016", True),
-           ("cer", "Marks with the eye closed (%)", "p = 0.008", False)]
-    fig, axs = plt.subplots(1, 3, figsize=(7.16, 2.1))
-    for ax, (k, tit, p, alto_mejor) in zip(axs, pan):
-        for s in S:
-            v = []
-            for m in ("purest", "siev"):
-                x = R[s][m]
-                v.append(100 * x["marcas_cerrado"] / max(x["cerrados"], 1) if k == "cer" else x[k])
-            gana = (v[1] > v[0]) if alto_mejor else (v[1] < v[0])
-            ax.plot([0, 1], v, color="#b9b9b9" if not gana else "#9cc2ee", lw=1, zorder=1)
-            ax.scatter([0], [v[0]], s=14, color=COL["purest"], zorder=2, edgecolor="white", lw=0.6)
-            ax.scatter([1], [v[1]], s=14, color=COL["siev"], zorder=2, edgecolor="white", lw=0.6)
-            if not gana:
-                ax.annotate(s[:3], (1, v[1]), xytext=(5, 0), textcoords="offset points", va="center", fontsize=6, color=SUAVE)
-        ax.set_xticks([0, 1]); ax.set_xticklabels(["PuReST", "SIEV"], color=TINTA)
-        ax.set_xlim(-0.35, 1.45)
-        ax.set_title(tit, loc="left", color=TINTA, pad=11)
-        ax.text(0, 1.0, f"Wilcoxon signed-rank, n = 8, {p}", transform=ax.transAxes, ha="left", va="bottom", fontsize=6.3, color=SUAVE)
-        estilo(ax)
-    fig.subplots_adjust(left=0.05, right=0.99, top=0.8, bottom=0.12, wspace=0.32)
+    cer = lambda x: 100 * x["marcas_cerrado"] / max(x["cerrados"], 1)
+    filas = [("95th-percentile error", lambda x: x["err95"], "p = 0.016 (Holm 0.031)"),
+             ("Frames > 5 px off or unmarked", lambda x: 100 - x["a5px"], "p = 0.016 (Holm 0.031)"),
+             ("Marks with the eye closed", cer, "p = 0.008 (Holm 0.023)")]
+    fig, ax = plt.subplots(figsize=(3.45, 2.35))
+    ax.axvspan(-100, 0, color=COL["siev"], alpha=0.08, lw=0)
+    ax.axvspan(0, 100, color=COL["purest"], alpha=0.08, lw=0)
+    ax.text(-50, -0.95, "← better with ours", ha="center", va="center", fontsize=6.8, color=COL["siev"], fontweight="bold")
+    ax.text(50, -0.95, "better with PuReST →", ha="center", va="center", fontsize=6.8, color="#00876a", fontweight="bold")
+    jit = np.linspace(-0.17, 0.17, len(S)); D = 1.25
+    for k, (nom, g, p) in enumerate(filas):
+        y0 = k * D
+        r = np.array([100 * (g(R[s]["siev"]) / g(R[s]["purest"]) - 1) for s in S])
+        gana = r < 0
+        ax.scatter(r, y0 + 0.3 + jit, s=13, color=[COL["siev"] if q else "#00b894" for q in gana], edgecolor="white", lw=0.5, zorder=3)
+        for s, x_, y_, q in zip(S, r, y0 + 0.3 + jit, gana):
+            if not q:
+                ax.annotate(s[:3], (x_, y_), xytext=(4, 0), textcoords="offset points", va="center", fontsize=5.6, color=SUAVE)
+        md = float(np.median(r))
+        ax.plot([md, md], [y0 + 0.07, y0 + 0.53], color=TINTA, lw=1.3, zorder=4)
+        ax.text(-98, y0 - 0.02, f"{nom}\nbetter in {int(gana.sum())} of 8; median (bar) {md:.0f} %; {p}".replace(" -", " −"),
+                fontsize=5.8, color=TINTA, va="bottom", linespacing=1.15,
+                bbox=dict(fc="white", ec="none", pad=0.3, alpha=0.85), zorder=5)
+    ax.axvline(0, color=TINTA, lw=0.7)
+    ax.set_xlim(-100, 100); ax.set_ylim(2 * D + 0.65, -1.2); ax.set_yticks([])
+    ax.set_xticks([-100, -50, 0, 50, 100]); ax.set_xticklabels(["−100", "−50", "0", "+50", "+100"])
+    ax.set_xlabel("Ours relative to PuReST (%); dot: one volunteer", fontsize=6.6)
+    estilo(ax, grid="x")
+    ax.spines["left"].set_visible(False)
+    fig.subplots_adjust(left=0.05, right=0.95, top=0.99, bottom=0.15)
     guardar(fig, "fig_mark1_personas")
 
 
@@ -450,23 +485,94 @@ def fig_pipeline():
 
 
 # ---------------------------------------------------------------- Fig. LPW
+def fig_trazo(seq="E11", o="oi", i0=2700, W=480, columna=False, alto=3.6, nombre=None):
+    """Trazo de VNG: posicion horizontal y velocidad de la verdad, SIEV y PuReST en 4 s. Tramo
+    (E11 OI desde 2700; percentil 85 con ranking_tramos(), el codigo que eligio el 64 no quedo guardado) de los 224 de 4 s con >= 8 cuadros cerrados, >= 5 cuadros a > 100 grados/s y > 70 %
+    abiertos, ordenados por (saltos > 10 px y marcas cerradas de PuReST) - (las de SIEV)."""
+    s = [q for q in SEQS if q.startswith(seq)][0]
+    ver = verdad(s); n = len(ver)
+    ab, ce, V = estados(ver, o, s)
+    sl = slice(i0, i0 + W); t = np.arange(W) / 120
+    g = GR[o]; ref = np.nanmedian(V[sl, 0])
+    pos = lambda P: (P[sl, 0] - ref) * g
+    def vel(P):
+        x = P[:, 0] * g; v = np.full(n, np.nan); v[2:-2] = (x[4:] - x[:-4]) / (4 / 120); return v[sl]
+    S = marcas("siev", s, o, n); R = marcas("purest", s, o, n)
+    fs = 5.4 if columna else 6.3
+    fig, axs = plt.subplots(3, 1, figsize=(3.45, 2.35) if columna else (7.16, alto), sharex=True,
+                            gridspec_kw=dict(height_ratios=[1.25, 1, 1], hspace=0.12))
+    for ax in axs:
+        estilo(ax)
+        for k in np.flatnonzero(ce[sl]):
+            ax.axvspan(t[k] - 0.5 / 120, t[k] + 0.5 / 120, color="#dfe9f7", lw=0, zorder=0)
+    ax = axs[0]
+    ax.plot(t, pos(V), color="#9a9a9a", lw=2.6, label="ground truth (SAM 2)", solid_capstyle="round")
+    ax.plot(t, pos(R), color=COL["purest"], lw=0.9, label="PuReST")
+    ax.plot(t, pos(S), color=COL["siev"], lw=0.9, label="Ours")
+    mR = ~np.isnan(R[sl, 0]) & ce[sl]
+    ax.plot(t[mR], pos(R)[mR], "x", color=COL["purest"], ms=3.5, mew=0.9)
+    ax.set_ylabel("position (°)" if columna or alto < 3.6 else "horizontal\nposition (°)")
+    if columna:
+        ax.legend(loc="lower left", bbox_to_anchor=(-0.02, 0.98), fontsize=fs, ncol=3, frameon=False, handlelength=1.2,
+                  columnspacing=0.8, borderaxespad=0)
+    else:
+        ax.legend(loc="upper left", fontsize=fs, ncol=3, frameon=False, handlelength=1.6)
+    lim = np.nanpercentile(np.abs(pos(V)), 99.5) * 1.6 + 2
+    ax.set_ylim(-lim, lim)
+    vV = vel(V)
+    for ax, P, m in ((axs[1], S, "siev"), (axs[2], R, "purest")):
+        ax.plot(t, vV, color="#9a9a9a", lw=2.2)
+        ax.plot(t, vel(P), color=COL[m], lw=0.8)
+        for y in (-20, 20):
+            ax.axhline(y, color=SUAVE, lw=0.5, ls=(0, (3, 2)))
+        ax.set_ylim(-400, 400); ax.set_ylabel(f"{NOM[m]}\nvel. (°/s)" if columna else ("vel. (°/s)" if alto < 3.6 else f"velocity (°/s)\n{NOM[m]}"))
+        if alto < 3.6 and not columna:
+            ax.text(0.004, 0.96, NOM[m], transform=ax.transAxes, ha="left", va="top", fontsize=fs, color=COL[m], fontweight="bold")
+        fuera = np.nansum(np.abs(vel(P)) > 400)
+        if fuera:
+            ax.text(t[-1], 390, f"{fuera} samples beyond ±400 °/s", ha="right", va="top", fontsize=fs, color=COL[m])
+    axs[2].set_xlabel("time (s)"); axs[2].set_xlim(0, t[-1])
+    if not columna:
+        if alto >= 3.6:
+            axs[0].text(t[-1], lim * 0.95, f"{seq}, {'left' if o == 'oi' else 'right'} eye; shaded: eye closed (ground truth)",
+                        ha="right", va="top", fontsize=6.2, color=SUAVE)
+        fig.subplots_adjust(left=0.1 if alto == 3.6 else 0.088, right=0.99, top=1 - 0.072 / alto, bottom=0.4 / alto)
+        guardar(fig, nombre or ("fig_trazo" if alto == 3.6 else "fig_trazo_bajo"))
+    else:
+        for ax in axs:
+            ax.tick_params(labelsize=fs); ax.yaxis.label.set_size(fs + 0.3)
+        axs[2].xaxis.label.set_size(fs + 0.3)
+        fig.subplots_adjust(left=0.19, right=0.985, top=0.94, bottom=0.13)
+        guardar(fig, "fig_trazo_col")
+
+
 def fig_lpw():
     cur = {"purest": [24, 57, 72, 79, 85, 88, 91, 92, 94, 94, 95, 95, 96, 96, 96],
            "pure": [27, 56, 66, 73, 78, 81, 84, 86, 87, 88, 89, 89, 90, 90, 90],
            "siev": [12, 45, 59, 65, 69, 72, 75, 77, 79, 80, 81, 82, 82, 82, 83]}
+    if DV:  # DeepVOG sobre LPW original (data/lpw/lpw_deepvog.txt)
+        cur["deepvog"] = [20, 47, 60, 67, 72, 76, 79, 81, 83, 84, 85, 85, 86, 86, 87]
     x = np.arange(1, 16)
-    fig, ax = plt.subplots(figsize=(3.45, 2.2))
-    for m in ("pure", "purest", "siev"):
+    H = 1.8 if os.environ.get("FIG_BAJO") else 2.2
+    fig, ax = plt.subplots(figsize=(3.45, H))
+    ylab, prev = {}, None
+    for m in sorted(cur, key=lambda m: -cur[m][-1]):  # de arriba abajo, separadas
+        ylab[m] = cur[m][-1] if prev is None else min(cur[m][-1], prev - (11 if H < 2.2 else 8))
+        prev = ylab[m]
+    for m in ("pure", "deepvog", "purest", "siev"):
+        if m not in cur:
+            continue
         ax.plot(x, cur[m], color=COL[m], lw=1.8 if m == "siev" else 1.4, marker="o", ms=2.8, mec="white", mew=0.5)
-        ax.annotate(f"{NOM[m]}  {cur[m][4]} %", (15, cur[m][-1]), xytext=(4, 0), textcoords="offset points",
-                    va="center", fontsize=7, color=TINTA)
+        etiqueta_linea(ax, ylab[m], f"{NOM[m]} {cur[m][4]} %", m, lw=1.8 if m == "siev" else 1.4)
+    ax.text(1.02, 104, "at 5 px:", transform=ax.get_yaxis_transform(), va="center", fontsize=6.5, color=SUAVE)
+    ax.text(14.8, 20, "LPW, persons 12–22", ha="right", fontsize=6.3, color=SUAVE)
     ax.axvline(5, color=SUAVE, lw=0.6, ls=(0, (3, 3)))
     ax.text(5.2, 6, "5 px (literature)", fontsize=6.5, color=SUAVE)
     ax.set_xlim(1, 15); ax.set_ylim(0, 100); ax.set_xticks([1, 3, 5, 7, 9, 11, 13, 15])
     ax.set_xlabel("Maximum accepted error (px of the LPW image)"); ax.set_ylabel("Frames within error (%)")
     estilo(ax)
-    fig.subplots_adjust(left=0.13, right=0.76, top=0.97, bottom=0.18)
-    guardar(fig, "fig_lpw")
+    fig.subplots_adjust(left=0.13, right=0.64, top=1 - 0.176 / H, bottom=0.396 / H)
+    guardar(fig, "fig_lpw" + ("_bajo" if H < 2.2 else ""))
 
 
 if __name__ == "__main__":
@@ -489,3 +595,4 @@ if __name__ == "__main__":
     else:
         print("fig_pipeline: falta SIEV_VIDEOS, se salta")
     fig_lpw()
+    fig_trazo(alto=2.3)

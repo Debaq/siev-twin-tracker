@@ -3,3 +3,4 @@ Swirski: 4 videos, error en px de 620x460, cuadro sin marca = fallo
 SIEV       61.8%   92.2%    2.99    32.5   0 18 47 57 62 64 65 67 68 69 71 72 72 73 74   | p1-left:73 p1-right:6 p2-left:89 p2-right:79
 PuReST     88.8%   97.8%    2.03     9.1   2 46 81 87 89 91 92 92 92 93 93 93 93 94 94   | p1-left:99 p1-right:61 p2-left:97 p2-right:99
 PuRe       78.7%   90.7%    2.00    17.8   2 45 69 76 79 80 81 82 83 84 84 84 84 85 85   | p1-left:91 p1-right:35 p2-left:91 p2-right:98
+DeepVOG    61.7%   90.8%    3.11    29.9   3 24 44 57 62 62 66 67 69 71 72 73 74 75 76   | p1-left:61 p1-right:8 p2-left:81 p2-right:97

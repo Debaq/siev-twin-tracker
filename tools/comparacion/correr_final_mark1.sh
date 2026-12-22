@@ -32,8 +32,8 @@ siev() {  # siev <carpeta> <modelo o vacio>
 siev siev "$MOD"
 siev sinred ""
 for a in pure purest; do
-  LD_LIBRARY_PATH="$EXT/env/lib" "$PURE" $a "$PGM/%06d.pgm" 0 0 480 540 > "$OUT/$a/${SEQ}_od.csv" 2>/dev/null
-  LD_LIBRARY_PATH="$EXT/env/lib" "$PURE" $a "$PGM/%06d.pgm" 480 0 480 540 > "$OUT/$a/${SEQ}_oi.csv.tmp" 2>/dev/null
+  LD_LIBRARY_PATH="$EXT/env/lib" "$PURE" $a "$PGM/%06d.pgm" 0 54 360 270 > "$OUT/$a/${SEQ}_od.csv" 2>/dev/null
+  LD_LIBRARY_PATH="$EXT/env/lib" "$PURE" $a "$PGM/%06d.pgm" 600 54 360 270 > "$OUT/$a/${SEQ}_oi.csv.tmp" 2>/dev/null
   mv "$OUT/$a/${SEQ}_oi.csv.tmp" "$OUT/$a/${SEQ}_oi.csv"
 done
 echo "$SEQ: $n cuadros, listo"

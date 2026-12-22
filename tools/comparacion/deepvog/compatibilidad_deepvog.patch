@@ -1,0 +1,45 @@
+diff --git a/deepvog/draw_ellipse.py b/deepvog/draw_ellipse.py
+index af2fc85..7f68822 100644
+--- a/deepvog/draw_ellipse.py
++++ b/deepvog/draw_ellipse.py
+@@ -1,5 +1,6 @@
+ import numpy as np
+ import matplotlib as mpl
++import matplotlib.patches
+ from skimage.measure import label, regionprops
+ from skimage.morphology import closing, square
+ from .bwperim import bwperim
+diff --git a/deepvog/ellipses.py b/deepvog/ellipses.py
+index 8c8da81..21a2045 100644
+--- a/deepvog/ellipses.py
++++ b/deepvog/ellipses.py
+@@ -47,9 +47,9 @@ class LSqEllipse:
+         x, y = numpy.asarray(data, dtype=float)
+ 
+         #Quadratic part of design matrix [eqn. 15] from (*)
+-        D1 = numpy.mat(numpy.vstack([x**2, x*y, y**2])).T
++        D1 = numpy.asmatrix(numpy.vstack([x**2, x*y, y**2])).T
+         #Linear part of design matrix [eqn. 16] from (*)
+-        D2 = numpy.mat(numpy.vstack([x, y, numpy.ones(len(x))])).T
++        D2 = numpy.asmatrix(numpy.vstack([x, y, numpy.ones(len(x))])).T
+         
+         #forming scatter matrix [eqn. 17] from (*)
+         S1 = D1.T*D1
+@@ -57,7 +57,7 @@ class LSqEllipse:
+         S3 = D2.T*D2  
+         
+         #Constraint matrix [eqn. 18]
+-        C1 = numpy.mat('0. 0. 2.; 0. -1. 0.; 2. 0. 0.')
++        C1 = numpy.asmatrix('0. 0. 2.; 0. -1. 0.; 2. 0. 0.')
+ 
+         #Reduced scatter matrix [eqn. 29]
+         M=C1.I*(S1-S2*S3.I*S2.T)
+@@ -143,7 +143,7 @@ class LSqEllipse:
+         return self._phi
+ 
+     def parameters(self):
+-        return self._center, self._width, self._height, self._phi
++        return [numpy.real(v) for v in self._center], numpy.real(self._width), numpy.real(self._height), numpy.real(self._phi)
+ 
+ 
+ def make_test_ellipse(center=[1,1], width=1, height=.6, phi=3.14/5):

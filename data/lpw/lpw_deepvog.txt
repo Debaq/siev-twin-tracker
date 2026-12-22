@@ -1,0 +1,2 @@
+conf>0.0: cuadros 64858 cobertura 90.7 % | <=5 px 72.5 % | err50 1.91 err95 13.6 | ms/cuadro 17.93
+   curva 1..15 px: 20 47 60 67 72 76 79 81 83 84 85 85 86 86 87

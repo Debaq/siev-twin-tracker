@@ -1,8 +1,8 @@
 #!/bin/bash
 # Reproduce the results of the paper. Run from the repository root.
 #
-#   ./reproduce.sh evaluate              Tables III-IV, sensitivity analyses, statistics and
-#                                        Figs. 5-7 and the manual validation of the truth, from the
+#   ./reproduce.sh evaluate              Tables II-III, sensitivity analyses, statistics,
+#                                        Figs. 5-7, S11 and the manual validation of the truth, from the
 #                                        released per-frame outputs (no video needed).
 #                                        Every regenerated file is compared with the released one.
 #   ./reproduce.sh build                 Build the tracker (Rust) and, if EYEREC_DIR is set, PuRe/PuReST.
@@ -29,55 +29,77 @@ igual() {  # igual <generated> <released>: JSON compared as data, text ignoring 
   fi && echo "  OK    $(basename "$2")" || echo "  DIFF  $1 vs $2"
 }
 
+# Independent evaluations run in parallel, JOBS at a time (default 5); drain waits and compares them.
+JOBS="${JOBS:-5}"; COLA=()
+enq() {  # enq <json> <txt> <released json> <command...>
+  local j="$1" t="$2" ref="$3"; shift 3
+  while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ]; do wait -n || true; done
+  rm -f "$j"; OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 "$@" --json "$j" > "$t" &
+  COLA+=("$j" "$ref")
+}
+drain() {
+  wait
+  local k; for ((k = 0; k < ${#COLA[@]}; k += 2)); do
+    [ -s "${COLA[k]}" ] || { echo "  FAILED ${COLA[k]}"; exit 1; }
+    igual "${COLA[k]}" "${COLA[k+1]}"
+  done
+  COLA=()
+}
+
 evaluate() {
   local T=data/truth_sam2 E="$PY -I tools/comparacion/evaluar_mark1.py data/truth_sam2 truth_sam2.jsonl"
   local S1 S2; S1=$(cd $T && ls -d E0[1-8]); S2=$(cd $T && ls -d E09 E1[0-6])
+  local SEIS="--metodos sinred,red,siev,pure,purest,deepvog"
   mkdir -p "$OUT/measure1" "$OUT/measure2/revision"
   echo "First sealed measurement, E01-E08 (earlier tracker version, outputs as recorded)"
   for r in nueva vieja; do
-    $E data/measure1_E01-E08 --regla $r --json "$OUT/measure1/final_regla_$r.json" $S1 > "$OUT/measure1/final_regla_$r.txt"
-    igual "$OUT/measure1/final_regla_$r.json" "data/measure1_E01-E08/final_regla_$r.json"
+    enq "$OUT/measure1/final_regla_$r.json" "$OUT/measure1/final_regla_$r.txt" "data/measure1_E01-E08/final_regla_$r.json" $E data/measure1_E01-E08 --regla $r $S1
   done
-  echo "Frozen solution, E09-E16 (Table III; relativa = main open-eye rule, nueva = fixed rule)"
+  echo "Frozen solution, E09-E16 (before the closed-eye review; relativa = main open-eye rule, nueva = fixed rule)"
   for r in relativa nueva; do
-    $E data/measure2_E09-E16 --regla $r --json "$OUT/measure2/$r.json" $S2 > "$OUT/measure2/$r.txt"
-    igual "$OUT/measure2/$r.json" "data/measure2_E09-E16/$r.json"
+    enq "$OUT/measure2/$r.json" "$OUT/measure2/$r.txt" "data/measure2_E09-E16/$r.json" $E data/measure2_E09-E16 --regla $r $SEIS $S2
   done
-  echo "Gate control and PuReST operating points (Table IV), rule sensitivity"
+  echo "Gate control and PuReST operating points, rule sensitivity"
   local R="$OUT/measure2/revision" M="data/measure2_E09-E16"
-  $E $M --regla relativa --compuerta --json "$R/compuerta.json" $S2 > "$R/compuerta.txt"; igual "$R/compuerta.json" "$M/revision/compuerta.json"
-  $E $M --regla vieja --compuerta --json "$R/compuerta_vieja.json" $S2 > "$R/compuerta_vieja.txt"; igual "$R/compuerta_vieja.json" "$M/revision/compuerta_vieja.json"
+  enq "$R/compuerta.json" "$R/compuerta.txt" "$M/revision/compuerta.json" $E $M --regla relativa --compuerta $S2
+  enq "$R/compuerta_vieja.json" "$R/compuerta_vieja.txt" "$M/revision/compuerta_vieja.json" $E $M --regla vieja --compuerta $S2
   for c in 0.3 0.5 0.8 0.9; do
-    $E $M --regla relativa --conf $c --json "$R/conf_$c.json" $S2 > "$R/conf_$c.txt"; igual "$R/conf_$c.json" "$M/revision/conf_$c.json"
+    enq "$R/conf_$c.json" "$R/conf_$c.txt" "$M/revision/conf_$c.json" $E $M --regla relativa --conf $c $S2
   done
   for f in 0.4 0.5 0.7; do
-    $E $M --regla relativa --factor $f --json "$R/factor_$f.json" $S2 > "$R/factor_$f.txt"; igual "$R/factor_$f.json" "$M/revision/factor_$f.json"
+    enq "$R/factor_$f.json" "$R/factor_$f.txt" "$M/revision/factor_$f.json" $E $M --regla relativa --factor $f $S2
   done
+  drain
   echo "Paired statistics (bootstrap CI, exact Wilcoxon, Holm)"
   { $PY -I tools/comparacion/estadistica_mark1.py "$OUT/measure2/relativa.json" --titulo "Medida congelada: "
     $PY -I tools/comparacion/estadistica_mark1.py "$R/compuerta.json" --titulo "PuReST con la compuerta de ojo cerrado de SIEV: "
   } > "$R/estadistica.txt"
   igual "$R/estadistica.txt" "$M/revision/estadistica.txt"
-  echo "Main results: the same with the closed-eye class reviewed by hand (data/truth_sam2/closed_review.json)"
+  echo "Main results (Tables II, III): the same with the closed-eye class reviewed by hand (data/truth_sam2/closed_review.json)"
   local C="$OUT/measure2/closed_reviewed" MC="$M/closed_reviewed" RV="--revision-cerrados $T/closed_review.json"
   mkdir -p "$C/revision"
   for r in relativa nueva; do
-    $E $M --regla $r $RV --json "$C/$r.json" $S2 > "$C/$r.txt"; igual "$C/$r.json" "$MC/$r.json"
+    enq "$C/$r.json" "$C/$r.txt" "$MC/$r.json" $E $M --regla $r $RV $SEIS $S2
   done
-  $E $M --regla relativa --compuerta $RV --json "$C/revision/compuerta.json" $S2 > "$C/revision/compuerta.txt"; igual "$C/revision/compuerta.json" "$MC/revision/compuerta.json"
-  $E $M --regla vieja --compuerta $RV --json "$C/revision/compuerta_vieja.json" $S2 > "$C/revision/compuerta_vieja.txt"; igual "$C/revision/compuerta_vieja.json" "$MC/revision/compuerta_vieja.json"
+  enq "$C/revision/compuerta.json" "$C/revision/compuerta.txt" "$MC/revision/compuerta.json" $E $M --regla relativa --compuerta $RV $S2
+  enq "$C/revision/compuerta_vieja.json" "$C/revision/compuerta_vieja.txt" "$MC/revision/compuerta_vieja.json" $E $M --regla vieja --compuerta $RV $S2
   for c in 0.3 0.5 0.8 0.9; do
-    $E $M --regla relativa --conf $c $RV --json "$C/revision/conf_$c.json" $S2 > "$C/revision/conf_$c.txt"; igual "$C/revision/conf_$c.json" "$MC/revision/conf_$c.json"
+    enq "$C/revision/conf_$c.json" "$C/revision/conf_$c.txt" "$MC/revision/conf_$c.json" $E $M --regla relativa --conf $c $RV $S2
   done
   for f in 0.4 0.5 0.7; do
-    $E $M --regla relativa --factor $f $RV --json "$C/revision/factor_$f.json" $S2 > "$C/revision/factor_$f.txt"; igual "$C/revision/factor_$f.json" "$MC/revision/factor_$f.json"
+    enq "$C/revision/factor_$f.json" "$C/revision/factor_$f.txt" "$MC/revision/factor_$f.json" $E $M --regla relativa --factor $f $RV $S2
   done
+  drain
   { $PY -I tools/comparacion/estadistica_mark1.py "$C/relativa.json" --titulo "Medida congelada, cerrados revisados: "
     $PY -I tools/comparacion/estadistica_mark1.py "$C/revision/compuerta.json" --titulo "PuReST con la compuerta de ojo cerrado de SIEV, cerrados revisados: "
+    $PY -I tools/comparacion/estadistica_mark1.py "$C/relativa.json" --b deepvog --titulo "Medida congelada, cerrados revisados: "
   } > "$C/revision/estadistica.txt"
   igual "$C/revision/estadistica.txt" "$MC/revision/estadistica.txt"
-  echo "Figures 5, 6, 7 (Figs. 1-4 need the recordings or the synthetic set: see README)"
+  echo "Figures 5, 6, 7 and S11 (Figs. 1-4 need the recordings or the synthetic set: see README)"
   $PY -I docs/paper1/manuscrito/figuras.py > "$OUT/figuras.log" 2>&1 && echo "  OK    docs/paper1/manuscrito/fig/" || { echo "  figuras.py failed, see $OUT/figuras.log"; exit 1; }
+  echo "Moving-eye twin, batch 1, against its exact truth (Sections VII-D, VII-F; Tables S9, S10)"
+  $PY -I tools/comparacion/evaluar_gemelo.py data/twin_batch1/truth data/twin_batch1 > "$OUT/twin_batch1.txt"
+  igual "$OUT/twin_batch1.txt" data/twin_batch1/evaluation.txt
   echo "Manual validation of the SAM 2 truth (Section VI-A): two annotators vs SAM 2 and vs each other"
   mkdir -p "$OUT/manual_validation"
   local M=data/manual_validation
@@ -104,6 +126,8 @@ lpw() {
   env SIEV_CONFIG=data/lpw/config_lpw_siev.json SIEV_TRAZAS="$D/traces" SIEV_IA_CADA=1 $FROZEN \
     bash -c 'ls "$0"/*.mjpeg | xargs -P 4 -n 4 "$1"' "$D/mark1" "$CARGO_TARGET_DIR/release/examples/reprocesar" > "$D/reprocesar.log" 2>&1
   for r in 1-11 12-22; do $PY -I tools/comparacion/evaluar_lpw_escala.py "$D/mark1" "$D/traces" 0.4 $r; done | tee "$D/lpw.txt"
+  $PY -I tools/comparacion/evaluar_pure.py lpw "$SRC" data/lpw/deepvog 12-22 | head -2 | tee "$D/lpw_deepvog.txt"
+  igual "$D/lpw_deepvog.txt" data/lpw/lpw_deepvog.txt
   if [ -x externos/build_pure/correr_pure ]; then
     for a in pure purest; do
       mkdir -p "$D/$a"
@@ -128,6 +152,7 @@ swirski() {
   else
     echo "PuRe/PuReST not built: using the released outputs in data/swirski/pure"; cp data/swirski/pure/*.csv "$D/pure/"
   fi
+  cp data/swirski/pure/deepvog_*.csv "$D/pure/"
   $PY -I tools/comparacion/evaluar_swirski.py "$SRC" "$D/mark1" "$D/traces" "$D/pure" 0.5 | tee "$D/swirski.txt"
 }
 

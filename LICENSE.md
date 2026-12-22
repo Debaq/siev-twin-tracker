@@ -20,3 +20,5 @@ non-profit, educational, public-research and government institutions; it does no
 PuRe and PuReST, used for comparison, are not included: they are obtained from their authors and
 carry their own (non-commercial) licence. LPW and the Świrski et al. dataset are not redistributed:
 download them from their sources.
+
+`tools/comparacion/deepvog/compatibilidad_deepvog.patch` modifies DeepVOG and is under its licence, GPL-3.0.
